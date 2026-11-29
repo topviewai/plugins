@@ -1,6 +1,6 @@
 {
   "name": "topview-browser",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "description": "Create, organize, and edit visual content in Topview Canvas using a browser-native workflow.",
   "author": {
     "name": "Topview"
@@ -14,13 +14,15 @@
     "marketing",
     "ecommerce",
     "browser",
-    "mcp"
+    "mcp",
+    "board",
+    "drama-studio"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Topview",
     "shortDescription": "Create and edit visual content in a browser-based Topview Canvas.",
-    "longDescription": "Topview provides a shared browser-based Canvas for you and your Agent to create, organize, and refine visual content. Keep characters, scenes, references, assets, and versions connected, generate images and videos with built-in creative Skills, and continue editing directly in the full Topview web Canvas.",
+    "longDescription": "Topview provides a shared browser-based Canvas for you and your Agent to create, organize, and refine visual content. Keep characters, scenes, references, assets, and versions connected, generate images and videos with built-in creative Skills, and continue editing directly in the full Topview web Canvas. Use Board for image and video tasks, or develop a scripted episode in Drama Studio V2.",
     "developerName": "Topview",
     "category": "Productivity",
     "capabilities": [
@@ -30,7 +32,7 @@
     "defaultPrompt": [
       "Open my Topview Canvas in the browser and help me continue editing it.",
       "Use my product assets to create short-form video ad concepts and organize them in Canvas.",
-      "Develop this story into a short film and keep the plot, characters, storyboards, and visual assets connected in Canvas."
+      "Develop my script into a short drama in Drama Studio V2. Help me design the characters, review the first shot and export the episode."
     ],
     "brandColor": "#6366F1",
     "websiteURL": "https://www.topview.ai/home",

@@ -1,7 +1,7 @@
 /**
  * Easter egg: one 8-bit snake follows the cursor across the homepage feature-card area.
  * A single pointer-events:none canvas spans the whole .hero-cards grid on one common 8px grid and is
- * clipped to the union of the three card shapes (border radius included), so the gaps hide the snake and
+ * clipped to the union of the card shapes (border radius included), so the gaps hide the snake and
  * it visibly tunnels from one card into the next. requestAnimationFrame only runs while it is visible or
  * fading out. Off under prefers-reduced-motion and for touch input. Colour comes from CSS (.hero-snake).
  */

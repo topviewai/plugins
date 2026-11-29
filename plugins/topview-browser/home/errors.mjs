@@ -3,8 +3,8 @@ import { hasMessage, language, t } from "./locale.mjs";
 const fixedErrors = new Map([
   ["Invalid upload response", "errors.uploadFailed"],
   ["Invalid navigation", "projectOpen.pageFailed"],
-  ["Invalid skill library response", "workbench.scenesFailed"],
-  ["Skill library pagination limit exceeded", "workbench.scenesFailed"],
+  ["Invalid skill library response", "composer.creation.skillsFailed"],
+  ["Skill library pagination limit exceeded", "composer.creation.skillsFailed"],
   ["Invalid project response", "projects.loadFailed"],
   ["Homepage closed", "errors.reconnectPlugin"],
 ]);
@@ -48,7 +48,8 @@ export function localizeHomeError(error, { fallback = "errors.generic", scope = 
   const safeScope = /^[a-z-]{1,40}$/.test(scope) ? scope : "home";
   const safeName = ["Error", "TypeError", "RangeError", "AbortError"].includes(error?.name) ? error.name : "Error";
   const status = Number.isInteger(error?.status) && error.status >= 100 && error.status <= 599 ? error.status : undefined;
-  // Correlation and safe metadata survive, but tokens, raw responses and arbitrary messages do not.
+  // Correlation stays in the console for support/debug. The visible message is
+  // the localized fallback only — never append a diagnostic id to user-facing UI.
   console.warn("[Topview home diagnostic]", { id, scope: safeScope, name: safeName, ...(status ? { status } : {}) });
-  return `${t(fallback)} ${t("errors.diagnosticId", { id })}`;
+  return t(fallback);
 }

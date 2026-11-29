@@ -1,7 +1,43 @@
-/* Page chrome inherits host colors; artwork and photographs retain their own palette. */
+/* Page chrome inherits host colors; artwork and photographs retain their own palette.
+   Dark ≠ invert: surface ladder lightens upward; shadows stay near-black (never --tv-text).
+   Standalone 4175 / no-Host previews must have complete typography, radius, space,
+   shadow and overlay fallbacks — Host tokens still win when injected. */
 :root {
   color-scheme:dark;
-  --tv-default-background:#121212;--tv-default-surface:#1c1c1c;--tv-default-elevated:#292929;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
+  --tv-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tv-dur-fast: 140ms;
+  --tv-dur: 180ms;
+  --tv-space-1: 4px;
+  --tv-space-2: 8px;
+  --tv-space-3: 12px;
+  --tv-space-4: 16px;
+  --tv-space-5: 24px;
+  --tv-space-6: 40px;
+  --tv-space-7: 56px;
+  --tv-radius-xs: 6px;
+  --tv-radius-sm: 8px;
+  --tv-radius-md: 12px;
+  --tv-radius-lg: 16px;
+  --tv-radius-pill: 999px;
+  --tv-control-h: 36px;
+  --tv-control-h-sm: 32px;
+  --tv-hit-min: 36px;
+  --tv-text-xs: 11px;
+  --tv-text-sm: 12px;
+  --tv-text-md: 13px;
+  --tv-text-body: 15px;
+  --tv-text-title: 15px;
+  --tv-line: color-mix(in srgb, var(--tv-text) 8%, transparent);
+  --tv-line-strong: color-mix(in srgb, var(--tv-text) 14%, transparent);
+  --tv-line-muted: color-mix(in srgb, var(--tv-text) 6%, transparent);
+  --tv-fill-quiet: color-mix(in srgb, var(--tv-text) 4%, transparent);
+  --tv-fill-hover: color-mix(in srgb, var(--tv-surface) 88%, transparent);
+  --tv-disabled-opacity: 0.42;
+  --tv-focus-ring: color-mix(in srgb, var(--tv-text) 32%, transparent);
+  --tv-focus-offset: 2px;
+  /* Base → surface → elevated: dimmer base, brighter overlays (Apple elevated / M3 tonal). */
+  --tv-default-background:#121212;--tv-default-surface:#1c1c1c;--tv-default-elevated:#333333;
   --tv-default-text:#eeeeee;--tv-default-muted:#a3a3a3;--tv-default-border:#3a3a3a;
   --tv-default-accent:#bb95e8;--tv-default-accent-text:#24172f;
   --tv-background:var(--tv-host-background,var(--vscode-editor-background,var(--color-background-primary,var(--tv-default-background))));
@@ -12,53 +48,116 @@
   --tv-border:var(--tv-host-border,var(--vscode-panel-border,var(--color-border-primary,var(--tv-default-border))));
   --tv-accent:var(--tv-host-accent,var(--vscode-button-background,var(--color-text-info,var(--tv-default-accent))));
   --tv-accent-text:var(--tv-host-accent-text,var(--vscode-button-foreground,var(--tv-default-accent-text)));
+  --tv-focus-line:color-mix(in srgb,var(--tv-text) 38%,var(--tv-surface));
+  --tv-focus-line-subtle:color-mix(in srgb,var(--tv-text) 20%,var(--tv-surface));
+  /* Always-dark ink for shadows — higher opacity in dark so depth reads without white glow. */
+  --tv-shadow-sm:0 2px 8px #00000080;
+  --tv-shadow-md:0 8px 24px #00000099;
+  --tv-shadow-lg:0 14px 40px #000000b3;
+  --tv-shadow-thumb:0 1px 4px #000000a6;
+  --tv-overlay:var(--tv-elevated);
+  --tv-glyph-ink-filter:brightness(0) invert(1);
   --paper:var(--tv-background);--ink:var(--tv-text);--muted:var(--tv-muted);--line:var(--tv-border);--purple:var(--tv-accent);
 }
 @media(prefers-color-scheme:light){:root:not([data-tv-theme="dark"]){
   color-scheme:light;
-  --tv-default-background:#fafafa;--tv-default-surface:#f0f0f0;--tv-default-elevated:#e5e5e5;
-  --tv-default-text:#292929;--tv-default-muted:#666666;--tv-default-border:#d6d6d6;
-  --tv-default-accent:#7950aa;--tv-default-accent-text:#fff;
+  /* Daylight edit-suite ramp: cool paper neutrals; brand violet only as accent ink. */
+  --tv-default-background:#f3f4f6;--tv-default-surface:#ffffff;--tv-default-elevated:#e8eaee;
+  --tv-default-text:#14161a;--tv-default-muted:#5c6470;--tv-default-border:#d5d8de;
+  --tv-default-accent:#5a2ea6;--tv-default-accent-text:#fff;
+  --tv-shadow-sm:0 2px 8px #0000001f;
+  --tv-shadow-md:0 8px 24px #00000024;
+  --tv-shadow-lg:0 14px 40px #0000002e;
+  --tv-shadow-thumb:0 1px 3px #00000033;
+  --tv-overlay:var(--tv-surface);
+  --tv-glyph-ink-filter:brightness(0);
 }}
 :root[data-tv-theme="light"]{
   color-scheme:light;
-  --tv-default-background:#fafafa;--tv-default-surface:#f0f0f0;--tv-default-elevated:#e5e5e5;
-  --tv-default-text:#292929;--tv-default-muted:#666666;--tv-default-border:#d6d6d6;
-  --tv-default-accent:#7950aa;--tv-default-accent-text:#fff;
+  --tv-default-background:#f3f4f6;--tv-default-surface:#ffffff;--tv-default-elevated:#e8eaee;
+  --tv-default-text:#14161a;--tv-default-muted:#5c6470;--tv-default-border:#d5d8de;
+  --tv-default-accent:#5a2ea6;--tv-default-accent-text:#fff;
+  --tv-shadow-sm:0 2px 8px #0000001f;
+  --tv-shadow-md:0 8px 24px #00000024;
+  --tv-shadow-lg:0 14px 40px #0000002e;
+  --tv-shadow-thumb:0 1px 3px #00000033;
+  --tv-overlay:var(--tv-surface);
+  --tv-glyph-ink-filter:brightness(0);
+}
+:root[data-tv-theme="dark"]{
+  color-scheme:dark;
+  --tv-shadow-sm:0 2px 8px #00000080;
+  --tv-shadow-md:0 8px 24px #00000099;
+  --tv-shadow-lg:0 14px 40px #000000b3;
+  --tv-shadow-thumb:0 1px 4px #000000a6;
+  --tv-overlay:var(--tv-elevated);
+  --tv-glyph-ink-filter:brightness(0) invert(1);
+  --tv-default-muted:#b0b0b0;
+  --tv-default-border:#404040;
 }
 body{background:var(--tv-background);color:var(--tv-text)}
-button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--tv-accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--tv-focus-line)}
 .topbar{border-bottom:0}
 .intro,.text-button,.entry p,.upload p,.upload .formats,.section-title,.section-tabs button,.example-desc,.page-note,.back,.work-brand,.panel-head p,.scene-description,.panel-bottom,.composer-tools button,.prototype-note,.assistant-body .sub,#skill-count,.no-skills{color:var(--tv-muted)}
 .avatar,.close,.file-chip{background:var(--tv-elevated);color:var(--tv-text);border-color:var(--tv-border)}
-.avatar:hover,.avatar[aria-expanded="true"]{background:var(--tv-elevated);border-color:var(--tv-accent)}
+.avatar:hover,.avatar[aria-expanded="true"]{background:var(--tv-elevated);border-color:var(--tv-focus-line)}
 .entry,.upload,.scene-panel,.composer,.skill-search,.empty-recent{background:var(--tv-surface);border-color:var(--tv-border);color:var(--tv-text)}
-.entry:hover,.upload:hover{background:var(--tv-elevated);border-color:var(--tv-accent)}
+.entry:hover,.upload:hover{background:var(--tv-elevated);border-color:var(--tv-focus-line)}
 .entry-icon,.entry-icon.gold,.selected-bar{color:var(--tv-accent)}
 .entry-tags span{background:var(--tv-elevated);border-color:var(--tv-border);color:var(--tv-muted)}
-.section-tabs button.active{color:var(--tv-accent);border-color:var(--tv-accent)}
+.section-tabs button.active{color:var(--tv-accent);border-color:var(--tv-focus-line)}
 .cover{border-color:var(--tv-border)}.example-title,.scene-name{color:var(--tv-text)}
 .example-title span:last-child,.scene-name span{color:var(--tv-muted)}.scene:hover .scene-name span{color:var(--tv-accent)}
 .panel-bottom{border-color:var(--tv-border)}
 .composer textarea,.skill-search input{color:var(--tv-text)}
 .composer textarea::placeholder,.skill-search input::placeholder{color:var(--tv-muted)}
-.composer:focus-within{border-color:var(--tv-accent)}
+.composer:focus-within{border-color:var(--tv-focus-line)}
 .send,.send:hover:not(:disabled),.skill-use{background:var(--tv-accent);color:var(--tv-accent-text);border-color:var(--tv-border)}
 .send:disabled{background:var(--tv-elevated);color:var(--tv-muted)}
 .selected-bar button,.file-chip button{color:var(--tv-muted)}
 .user-message,.context-chip,.add-material,.add-material:hover{background:var(--tv-elevated);border-color:var(--tv-border);color:var(--tv-text)}
-.context-chip{color:var(--tv-accent)}.upload.dragging{background:var(--tv-elevated);outline-color:var(--tv-accent)}
+.context-chip{color:var(--tv-accent)}.upload.dragging{background:var(--tv-elevated);outline-color:var(--tv-focus-line)}
 .credits-card{background:var(--tv-surface);border-color:var(--tv-border)}
 .toast{background:var(--tv-text);color:var(--tv-background)}
 .library-tools{border-color:var(--tv-border)}
 .account-projects{color:var(--tv-text)}
 .account-projects-sort,.account-projects-sort select{background:var(--tv-surface);border-color:var(--tv-border);color:var(--tv-muted)}
 .account-project-card{background:var(--tv-background);border-color:var(--tv-border);color:var(--tv-text)}
-.account-project-card:hover{background:var(--tv-surface);border-color:var(--tv-accent)}
-.account-project-card:focus-visible{outline-color:var(--tv-accent)}
+.account-project-card:hover{background:var(--tv-surface);border-color:var(--tv-focus-line)}
+.account-project-card:focus-visible{outline-color:var(--tv-focus-line)}
 .account-project-time{color:var(--tv-muted)}
 .account-project-collage{background:var(--tv-border)}
 .account-project-cover,.account-project-cover-1,.account-project-cover-2{background:var(--tv-elevated)}
 .account-projects-status{background:var(--tv-surface);border-color:var(--tv-border)}
 .account-projects-status-title{color:var(--tv-text)}.account-projects-status-description{color:var(--tv-muted)}
 .account-projects-retry{background:var(--tv-elevated);border-color:var(--tv-border);color:var(--tv-accent)}
+
+
+/* Utility clear on type=search: the native WebKit/Blink control is a brand-colored
+   ×. Mask a same-size glyph with --tv-muted so light/dark stay in the 3–4 layer
+   gray ramp; never use --tv-accent on these utility icons. */
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  background-color: var(--tv-muted);
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 3l10 10M13 3L3 13'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 10px 10px;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3 3l10 10M13 3L3 13'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 10px 10px;
+  cursor: pointer;
+}
+input[type="search"]::-webkit-search-cancel-button:hover,
+input[type="search"]::-webkit-search-cancel-button:active {
+  background-color: var(--tv-text);
+}

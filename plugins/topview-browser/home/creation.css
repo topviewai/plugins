@@ -1,0 +1,2509 @@
+.hero-stage {max-width:960px;margin:0 auto 36px}
+.hero-stage .hero-heading {display:flex;justify-content:center;margin:0 0 32px}
+.hero-stage .wordmark-logo {width:180px;height:auto}
+.creation-modes {display:flex;width:fit-content;margin:0 auto 12px;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:12px;padding:3px}
+#creation-box button,#creation-box select {font:inherit;cursor:pointer}
+.creation-modes button {padding:6px 20px;border:none;border-radius:10px;background:transparent}
+.creation-modes [aria-pressed=true],.creation-body {background:var(--surface,Canvas)}
+.creation-body {padding:16px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:16px}
+#creation-text {background:transparent;color:inherit;width:100%;resize:vertical;font:inherit;padding:6px 0;border:0}
+.creation-controls,#creation-options,#reference-tiles {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#creation-options select {border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;background:var(--surface,Canvas);min-height:32px;max-width:100%;padding:3px 8px}
+#creation-submit {margin-inline-start:auto}
+#creation-box :disabled {opacity:.45;cursor:default}
+.hero-stage .studio-row {display:grid;grid-template-areas:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:32px}
+.hero-stage .studio-row .hero-card {grid-column:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;height:auto;min-height:50px;padding:12px 16px;border-radius:12px;background:transparent}
+.hero-stage .studio-row .hero-card-icon {position:static;width:20px;height:20px}
+.motion-ae-icon {border:1px solid;border-radius:4px;font-size:10px;display:grid;place-items:center}
+/* Reference media and its caption are separate controls, never Canvas-colored pills. */
+#creation-box {--ref-action-bg:#202020eb;--ref-action-text:#fff;--ref-action-hover:#111}
+@media (prefers-color-scheme:light){:root:not([data-tv-theme="dark"]) #creation-box {--ref-action-bg:#f7f7f7;--ref-action-text:#454545;--ref-action-hover:#eaeaea}}
+:root[data-tv-theme="light"] #creation-box {--ref-action-bg:#f7f7f7;--ref-action-text:#454545;--ref-action-hover:#eaeaea}
+#reference-tiles {gap:12px;align-items:flex-start;overflow:visible;padding:6px 2px 0}
+#reference-tiles:empty {display:none;padding:0}
+.ref-tile {position:relative;flex:0 0 90px;width:90px;min-width:0;text-align:center;overflow:visible}
+.ref-media {position:relative;box-sizing:border-box;width:90px;height:90px;overflow:hidden;border:1px solid var(--tv-border);border-radius:12px;background:var(--tv-surface)}
+.ref-media img {display:block;width:100%;height:100%;object-fit:cover}
+#creation-box .ref-label {display:block;width:100%;height:24px;margin:4px 0 0;padding:0;border:0;border-radius:4px;background:transparent;color:var(--tv-muted);font-size:12px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#creation-box .ref-action {position:absolute;z-index:2;display:grid;place-items:center;box-sizing:border-box;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--ref-action-bg);color:var(--ref-action-text);opacity:0;pointer-events:none;transition:opacity .12s ease,background-color .12s ease}
+#creation-box .ref-replace {top:32px;inset-inline-start:32px}
+#creation-box .ref-remove {top:-6px;inset-inline-end:-6px}
+#creation-box .ref-action svg {width:14px;height:14px;pointer-events:none}
+#creation-box .ref-tile:is(:hover,:focus-within) .ref-action {opacity:1;pointer-events:auto}
+#creation-box .ref-action:hover:enabled {background:var(--ref-action-hover)}
+#creation-box .ref-tile:is(:hover,:focus-within) .ref-action:disabled {opacity:.45;cursor:default}
+.ref-progress {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:inherit;background:#1118;color:#fff;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
+.ref-progress svg {width:32px;height:32px;transform:rotate(-90deg)}
+.ref-progress circle {fill:none;stroke:currentColor;stroke-width:2}
+.ref-progress .ref-progress-track {opacity:.28}
+#creation-box #reference-tiles > #reference-add {flex:0 0 90px;box-sizing:border-box;width:90px;height:90px;min-height:0;margin:0;padding:0;display:grid;place-items:center;border:1px dashed var(--tv-border);border-radius:12px;background:transparent;color:var(--tv-muted)}
+#creation-box #reference-tiles > #reference-add svg {width:22px;height:22px}
+#creation-box #reference-tiles > #reference-add:hover:enabled {border-color:var(--tv-muted);background:var(--tv-surface)}
+@media (hover:none) and (pointer:coarse){#creation-box .ref-action {opacity:1;pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){#creation-box .ref-action {transition:none}}
+@media (max-width:600px){.hero-stage .studio-row {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.account-projects-status:has(.account-projects-connect) {text-align:center;padding:28px 12px}
+.account-projects-connect {font:inherit;background:CanvasText;color:Canvas;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.account-projects:has(.account-projects-connect) > :is(.account-projects-header,.board-row,.account-projects-grid,.account-projects-actions) {display:none}
+
+/* Match the host palette, including explicitly selected light and dark themes. */
+.hero-stage {width:100%;box-sizing:border-box}
+#creation-box {color:var(--tv-text);font-size:14px;line-height:1.45;min-width:0;max-width:100%;box-sizing:border-box}
+.creation-modes {background:var(--tv-surface);border:1px solid color-mix(in srgb,var(--tv-text) 6%,var(--tv-surface));padding:3px;gap:2px}
+#creation-box .creation-modes button {color:var(--tv-muted);font-size:13px;font-weight:550;padding:5px 18px}
+#creation-box .creation-modes [aria-pressed=true] {background:var(--tv-background);color:var(--tv-text);box-shadow:0 1px 3px #0002}
+.creation-body {box-sizing:border-box;width:100%;border-color:var(--tv-border);background:color-mix(in srgb,var(--tv-background) 85%,var(--tv-surface));padding:14px 16px;border-radius:15px}
+.creation-body:focus-within {border-color:var(--tv-border)}
+#creation-text {box-sizing:border-box;resize:none;color:var(--tv-text);font-size:15px;line-height:1.5;min-height:76px}
+#creation-text::placeholder {color:var(--tv-muted)}
+/* Parameter popover and specialized toolbar controls keep their own systems;
+   do not apply a 32px bordered chrome reset to every .creation-controls button/select. */
+#creation-options select {display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;height:32px;min-width:32px;padding:0 9px;border:1px solid var(--tv-border);border-radius:8px;background:var(--tv-surface);color:var(--tv-text);font-size:13px;line-height:1.2}
+#creation-skill span {max-width:15ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-stage .studio-row .hero-card {order:0;grid-area:auto;align-self:stretch;box-sizing:border-box;margin:0;padding:12px 14px;min-width:0;gap:9px;border:1px solid var(--tv-border);background:var(--tv-background);color:var(--tv-text);transition:background .15s,border-color .15s,transform .15s}
+.hero-stage .studio-row .hero-card-icon {flex:none;display:inline-grid;place-items:center;align-self:center;width:18px;height:18px;margin:0;color:var(--tv-muted)}
+.hero-stage .studio-row .hero-card-label {font-family:inherit;font-size:14px;font-weight:400;line-height:1.25}
+.hero-stage .studio-row .motion-ae-icon {box-sizing:border-box;border:1.4px solid currentColor;border-radius:4px;font-size:9px}
+.hero-stage .studio-row .hero-card:is(:hover,:focus-visible) {border-color:var(--tv-focus-line);background:var(--tv-surface);box-shadow:0 2px 8px #0001}
+.hero-stage .studio-row .hero-card:is(:hover,:focus-visible) .hero-card-icon {color:var(--tv-accent)}
+.hero-stage .studio-row .hero-card:active {background:var(--tv-elevated);transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){.hero-stage .studio-row .hero-card {transition:none;transform:none}}
+.account-projects .account-projects-status:has(.account-projects-connect) {background:transparent;border:0;padding:32px 16px}
+.account-projects .account-projects-connect {margin-top:14px;background:var(--tv-text);color:var(--tv-background);font-size:13px;font-weight:550;padding:9px 16px}
+/* Keep the existing native select behavior: shared field chrome, not a partial combobox. */
+.creation-controls,#creation-options {gap:8px;min-width:0;max-width:100%}
+#creation-box select,#creation-skills select {box-sizing:border-box;min-width:0;max-width:100%;font:inherit;color-scheme:inherit;text-overflow:ellipsis}
+#creation-box select option,#creation-skills select option {background:var(--tv-background);color:var(--tv-text)}
+#creation-box select option:checked,#creation-skills select option:checked {background:var(--tv-elevated);color:var(--tv-text)}
+#creation-model {max-inline-size:min(100%,26ch)}
+#creation-skills {box-sizing:border-box;width:min(980px,92vw);max-height:calc(100dvh - 32px);border-radius:16px;border:1px solid var(--tv-border);background:var(--tv-background);color:var(--tv-text);padding:20px;box-shadow:var(--tv-modal-shadow,0 16px 48px #0003);overflow:auto}
+#creation-skills::backdrop {background:#0005}
+#creation-skills header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+#creation-skills-title {font-size:16px;font-weight:600;line-height:1.4}
+#creation-skills :is(input,select,button) {font:inherit;color:inherit}
+#creation-skills :is(input,select) {height:36px;padding:0 10px;border:1px solid var(--tv-border);border-radius:8px;background:var(--tv-surface);font-size:13px}
+#creation-skills input {box-sizing:border-box;width:auto;min-width:0;flex:1}
+#creation-skills input::placeholder {color:var(--tv-muted)}
+#creation-skills [data-close] {display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--tv-muted);font-size:24px;line-height:1;font-weight:300}
+#creation-skills [data-close]:hover {background:var(--tv-surface);color:var(--tv-text)}
+.skill-filters {display:flex;gap:10px;align-items:center}
+.skill-category {position:relative;display:inline-flex;max-width:100%}
+#creation-skills .skill-category select {appearance:none;padding-inline-end:32px}
+#creation-skills .skill-category .creation-parameter-trigger {width:100%;min-height:36px;justify-content:space-between;gap:14px;padding-inline:10px 13px;border:1px solid var(--tv-border);border-radius:8px;background:var(--tv-surface);font-size:13px;cursor:pointer}
+#creation-skills .skill-category .creation-parameter-trigger[aria-expanded="true"] {background:var(--tv-elevated)}
+#creation-skills .skill-category .creation-parameter {display:inline-grid;grid-template-columns:minmax(0,1fr)}
+.skill-category .creation-parameter-trigger,.skill-category-size {grid-area:1 / 1;min-width:0}
+.skill-category-size {display:grid;visibility:hidden;padding-inline:11px 35px;font-size:13px;white-space:nowrap}
+.skill-category-size > span {grid-area:1 / 1}
+
+@media(max-width:480px){.skill-category .creation-parameter {width:100%}}
+
+.skill-category:has(> select)::after {content:"";position:absolute;inset-inline-end:13px;top:50%;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;color:var(--tv-muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(forced-colors:active){
+  #creation-skills .skill-category select {appearance:auto;padding-inline-end:10px}
+  .skill-category:has(> select)::after {display:none}
+}
+.skill-results {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));gap:12px;max-height:60vh;overflow:auto;margin-top:16px;padding:3px;font-size:13px}
+#creation-skills .skill-results button {min-width:0;overflow:hidden;text-align:start;padding:10px;border:1px solid var(--tv-border);border-radius:10px;background:var(--tv-surface);font-size:13px;font-weight:550}
+#creation-skills .skill-results button:hover {background:var(--tv-elevated)}
+.skill-results img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.skill-results small {margin-top:5px;font-weight:400;color:var(--tv-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.skill-results[data-state]:not([data-state="ready"]) {display:grid;place-content:center;min-height:180px;text-align:center;color:var(--tv-muted);padding:24px;overflow-wrap:anywhere}
+/* Preserve the existing card treatment; one focus indicator per active control. */
+#home {--tv-accent:var(--tv-muted);--purple:var(--tv-muted);--tv-accent-text:var(--tv-background)}
+#home .creation-body {border-radius:20px;box-shadow:0 3px 16px color-mix(in srgb,var(--tv-text) 5%,transparent)}
+#home .creation-body:focus-within {border-color:var(--tv-border);box-shadow:0 3px 16px color-mix(in srgb,var(--tv-text) 5%,transparent)}
+#creation-box :is(input,textarea,select):not(.creation-settings-select),#creation-skills :is(button,input,select) {box-shadow:none}
+#creation-box :is(button,input,select,textarea):focus:not(:focus-visible),#creation-skills :is(button,input,select):focus:not(:focus-visible) {outline:none}
+#creation-box button:focus-visible,#creation-skills button:focus-visible {outline:2px solid var(--tv-focus-ring);outline-offset:var(--tv-focus-offset)}
+#home #creation-text:is(:focus,:focus-visible) {outline:0;box-shadow:none;border:0}
+/* Inputs show a single 1px border change, never border + outside ring + shadow. */
+.hero-stage {--creation-focus-border:color-mix(in srgb,var(--tv-text) 14%,var(--tv-background))}
+@media (prefers-color-scheme:light){:root:not([data-tv-theme="dark"]) .hero-stage {--creation-focus-border:color-mix(in srgb,var(--tv-text) 18%,var(--tv-background))}}
+:root[data-tv-theme="light"] .hero-stage {--creation-focus-border:color-mix(in srgb,var(--tv-text) 18%,var(--tv-background))}
+#creation-box :is(input,select):focus,#creation-skills :is(input,select):focus {outline:none;box-shadow:none;border-color:var(--creation-focus-border)}
+#creation-skills input[type="search"]:focus {border-color:var(--tv-focus-line-subtle)}
+#home .creation-body:has(#creation-text:focus,#creation-prompt-input:focus) {outline:none;box-shadow:none;border-color:var(--creation-focus-border)}
+@media (forced-colors:active){#creation-box :is(input,select):focus-visible,#creation-skills :is(input,select):focus-visible,#home .creation-body:has(#creation-text:focus-visible) {outline:1px solid Highlight;outline-offset:1px}}
+@media (max-width:480px){#creation-skills {padding:16px}.skill-filters {align-items:stretch;flex-direction:column}.skill-filters :is(select,input) {width:100%;flex:none}.skill-results {max-height:55vh}}
+
+/* Current Skill is indicated by shape as well as tone, without changing selection behavior. */
+#creation-skills .skill-results button {position:relative}
+#creation-skills .skill-results button[aria-pressed="true"] {background:var(--tv-elevated)}
+.skill-current-mark {position:absolute;z-index:1;top:8px;inset-inline-end:8px;display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--tv-border);border-radius:50%;background:var(--tv-background);color:var(--tv-text);font-size:13px;line-height:1;pointer-events:none}
+/* Fine neutral default boundaries; focus remains the existing distinct 1px input state. */
+#home {--home-container-line:color-mix(in srgb,var(--tv-text) 7%,var(--tv-background));--home-control-line:color-mix(in srgb,var(--tv-text) 8%,var(--tv-surface));--home-hover-line:color-mix(in srgb,var(--tv-text) 18%,var(--tv-background));--home-entry-surface:var(--tv-surface);--home-entry-hover:var(--tv-elevated)}
+#home .creation-body,#home .creation-body:focus-within {border-color:var(--home-container-line);box-shadow:none}
+#home .creation-body:has(#creation-text:focus,#creation-prompt-input:focus) {border-color:var(--creation-focus-border);box-shadow:none}
+#home .hero-stage .studio-row .hero-card {border-color:transparent;background:var(--home-entry-surface);box-shadow:none;transform:none;transition:background-color .15s}
+#home .hero-stage .studio-row .hero-card:hover:not(:focus-visible) {border-color:transparent;background:var(--home-entry-hover);box-shadow:none;transform:none}
+#home .hero-stage .studio-row .hero-card:focus-visible {border-color:transparent;background:var(--home-entry-hover);outline:1px solid var(--creation-focus-border);outline-offset:2px;box-shadow:none;transform:none}
+@media(forced-colors:active){#home .hero-stage .studio-row .hero-card:focus-visible {outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){#home .hero-stage .studio-row .hero-card {transition:none}}
+
+/* Compact parameter popovers share native select values, not the model picker. */
+:is(#creation-box,#creation-skills) .creation-parameter {display:inline-flex;min-width:0;max-width:100%}
+:is(#creation-box,#creation-skills) .creation-parameter > select[hidden] {display:none}
+:is(#creation-box,#creation-skills) .creation-parameter-trigger {display:inline-flex;align-items:center;gap:8px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+:is(#creation-box,#creation-skills) .creation-parameter-trigger::after {content:"";flex:none;width:5px;height:5px;border-inline-end:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7}
+#creation-box .creation-parameter-trigger[aria-expanded="true"] {background:var(--tv-elevated)}
+#home .creation-parameter-menu {position:fixed;inset:auto;margin:0;padding:6px;box-sizing:border-box;max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain;background:var(--tv-background);color:var(--tv-text);border:1px solid var(--home-control-line,var(--tv-border));border-radius:12px;box-shadow:0 4px 16px #00000014;font:inherit;font-size:13px;line-height:1.4}
+#home .creation-parameter-menu:popover-open {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#home .creation-parameter-menu [role="option"] {display:flex;align-items:center;gap:8px;min-width:0;min-height:36px;padding:7px 9px;box-sizing:border-box;border-radius:7px;cursor:pointer;outline:none}
+#home .creation-parameter-menu [role="option"]:hover {background:color-mix(in srgb,var(--tv-text) 4%,var(--tv-background))}
+#home .creation-parameter-menu [aria-selected="true"] {background:var(--tv-surface);font-weight:550}
+#home .creation-parameter-menu [role="option"]:focus-visible {outline:1px solid var(--creation-focus-border);outline-offset:-1px}
+#home .creation-parameter-menu [aria-disabled="true"] {opacity:.45;cursor:default}
+.parameter-option-label {min-width:0;overflow-wrap:anywhere}
+.parameter-option-check {margin-inline-start:auto;flex:none;visibility:hidden}
+[aria-selected="true"] > .parameter-option-check {visibility:visible}
+.parameter-ratio-slot {display:grid;place-items:center;width:20px;height:20px;flex:none;color:var(--tv-muted)}
+.parameter-ratio-glyph {box-sizing:border-box;border:1px solid currentColor;border-radius:2px}
+.parameter-ratio-glyph.is-auto {width:17px;height:14px;border-style:dashed}
+.parameter-ratio-glyph.is-unspecified {visibility:hidden}
+@media(forced-colors:active){#creation-box .creation-parameter-trigger:focus-visible,#home .creation-parameter-menu [role="option"]:focus-visible {outline:1px solid Highlight;outline-offset:-1px}}
+
+/* One quiet creation shell and a lightweight toolbar; keep the existing order/wrapping. */
+#creation-box .creation-controls select:focus-visible {outline:2px solid var(--tv-focus-ring);outline-offset:var(--tv-focus-offset)}
+#creation-box .creation-parameter[data-parameter="model"] {max-width:min(100%,32ch)}
+#creation-box .creation-parameter[data-parameter="model"] .creation-parameter-trigger {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-end:23px;position:relative}
+#creation-box .creation-parameter[data-parameter="model"] .creation-parameter-trigger::after {position:absolute;inset-inline-end:9px;top:14px}
+
+/* Pointer activation is intentionally quieter than keyboard navigation. */
+:root[data-home-focus-modality="pointer"] #creation-box .creation-controls :is(button,select):focus,
+:root[data-home-focus-modality="pointer"] #home .creation-parameter-menu [role="option"]:focus {outline:none;box-shadow:none}
+#home {--home-pointer-input-border:color-mix(in srgb,var(--tv-text) 14%,var(--tv-background))}
+:root[data-home-focus-modality="pointer"] #home .creation-body:has(#creation-text:focus,#creation-prompt-input:focus) {border-color:var(--home-pointer-input-border)}
+
+#creation-skills .skill-card {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}
+.skill-cover {display:block;position:relative;width:100%;aspect-ratio:16/9;flex:none;overflow:hidden;border-radius:6px;background:var(--tv-elevated)}
+.skill-cover::before {content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 45%,color-mix(in srgb,var(--tv-muted) 12%,transparent) 46% 65%,transparent 66%)}
+.skill-cover img {position:absolute;inset:0;height:100%;margin:0;visibility:hidden}
+.skill-cover.has-cover img {visibility:visible}
+.skill-card-title {display:block;overflow-wrap:anywhere}
+.skill-card small {margin-top:0}
+.skill-title-placeholder,.skill-text-placeholder {display:block;background:var(--tv-elevated);border-radius:3px;height:8px;width:62%;margin-block:4px}
+.skill-text-placeholder {width:83%;margin-block-end:12px;box-shadow:0 12px var(--tv-elevated)}
+.skill-results[data-state="loading"] {place-content:start;grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));padding:3px}
+.skill-skeleton {min-width:0;padding:10px 10px 18px;background:var(--tv-surface);border:1px solid var(--tv-border);border-radius:10px}
+
+#creation-box .creation-controls #creation-retry[hidden],#creation-retry[hidden]{display:none!important}
+#creation-box #creation-settings-trigger[hidden],#creation-settings-trigger[hidden]{display:none!important}
+
+
+/* Canvas-aligned settings / media / mention / credit — adapted to current Home tokens */
+.topbar {
+  height: var(--tv-space-7);
+  padding: 0 var(--tv-space-5);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+  border-bottom: 0 !important;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--tv-space-2);
+  overflow: visible;
+}
+.topbar-signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tv-hit-min);
+  padding: 0 var(--tv-space-3);
+  border: 1px solid var(--tv-line);
+  border-radius: var(--tv-radius-pill);
+  background: transparent;
+  color: var(--tv-muted);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--tv-dur-fast) var(--tv-ease),
+    border-color var(--tv-dur-fast) var(--tv-ease),
+    background-color var(--tv-dur-fast) var(--tv-ease);
+}
+.topbar-signin[hidden],
+.topbar-credits[hidden],
+.account-menu[hidden],
+.avatar[hidden],
+.account-projects .board-row[hidden],
+.account-projects-actions[hidden],
+.account-projects [hidden],
+.creation-settings-panel[hidden],
+.creation-settings-menu[hidden] {
+  display: none !important;
+}
+body[data-auth="signed-out"] .account-menu {
+  display: none !important;
+}
+.topbar-signin:hover {
+  color: var(--tv-text);
+  border-color: var(--tv-line-strong);
+  background: var(--tv-fill-quiet);
+}
+.topbar-signin:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.topbar-credits {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tv-hit-min);
+  padding: 0 var(--tv-space-3);
+  border: 1px solid var(--tv-line);
+  border-radius: var(--tv-radius-pill);
+  background: color-mix(in srgb, var(--tv-text) 5%, var(--tv-surface));
+  color: var(--tv-text);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    border-color var(--tv-dur-fast) var(--tv-ease);
+}
+.topbar-credits[hidden] {
+  display: none !important;
+}
+body[data-auth="signed-out"] .topbar-credits {
+  display: none !important;
+}
+.topbar-credits:hover {
+  background: var(--tv-surface);
+  border-color: var(--tv-line-strong);
+}
+.topbar-credits:active {
+  background: var(--tv-elevated);
+}
+.topbar-credits:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.topbar-credits .credits-amount {
+  min-width: 1.5ch;
+  font-variant-numeric: tabular-nums;
+}
+.topbar-credits .credits-amount[data-state="loading"] {
+  min-width: 3ch;
+  color: var(--tv-muted);
+}
+.topbar-credits .credits-amount[data-state="unavailable"] {
+  color: var(--tv-muted);
+}
+.topbar-credits svg,
+.topbar-credits-icon {
+  flex: 0 0 auto;
+  color: inherit;
+  fill: currentColor;
+  opacity: 0.9;
+}
+
+/* Creation prompt */
+.creation-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tv-space-3);
+  width: 100%;
+}
+.creation-mode {
+  display: inline-flex;
+  align-self: center;
+  gap: var(--tv-space-1);
+  padding: var(--tv-space-1);
+  margin-inline: auto;
+  border-radius: 10px;
+  /* Recessed track (sunken); selected pill climbs via --tv-overlay. */
+  background: color-mix(in srgb, var(--tv-text) 5.5%, var(--tv-background));
+  box-shadow: inset 0 1px 2px #00000040;
+  width: fit-content;
+}
+:root[data-tv-theme="light"] .creation-mode {
+  box-shadow: inset 0 1px 1px #00000014;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tv-theme="dark"]) .creation-mode {
+    box-shadow: inset 0 1px 1px #00000014;
+  }
+}
+.creation-mode button {
+  min-width: 72px;
+  min-height: var(--tv-control-h-sm);
+  height: var(--tv-control-h-sm);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 66%, transparent);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    color var(--tv-dur-fast) var(--tv-ease),
+    box-shadow var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-mode button:hover:not([aria-selected="true"]) {
+  color: var(--tv-text);
+  background: color-mix(in srgb, var(--tv-text) 7%, transparent);
+}
+.creation-mode button[aria-selected="true"] {
+  /* Light: paper surface on gray track. Dark: elevated step above the track. */
+  background: var(--tv-overlay);
+  color: var(--tv-text);
+  box-shadow: var(--tv-shadow-sm);
+  font-weight: 600;
+}
+.creation-mode button:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tv-space-3);
+  padding: var(--tv-space-4);
+  border: 1px solid var(--tv-line);
+  border-radius: var(--tv-radius-lg);
+  background: var(--tv-surface);
+  box-shadow: var(--tv-shadow-sm);
+  transition: border-color var(--tv-dur-fast) var(--tv-ease);
+}
+/* Stable outer shell: reference tiles / long prompts scroll inside, toolbar stays put.
+   t215: previous default (d6d9a1e empty .creation-body, measured) + one prompt line.
+   Desktop empty was 138px; 15px * line-height 1.55 = 23.25px → 161px.
+   Narrow 390px empty was 216px (≤520 stacked toolbar) + 23.25px line + 4px for 36px toolbar capsules → 243px.
+   t217: mid-width wrap came from the model-params trigger not shrinking, not from a missing
+   height band. Truncate the summary with ellipsis so 521–640 stay on the single-row
+   path (empty desktop is not the stacked 243). The stacked-toolbar breakpoint
+   (max-width: 520px) keeps its own height. Do not use overflow-x: hidden to hide narrow overflow.
+   t221: with refs, media was flex-shrunk below the 56px tile (desktop ~45.56px, 521 ~40px,
+   long prompt ~4px) and overflow:auto cropped half the thumb. Reserving one full tile row
+   left the editor short of one 23.25px line, so the shell grows by 0.8 line ≈ 18.6px,
+   rounded to 19px (180 / 262). Empty and with-refs stay the same outer height; do not
+   return mid-width to 248. */
+.creation-body {
+  --creation-media-row-height: 56px;
+  --creation-body-stable-height: 180px;
+  height: var(--creation-body-stable-height);
+  min-height: var(--creation-body-stable-height);
+  max-height: var(--creation-body-stable-height);
+  overflow: visible;
+}
+@media (max-width: 520px) {
+  .creation-body {
+    --creation-body-stable-height: 262px;
+  }
+}
+
+/* Light only: quieter lift than --tv-shadow-sm; dark keeps the stronger ink shadow. */
+:root[data-tv-theme="light"] .creation-body {
+  box-shadow: 0 1px 3px #0000000f, 0 1px 2px #0000000a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tv-theme="dark"]) .creation-body {
+    box-shadow: 0 1px 3px #0000000f, 0 1px 2px #0000000a;
+  }
+}
+/* Dark: softer edge — avoid a bright hairline reading as white glow. */
+:root[data-tv-theme="dark"] .creation-body {
+  border-color: color-mix(in srgb, var(--tv-text) 5%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tv-theme="light"]) .creation-body {
+    border-color: color-mix(in srgb, var(--tv-text) 5%, transparent);
+  }
+}
+.creation-body:focus-within {
+  border-color: var(--tv-line-strong);
+}
+:root[data-tv-theme="dark"] .creation-body:focus-within {
+  border-color: color-mix(in srgb, var(--tv-text) 12%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tv-theme="light"]) .creation-body:focus-within {
+    border-color: color-mix(in srgb, var(--tv-text) 12%, transparent);
+  }
+}
+
+/* Reference media — Canvas upload row, plugin tokens */
+.creation-media {
+  min-height: 0;
+}
+/* Pull prompt up toward the media strip; keep .creation-body gap for toolbar.
+   t221: do not flex-shrink below one 56px tile row, and cap at that row so a
+   wrapped second row cannot peek as a half-cropped thumb. Extra rows scroll
+   with mandatory snap. */
+.creation-media:not([hidden]) {
+  flex: 0 0 auto;
+  min-height: var(--creation-media-row-height);
+  max-height: var(--creation-media-row-height);
+  overflow: auto;
+  margin-bottom: calc(var(--tv-space-1) - var(--tv-space-3));
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+}
+.creation-media:not([hidden]) .creation-media-tile,
+.creation-media:not([hidden]) .creation-media-slot {
+  scroll-snap-align: start;
+}
+.creation-media[hidden] {
+  display: none !important;
+}
+.creation-media.is-drop .creation-media-row {
+  background: var(--tv-fill-quiet);
+}
+.creation-media-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 56px;
+  border: 0;
+}
+.creation-media-add-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+/* Canvas ImageReference / UnifiedOmni: 44×44 + only, no type label */
+.creation-media-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--tv-text) 4.5%, transparent);
+  color: color-mix(in srgb, var(--tv-text) 62%, transparent);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.creation-media-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-background);
+  color: color-mix(in srgb, var(--tv-text) 62%, transparent);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    color var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-media-add:hover:not(:disabled) {
+  color: color-mix(in srgb, var(--tv-text) 84%, transparent);
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+.creation-media-slot:hover {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+.creation-media-add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.creation-media-add:focus-visible,
+.creation-media-slot:focus-visible,
+.creation-media-action:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-media-add-plus {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 400;
+}
+.creation-media-slot-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  max-width: 100%;
+  padding: 0 2px;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: center;
+}
+.creation-media-slot-label-line {
+  display: block;
+  max-width: 100%;
+}
+.creation-media-slot {
+  position: relative;
+}
+.creation-media-slot.has-file {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+/* Cover only — name overlays the bottom strip inside the thumb. */
+.creation-media-tile {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 56px;
+}
+.creation-media-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tv-text) 14%, transparent);
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-background);
+}
+.creation-media-thumb img,
+.creation-media-thumb video,
+.creation-media-slot.has-file img,
+.creation-media-slot.has-file video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.creation-media-kind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--tv-text) 55%, transparent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.creation-media-role {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 3px 4px 2px;
+  border-radius: 0 0 calc(var(--tv-radius-sm) - 1px) calc(var(--tv-radius-sm) - 1px);
+  background: color-mix(in srgb, var(--tv-text) 58%, transparent);
+  color: var(--tv-background);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity var(--tv-dur-fast) var(--tv-ease);
+}
+/* Yield the bottom strip to corner actions while they are visible. */
+.creation-media-thumb:hover .creation-media-role,
+.creation-media-thumb:focus-within .creation-media-role {
+  opacity: 0;
+}
+/* Canvas EditableReference: sort TL · replace BL · remove TR · @ BR */
+.creation-media-actions {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.creation-media-thumb:hover .creation-media-actions .creation-media-action,
+.creation-media-thumb:focus-within .creation-media-actions .creation-media-action {
+  opacity: 1;
+  pointer-events: auto;
+}
+.creation-media-action {
+  --tv-media-action-inset: 2px;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--tv-text) 18%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tv-text) 86%, transparent);
+  color: var(--tv-background);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    border-color var(--tv-dur-fast) var(--tv-ease),
+    opacity var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-media-action:hover,
+.creation-media-action:focus-visible {
+  background: color-mix(in srgb, var(--tv-text) 72%, transparent);
+  border-color: color-mix(in srgb, var(--tv-text) 40%, transparent);
+  outline: none;
+}
+/* Delete stays dark on hover — never flip to light surface (was washing out ×) */
+.creation-media-action--remove:hover,
+.creation-media-action--remove:focus-visible {
+  background: color-mix(in srgb, var(--tv-text) 92%, transparent);
+  border-color: color-mix(in srgb, var(--tv-text) 55%, transparent);
+  color: var(--tv-background);
+}
+.creation-media-tile--sortable {
+  cursor: grab;
+}
+.creation-media-tile--sortable[data-reference-dragging="1"] {
+  cursor: grabbing;
+}
+.creation-media-action--sort {
+  top: var(--tv-media-action-inset);
+  left: var(--tv-media-action-inset);
+  cursor: grab;
+}
+.creation-media-action--sort:active {
+  cursor: grabbing;
+}
+.creation-media-action--replace {
+  bottom: var(--tv-media-action-inset);
+  left: var(--tv-media-action-inset);
+}
+.creation-media-action--remove {
+  top: var(--tv-media-action-inset);
+  right: var(--tv-media-action-inset);
+}
+.creation-media-action--mention {
+  bottom: var(--tv-media-action-inset);
+  right: var(--tv-media-action-inset);
+}
+/* Canvas EditableReference drag reorder — dim source + gap insertion line. */
+.creation-media-tile[data-reference-dragging="1"] {
+  opacity: 0.45;
+}
+.creation-media-tile[data-reference-insertion]::after {
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  border-radius: 2px;
+  z-index: 6;
+  background: var(--tv-text);
+  content: "";
+  pointer-events: none;
+}
+.creation-media-tile[data-reference-insertion="before"]::after {
+  left: -4px;
+}
+.creation-media-tile[data-reference-insertion="after"]::after {
+  right: -4px;
+}
+.creation-media-slot-hit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.creation-media-preview {
+  position: fixed;
+  z-index: 80;
+  width: min(260px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--tv-line-strong);
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-overlay);
+  box-shadow: var(--tv-shadow-lg);
+  pointer-events: auto;
+}
+.creation-media-preview img,
+.creation-media-preview video {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-background);
+}
+.creation-media-preview video::-webkit-media-controls {
+  display: none !important;
+}
+.creation-media-preview video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+#creation-video-tool-field[hidden],
+#creation-duration-field[hidden],
+#creation-draft-field[hidden],
+#creation-omni-task[hidden],
+#creation-video-resolution-row[hidden],
+#creation-credit-cost[hidden],
+#creation-duration-mode[hidden],
+#creation-duration-slider[hidden],
+#creation-duration-auto-hint[hidden] {
+  display: none !important;
+}
+#creation-duration-field {
+  margin-bottom: 12px;
+}
+/* Canvas DurationSlider + Custom/Auto — fixed shell so mode switch does not reflow */
+.creation-duration-mode {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tv-text) 7%, var(--tv-background));
+  box-sizing: border-box;
+}
+.creation-duration-mode-btn {
+  box-sizing: border-box;
+  min-width: 58px;
+  height: 22px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 45%, transparent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.creation-duration-mode-btn[aria-pressed="true"] {
+  background: var(--tv-overlay);
+  color: var(--tv-text);
+  box-shadow: var(--tv-shadow-thumb);
+}
+.creation-duration-mode-btn:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-duration-mode-btn:hover:not([aria-pressed="true"]) {
+  color: color-mix(in srgb, var(--tv-text) 85%, transparent);
+}
+.creation-duration-slider {
+  /* Inset equals half the 18px thumb so ticks/track/labels follow native range travel. */
+  /* Size to visible content (value + track + end labels). Do not reserve the old
+     108px/66px shell — that leftover sat between the 5s/10s labels and the next
+     module title. Custom/Auto still share height because Auto keeps the track
+     in-flow (visibility: hidden) rather than collapsing it. */
+  --creation-slider-thumb-size: 18px;
+  --creation-slider-inset: calc(var(--creation-slider-thumb-size) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 0 0;
+}
+.creation-duration-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+  min-height: 26px;
+}
+.creation-duration-slider-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.creation-duration-auto-hint {
+  position: absolute;
+  inset: 0 4px auto;
+  margin: 0;
+  padding: 6px 0 0;
+  color: color-mix(in srgb, var(--tv-text) 42%, transparent);
+  font-size: 10px;
+  line-height: 14px;
+  pointer-events: none;
+}
+.creation-duration-slider[data-duration-mode="auto"] .creation-duration-slider-input,
+.creation-duration-slider[data-duration-mode="auto"] .creation-duration-slider-ticks,
+.creation-duration-slider[data-duration-mode="auto"] .creation-duration-slider-limits {
+  visibility: hidden;
+  pointer-events: none;
+}
+.creation-duration-slider[data-duration-mode="custom"] .creation-duration-auto-hint {
+  visibility: hidden;
+}
+.creation-duration-slider-value {
+  min-width: 38px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+  color: var(--tv-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.creation-duration-slider-input {
+  --creation-duration-progress: 0%;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+@supports (-moz-appearance: none) {
+  .creation-duration-slider-input {
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--tv-text) 72%, transparent) 0%,
+      color-mix(in srgb, var(--tv-text) 72%, transparent) var(--creation-duration-progress),
+      color-mix(in srgb, var(--tv-text) 32%, transparent) var(--creation-duration-progress),
+      color-mix(in srgb, var(--tv-text) 32%, transparent) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: calc(100% - var(--creation-slider-thumb-size)) 4px;
+    background-position: var(--creation-slider-inset) center;
+  }
+}
+.creation-duration-slider-input:focus-visible {
+  outline: none;
+}
+.creation-duration-slider-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--tv-text) 72%, transparent) 0%,
+    color-mix(in srgb, var(--tv-text) 72%, transparent) var(--creation-duration-progress),
+    color-mix(in srgb, var(--tv-text) 32%, transparent) var(--creation-duration-progress),
+    color-mix(in srgb, var(--tv-text) 32%, transparent) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: calc(100% - var(--creation-slider-thumb-size)) 4px;
+  background-position: var(--creation-slider-inset) center;
+}
+.creation-duration-slider-input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--tv-surface);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tv-text) 92%, var(--tv-surface));
+  box-shadow: var(--tv-shadow-thumb);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.creation-duration-slider-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.creation-duration-slider-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.creation-duration-slider-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--tv-surface);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tv-text) 92%, var(--tv-surface));
+  box-shadow: var(--tv-shadow-thumb);
+}
+.creation-duration-slider-ticks {
+  width: 100%;
+  height: 8px;
+  margin-top: -9px;
+  padding: 0 var(--creation-slider-inset);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.creation-duration-slider-tick-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.creation-duration-slider-tick {
+  position: absolute;
+  left: var(--creation-duration-tick);
+  top: 0;
+  width: 1px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tv-text) 32%, transparent);
+  transform: translateX(-50%);
+}
+.creation-duration-slider-tick.is-active {
+  width: 2px;
+  height: 8px;
+  background: color-mix(in srgb, var(--tv-text) 78%, transparent);
+}
+.creation-duration-slider-limits {
+  position: relative;
+  display: block;
+  min-height: 14px;
+  padding: 0;
+  color: color-mix(in srgb, var(--tv-text) 42%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.creation-duration-slider-limits > span:first-child,
+.creation-quantity-slider-limits > span:first-child {
+  position: absolute;
+  left: var(--creation-slider-inset);
+  transform: translateX(-50%);
+}
+.creation-duration-slider-limits > span:last-child,
+.creation-quantity-slider-limits > span:last-child {
+  position: absolute;
+  right: var(--creation-slider-inset);
+  transform: translateX(50%);
+}
+/* Quantity — Canvas SliderParameter (1–4); reuse duration slider chrome */
+.creation-quantity-slider {
+  /* Same travel inset as the duration slider — do not invent a second geometry. */
+  --creation-slider-thumb-size: 18px;
+  --creation-slider-inset: calc(var(--creation-slider-thumb-size) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.creation-quantity-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.creation-quantity-slider-header .creation-settings-label {
+  margin-bottom: 0;
+}
+.creation-quantity-slider-value {
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  font-size: var(--tv-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.creation-quantity-slider-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.creation-quantity-slider-input {
+  --creation-quantity-progress: 0%;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  accent-color: var(--tv-text);
+}
+@supports (-moz-appearance: none) {
+  .creation-quantity-slider-input {
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--tv-text) 72%, transparent) 0%,
+      color-mix(in srgb, var(--tv-text) 72%, transparent) var(--creation-quantity-progress),
+      color-mix(in srgb, var(--tv-text) 32%, transparent) var(--creation-quantity-progress),
+      color-mix(in srgb, var(--tv-text) 32%, transparent) 100%
+    );
+    background-repeat: no-repeat;
+    background-size: calc(100% - var(--creation-slider-thumb-size)) 4px;
+    background-position: var(--creation-slider-inset) center;
+  }
+}
+.creation-quantity-slider-input:focus-visible {
+  outline: none;
+}
+.creation-quantity-slider-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--tv-text) 72%, transparent) 0%,
+    color-mix(in srgb, var(--tv-text) 72%, transparent) var(--creation-quantity-progress),
+    color-mix(in srgb, var(--tv-text) 32%, transparent) var(--creation-quantity-progress),
+    color-mix(in srgb, var(--tv-text) 32%, transparent) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: calc(100% - var(--creation-slider-thumb-size)) 4px;
+  background-position: var(--creation-slider-inset) center;
+}
+.creation-quantity-slider-input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid var(--tv-overlay);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tv-text) 92%, var(--tv-overlay));
+  box-shadow: var(--tv-shadow-thumb);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.creation-quantity-slider-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.creation-quantity-slider-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.creation-quantity-slider-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--tv-overlay);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tv-text) 92%, var(--tv-overlay));
+  box-shadow: var(--tv-shadow-thumb);
+}
+.creation-quantity-slider-ticks {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin-top: -2px;
+  padding: 0 var(--creation-slider-inset);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.creation-quantity-slider-tick-track {
+  position: relative;
+  height: 100%;
+}
+.creation-quantity-slider-tick {
+  position: absolute;
+  top: 0;
+  left: var(--creation-quantity-tick, 0%);
+  width: 1px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--tv-text) 32%, transparent);
+}
+.creation-quantity-slider-tick.is-active {
+  width: 2px;
+  height: 8px;
+  background: color-mix(in srgb, var(--tv-text) 78%, transparent);
+}
+.creation-quantity-slider-limits {
+  position: relative;
+  display: block;
+  min-height: 14px;
+  padding: 0;
+  color: color-mix(in srgb, var(--tv-text) 42%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+}
+/* Draft beside resolution — checkbox left of label, compact size */
+.creation-draft-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 4px 0 2px;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 72%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+.creation-draft-switch-text {
+  min-width: 0;
+}
+.creation-draft-switch input {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--tv-text);
+  cursor: pointer;
+}
+.creation-prompt-editor-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  /* Keep at least one prompt line visible (15px × 1.55 = 23.25px, ceil to 24). */
+  min-height: 24px;
+  overflow: auto;
+}
+/* t221: faint fade where text meets the media strip. Reuse --tv-surface like
+   .quick-type-rail, not a made-up color. The overlay is on the wrap, not the
+   thumbs. Do not add extra editor padding: at ≤520 the stacked toolbar already
+   leaves a tight wrap, and 0.8 line is not enough to also reserve 12px above
+   the first prompt line. */
+.creation-body:has(#creation-media:not([hidden])) .creation-prompt-editor-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--tv-space-3);
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to bottom, var(--tv-surface), transparent);
+}
+.creation-body textarea,
+#creation-prompt-input,
+.creation-prompt-editor {
+  width: 100%;
+  /* Fill the stable shell; long prompts scroll inside the editor, not the outer box.
+     The extra line lives in the shell (empty editor fills ~75px). min-height 0 lets
+     media keep tile size when refs appear; the wrap keeps one prompt line. */
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+  padding: var(--tv-space-1) 2px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--tv-text);
+  font: inherit;
+  font-size: var(--tv-text-body);
+  line-height: 1.55;
+  field-sizing: fixed;
+  max-height: none;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.creation-prompt-editor.is-empty::before {
+  content: attr(data-placeholder);
+  color: color-mix(in srgb, var(--tv-text) 42%, transparent);
+  pointer-events: none;
+}
+.creation-body textarea:focus-visible,
+#creation-prompt-input:focus-visible,
+.creation-prompt-editor:focus-visible {
+  outline: none;
+}
+.creation-mention-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0 2px;
+  padding: 1px 6px 1px 2px;
+  border: 1px solid color-mix(in srgb, var(--tv-text) 14%, transparent);
+  border-radius: 999px;
+  background: var(--tv-fill-quiet);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.creation-mention-pill-thumb,
+.creation-mention-pill-glyph {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--tv-background);
+}
+.creation-mention-pill-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+.creation-mention-pill-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tv-text);
+}
+/* Fixed to the caret (Canvas ReferenceMentionEditor), not the editor corner.
+   Use defined theme tokens (same surface as the settings popover).
+   --tv-overlay, --tv-line-strong, --tv-shadow-md, and --tv-radius-md are
+   not defined in theme.css, so the previous declarations painted a
+   transparent, borderless list. */
+.creation-mention-menu,
+#creation-mention-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 16px));
+  max-height: min(220px, 50vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid var(--home-control-line, var(--tv-border));
+  border-radius: 12px;
+  background: var(--tv-surface);
+  color: var(--tv-text);
+  box-shadow: 0 4px 16px #00000014;
+  pointer-events: auto;
+}
+.creation-mention-menu[hidden] {
+  display: none !important;
+}
+.creation-mention-menu-title {
+  margin: 0 0 6px;
+  color: color-mix(in srgb, var(--tv-text) 55%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.creation-mention-menu-empty {
+  padding: 8px 4px;
+  color: color-mix(in srgb, var(--tv-text) 68%, transparent);
+  font-size: 12px;
+}
+.creation-mention-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: var(--tv-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.creation-mention-option:hover,
+.creation-mention-option:focus-visible,
+.creation-mention-option.is-active {
+  background: var(--tv-fill-quiet);
+}
+.creation-mention-option-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--tv-radius-sm);
+  object-fit: cover;
+  background: var(--tv-background);
+}
+/* Canvas AIVideo: Omni task ParamDropdown outside ModelSettingsPopover */
+.creation-omni-task {
+  position: relative;
+  flex: 0 0 auto;
+}
+.creation-omni-task-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: var(--tv-hit-min);
+  min-height: var(--tv-hit-min);
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--tv-dur-fast) var(--tv-ease),
+    background-color var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-omni-task-trigger:hover,
+.creation-omni-task-trigger[aria-expanded="true"] {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+.creation-omni-task-menu {
+  left: 0;
+  right: auto;
+  min-width: 140px;
+}
+.creation-toolbar-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
+.creation-credit-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 6px;
+  color: color-mix(in srgb, var(--tv-text) 84%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.creation-credit-cost[data-billing="estimate"] {
+  color: color-mix(in srgb, var(--tv-text) 68%, transparent);
+}
+.creation-credit-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  pointer-events: none;
+  /* Inline SVG uses currentColor — follows credit text on both themes. */
+  color: inherit;
+  fill: currentColor;
+  opacity: 0.9;
+}
+.creation-credit-cost[data-billing="estimate"] .creation-credit-icon {
+  opacity: 0.55;
+}
+.creation-credit-approx {
+  flex: 0 0 auto;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.creation-credit-approx[hidden] {
+  display: none !important;
+}
+.creation-credit-value {
+  font-weight: 600;
+}
+.creation-credit-hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 48%, transparent);
+  cursor: help;
+}
+/* Author display:flex would otherwise override the hidden attribute. */
+.creation-credit-hint[hidden] {
+  display: none !important;
+}
+.creation-credit-hint:hover,
+.creation-credit-hint:focus-visible {
+  color: color-mix(in srgb, var(--tv-text) 72%, transparent);
+}
+.creation-credit-hint:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-credit-hint-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+/* Custom tooltip — never native title. Shared by credit info + studio entries + settings summary. */
+.creation-credit-tooltip,
+.hero-card-tooltip,
+.creation-settings-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-overlay);
+  box-shadow: var(--tv-shadow-md);
+  color: color-mix(in srgb, var(--tv-text) 82%, transparent);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-align: start;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(2px);
+  transition:
+    opacity var(--tv-dur-fast) var(--tv-ease),
+    transform var(--tv-dur-fast) var(--tv-ease),
+    visibility var(--tv-dur-fast) var(--tv-ease);
+}
+.hero-card-tooltip {
+  left: 0;
+  right: auto;
+}
+.hero-cards.studio-row > .hero-card:nth-child(n + 3) .hero-card-tooltip {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .hero-card-tooltip {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .hero-cards.studio-row > .hero-card:nth-child(n + 3) .hero-card-tooltip {
+  left: 0;
+  right: auto;
+}
+.creation-credit-hint:hover .creation-credit-tooltip,
+.creation-credit-hint:focus-visible .creation-credit-tooltip,
+.hero-card:hover .hero-card-tooltip,
+.hero-card:focus-visible .hero-card-tooltip,
+.creation-settings-cluster.is-truncated:hover .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated:focus-within:has(:focus-visible) .creation-settings-tooltip,
+.creation-settings-cluster.is-tooltip-open .creation-settings-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Settings summary tooltip: collapsed when not shown so visibility:hidden cannot
+   extend page scrollWidth. Shown size/offset are clamped to the viewport. */
+.creation-settings-tooltip {
+  left: var(--creation-settings-tooltip-left, 0px);
+  right: auto;
+  width: 0;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+.creation-settings-cluster.is-truncated:hover .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated:focus-within:has(:focus-visible) .creation-settings-tooltip,
+.creation-settings-cluster.is-tooltip-open .creation-settings-tooltip {
+  width: max-content;
+  max-width: var(--creation-settings-tooltip-max-width, min(260px, calc(100vw - 24px)));
+  padding: 8px 10px;
+  overflow: visible;
+  box-shadow: var(--tv-shadow-md);
+}
+.creation-settings-cluster:has(#creation-settings-trigger[aria-expanded="true"]) .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated:has(#creation-settings-trigger[aria-expanded="true"]):hover .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated:has(#creation-settings-trigger[aria-expanded="true"]):focus-within:has(:focus-visible) .creation-settings-tooltip,
+.creation-settings-cluster:not(.is-truncated) .creation-settings-tooltip,
+.creation-settings-cluster.is-tooltip-dismissed .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated.is-tooltip-dismissed:hover .creation-settings-tooltip,
+.creation-settings-cluster.is-truncated.is-tooltip-dismissed:focus-within:has(:focus-visible) .creation-settings-tooltip,
+.creation-settings-cluster.is-tooltip-dismissed.is-tooltip-open .creation-settings-tooltip,
+.creation-settings-tooltip[hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(2px);
+  width: 0;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+#creation-resolution-slot:empty {
+  display: none;
+}
+.creation-body textarea::placeholder {
+  color: var(--tv-muted);
+  opacity: 1;
+}
+.creation-shortcut-hint {
+  margin: 0;
+  color: var(--tv-muted);
+  font-size: var(--tv-text-xs);
+  line-height: 1.4;
+}
+/* Toolbar: left params cluster + right submit; no divider, no dirty fill */
+.creation-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tv-space-2) var(--tv-space-3);
+  flex: 0 0 auto;
+  margin-top: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--tv-hit-min);
+  padding-top: var(--tv-space-1);
+  background: transparent;
+  border-top: 0;
+}
+.creation-params {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: visible;
+}
+/* Shrinkable host for the model-params trigger + full-label tooltip (tooltip lives
+   outside the overflow:hidden trigger so the creation box does not clip it). */
+.creation-settings-cluster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: visible;
+}
+.creation-settings-cluster:has(#creation-settings-trigger[hidden]) {
+  display: none;
+}
+/* + / Skill keep their hug width; only the model-params cluster shrinks with ellipsis. */
+.creation-params > #reference-add,
+.creation-params > .creation-skill-cluster {
+  flex: 0 0 auto;
+  min-width: auto;
+}
+/* Canvas ModelSettingsPopover pattern: one summary → one floating panel */
+.creation-settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  box-sizing: border-box;
+  /* Shrink with ellipsis when the toolbar is tight; stay hug-content on wide screens. */
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: hidden;
+  height: var(--tv-hit-min);
+  min-height: var(--tv-hit-min);
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--tv-dur-fast) var(--tv-ease),
+    background-color var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-settings-trigger:hover {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+.creation-settings-trigger:active,
+.creation-settings-trigger[aria-expanded="true"] {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+.creation-settings-trigger:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-settings-summary-logo {
+  flex: 0 0 auto;
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.creation-settings-summary {
+  /* Truncate long Model · Mode · … inside the trigger; full text stays in the DOM + aria-label/title */
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.creation-param-chevron {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  opacity: 0.62;
+  transform-origin: 50% 45%;
+  transition:
+    transform var(--tv-dur-fast) var(--tv-ease),
+    opacity var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-settings-trigger:hover .creation-param-chevron,
+.creation-settings-trigger[aria-expanded="true"] .creation-param-chevron,
+.creation-settings-select:hover .creation-param-chevron,
+.creation-settings-select[aria-expanded="true"] .creation-param-chevron {
+  opacity: 0.9;
+}
+.creation-settings-trigger[aria-expanded="true"] .creation-param-chevron,
+.creation-settings-select[aria-expanded="true"] .creation-param-chevron {
+  transform: rotate(180deg);
+}
+.creation-settings-panel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  z-index: 40;
+  box-sizing: border-box;
+  /* Canvas ModelSettingsPopover ≈ 460; options may wrap for long Mode labels */
+  width: min(460px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  border: 0;
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-overlay);
+  box-shadow: var(--tv-shadow-md);
+  transform-origin: top left;
+}
+/* Dark only: panel one step below elevated overlay — do not dim global --tv-elevated. */
+:root[data-tv-theme="dark"] .creation-settings-panel,
+:root[data-tv-theme="dark"] #creation-settings-panel {
+  background: var(--tv-surface);
+  outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tv-theme="light"]) .creation-settings-panel,
+  :root:not([data-tv-theme="light"]) #creation-settings-panel {
+    background: var(--tv-surface);
+    outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+  }
+}
+.creation-settings-row--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.creation-settings-field {
+  position: relative;
+  min-width: 0;
+}
+.creation-settings-label {
+  margin-bottom: 6px;
+  color: color-mix(in srgb, var(--tv-text) 62%, transparent);
+  font-size: var(--tv-text-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.creation-settings-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--tv-hit-min);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  /* Stronger than fill-quiet so fields read on elevated overlay panels. */
+  background: color-mix(in srgb, var(--tv-text) 7%, transparent);
+  color: var(--tv-text);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-settings-select:hover,
+.creation-settings-select[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+.creation-settings-select:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+/* Fixed square crop — Seedream etc. non-square assets use cover (Canvas ModelLogo fit=cover). */
+.creation-settings-select-logo,
+.creation-settings-option-logo {
+  flex: 0 0 auto;
+  display: block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+/*
+ * GPT / Midjourney / Grok / FLUX: white glyph on transparent PNG.
+ * Light theme → dark ink (same asset); dark theme keeps original white.
+ * Matches .creation-credit-icon onLightSurface pattern.
+ */
+@media (prefers-color-scheme: light) {
+  :root:not([data-tv-theme="dark"]) .creation-settings-logo--ink {
+    filter: brightness(0);
+    opacity: 0.88;
+  }
+}
+:root[data-tv-theme="light"] .creation-settings-logo--ink {
+  filter: brightness(0);
+  opacity: 0.88;
+}
+.creation-settings-select-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: nowrap;
+}
+.creation-settings-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  bottom: auto;
+  z-index: 5;
+  max-height: 280px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--tv-space-1);
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-overlay);
+  box-shadow: var(--tv-shadow-sm);
+}
+:root[data-tv-theme="dark"] .creation-settings-menu {
+  outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tv-theme="light"]) .creation-settings-menu {
+    outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+  }
+}
+/* Canvas VideoModelSelector provider accordion */
+.creation-model-provider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.creation-model-provider-group__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tv-hit-min);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--tv-radius-xs);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+.creation-model-provider-group__trigger:hover,
+.creation-model-provider-group__trigger[aria-expanded="true"] {
+  background: var(--tv-fill-quiet);
+  color: var(--tv-text);
+}
+.creation-model-provider-group__trigger:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: -2px;
+}
+.creation-model-provider-group__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.creation-model-provider-group__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.creation-model-provider-group__trigger .creation-param-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+.creation-model-provider-group__models {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-inline-start: 6px;
+}
+.creation-model-provider-group__models[hidden] {
+  display: none;
+}
+.creation-settings-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tv-hit-min);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--tv-radius-xs);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.creation-settings-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* Model list badges from config `badges` (HOT / NEW) — quiet, after name */
+.creation-model-badges {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 2px;
+}
+.creation-model-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.creation-model-badge--hot {
+  background: color-mix(in srgb, #c46a2e 72%, var(--tv-elevated));
+  color: #fff;
+}
+.creation-model-badge--new {
+  background: color-mix(in srgb, var(--tv-accent) 78%, var(--tv-elevated));
+  color: var(--tv-accent-text);
+}
+.creation-model-badge--other {
+  background: color-mix(in srgb, var(--tv-text) 14%, transparent);
+  color: color-mix(in srgb, var(--tv-text) 72%, transparent);
+}
+.creation-settings-option:hover,
+.creation-settings-option:focus-visible {
+  background: var(--tv-fill-quiet);
+  color: var(--tv-text);
+}
+.creation-settings-option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--tv-text) 6%, transparent);
+  color: var(--tv-text);
+}
+.creation-settings-option:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: -2px;
+}
+.creation-ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.creation-ratio-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 4px 3px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: color-mix(in srgb, var(--tv-text) 7%, transparent);
+  color: color-mix(in srgb, var(--tv-text) 72%, transparent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    color var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-ratio-option:hover {
+  color: var(--tv-text);
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+.creation-ratio-option[aria-checked="true"] {
+  color: var(--tv-text);
+  background: color-mix(in srgb, var(--tv-text) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tv-text) 22%, transparent);
+}
+.creation-ratio-option:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+.creation-ratio-glyph {
+  flex: 0 0 auto;
+  display: block;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 1.5px;
+  opacity: 0.72;
+}
+.creation-ratio-option-label {
+  line-height: 1;
+}
+/* Canvas RatioIcon: Auto / Adaptive are text-only — no glyph, label centered. */
+.creation-ratio-option--text {
+  gap: 0;
+}
+.creation-ratio-option--text .creation-ratio-option-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+.creation-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-inline-start: auto;
+  box-sizing: border-box;
+  width: var(--tv-hit-min);
+  min-width: var(--tv-hit-min);
+  min-height: var(--tv-hit-min);
+  height: var(--tv-hit-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  /* Quiet fill so the idle control still reads on both surface and overlay. */
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+  color: var(--tv-muted);
+  cursor: default;
+  transition:
+    background-color var(--tv-dur-fast) var(--tv-ease),
+    color var(--tv-dur-fast) var(--tv-ease),
+    opacity var(--tv-dur-fast) var(--tv-ease);
+}
+.creation-submit-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+}
+.creation-submit.is-ready:not(:disabled) {
+  background: var(--tv-text);
+  color: var(--tv-background);
+  cursor: pointer;
+}
+.creation-submit.is-ready:not(:disabled):hover {
+  opacity: 0.92;
+}
+.creation-submit.is-ready:not(:disabled):active {
+  opacity: 0.84;
+}
+.creation-submit:disabled,
+.creation-submit[aria-busy="true"] {
+  cursor: default;
+}
+/* Empty / busy: icon-only, color only — no border */
+.creation-submit:not(.is-ready),
+.creation-submit:not(.is-ready):disabled {
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+  color: color-mix(in srgb, var(--tv-text) 48%, transparent);
+  opacity: 1;
+}
+.creation-submit:not(.is-ready) .creation-submit-icon {
+  opacity: 0.72;
+}
+.creation-submit[aria-busy="true"] {
+  opacity: var(--tv-disabled-opacity);
+}
+.creation-submit:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  .creation-settings-trigger,
+  .creation-settings-select,
+  .creation-settings-option,
+  .creation-ratio-option,
+  .creation-param-chevron,
+  .creation-submit {
+    transition: none;
+  }
+  .creation-settings-trigger[aria-expanded="true"] .creation-param-chevron,
+  .creation-settings-select[aria-expanded="true"] .creation-param-chevron {
+    transform: none;
+  }
+}
+
+/* Sidebar + Chat/Work narrow widths — keep the shell usable down to ~320px. */
+@media (max-width: 820px) {
+  .home {
+    width: calc(100% - 40px);
+    max-width: 100%;
+    padding-top: 28px;
+  }
+  .hero-stage {
+    gap: 28px;
+  }
+  .wordmark-logo {
+    height: 31px;
+  }
+  .hero-cards.studio-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  .hero-cards.studio-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .creation-body {
+    padding: var(--tv-space-3);
+  }
+}
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 var(--tv-space-3);
+    gap: var(--tv-space-2);
+  }
+  .home {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+  }
+  .creation-toolbar {
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--tv-space-3);
+  }
+  .creation-toolbar-end {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .creation-params {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .creation-settings-cluster,
+  .creation-settings-trigger,
+  #creation-box #creation-settings-trigger {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .creation-settings-panel {
+    width: min(100vw - 24px, 100%);
+    left: 0;
+    right: 0;
+  }
+  .creation-settings-row--pair {
+    grid-template-columns: 1fr;
+  }
+  .creation-ratio-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Keep the 36px ink square on the right; do not stretch into a full-width pale bar. */
+  .creation-submit {
+    width: var(--tv-hit-min);
+    min-width: var(--tv-hit-min);
+    height: var(--tv-hit-min);
+    min-height: var(--tv-hit-min);
+    margin-inline-start: auto;
+    flex: 0 0 auto;
+    background: var(--tv-text);
+    color: var(--tv-background);
+  }
+  .creation-submit:disabled,
+  .creation-submit:not(.is-ready),
+  .creation-submit:not(.is-ready):disabled {
+    background: var(--tv-text);
+    color: var(--tv-background);
+    opacity: 0.72;
+  }
+  .creation-submit:not(.is-ready) .creation-submit-icon {
+    opacity: 1;
+  }
+  .hero-card-tooltip {
+    max-width: min(240px, calc(100vw - 24px));
+  }
+  .topbar-credits .credits-amount {
+    max-width: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 360px) {
+  .home {
+    width: calc(100% - 16px);
+  }
+  .topbar {
+    padding: 0 var(--tv-space-2);
+  }
+  .wordmark-logo {
+    height: 26px;
+  }
+  .creation-mode {
+    width: 100%;
+  }
+}
+
+
+#creation-box .creation-controls #creation-retry[hidden],#creation-retry[hidden]{display:none!important}
+
+#creation-box #creation-model[hidden],#creation-box #creation-text[hidden],#creation-box #creation-options.creation-options-anchor[hidden]{display:none!important;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+:root[data-tv-theme="light"] #creation-box .creation-body, :root:not([data-tv-theme="dark"]) #creation-box .creation-body{box-shadow:0 1px 3px #0000000f,0 1px 2px #0000000a}
+:root[data-tv-theme="dark"] #creation-box .creation-body{box-shadow:none}
+#creation-credit-cost{display:inline-flex;align-items:center;gap:4px;margin-inline-end:8px;font-size:12px;color:var(--tv-muted);max-width:min(40vw,180px)}
+#creation-credit-cost .creation-credit-tooltip{position:absolute;z-index:6;inline-size:min(280px,calc(100vw - 24px));padding:8px 10px;border-radius:8px;background:var(--tv-surface);color:var(--tv-text);border:1px solid var(--tv-border);font-size:12px;line-height:1.45}
+/* Keep the mention listbox above the toolbar and Home studio cards.
+   Matches the settings popover stacking and uses a defined surface token. */
+.creation-mention-menu,
+#creation-mention-menu {
+  z-index: 80;
+  background: var(--tv-overlay, var(--tv-surface));
+  color: var(--tv-text);
+  border: 1px solid var(--tv-line, var(--home-control-line, var(--tv-border)));
+  border-radius: var(--tv-radius-md, 12px);
+  box-shadow: var(--tv-shadow-md, 0 8px 24px #00000024);
+  max-height: min(220px, 50vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--tv-space-2, 8px);
+}
+:root[data-tv-theme="dark"] .creation-mention-menu,
+:root[data-tv-theme="dark"] #creation-mention-menu {
+  outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+  box-shadow: 0 8px 24px #00000059;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tv-theme="light"]) .creation-mention-menu,
+  :root:not([data-tv-theme="light"]) #creation-mention-menu {
+    outline: 1px solid color-mix(in srgb, var(--tv-text) 8%, transparent);
+    box-shadow: 0 8px 24px #00000059;
+  }
+}
+@media (max-width:390px){
+  #creation-box .creation-toolbar.creation-controls{flex-wrap:wrap;gap:8px}
+  #creation-box .creation-settings-panel{max-width:min(460px,calc(100vw - 16px));overflow:auto}
+  .creation-mode{max-width:100%;width:100%;box-sizing:border-box;}
+  .creation-mode button{min-width:0;flex:1 1 0;padding:0 10px;font-size:13px;}
+  .hero-stage .studio-row .hero-card{padding:10px 8px;min-width:0;overflow:hidden;}
+  .hero-stage .studio-row .hero-card-label{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+}
+@media (max-width:320px){
+  .creation-mode button{padding:0 8px;font-size:12px;}
+  .hero-cards.studio-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;}
+}
+
+
+#creation-settings-trigger,
+#creation-box #creation-settings-trigger {
+  anchor-name: --creation-settings-trigger;
+}
+
+/* Keep the settings popover above Home studio cards and inspiration copy.
+   Use defined theme tokens so no-Host previews get a real elevated surface. */
+.creation-settings-panel,
+#creation-settings-panel,
+#creation-box .creation-settings-panel {
+  z-index: 80;
+  box-sizing: border-box;
+  background: var(--tv-overlay, var(--tv-surface));
+  color: var(--tv-text);
+  border: 0;
+  border-radius: var(--tv-radius-md, 12px);
+  box-shadow: var(--tv-shadow-md, 0 8px 24px #00000024);
+  width: min(460px, calc(100vw - 32px));
+  max-width: min(460px, calc(100vw - 32px));
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  position: fixed;
+  position-anchor: --creation-settings-trigger;
+  /* Beat layoutSettingsPanel's inline top/bottom so a tight available slot
+     cannot clip content. Pin to the viewport bottom with a 16px margin;
+     height still hugs content (image stays shorter than video). If content
+     exceeds max-height, the panel fills that cap and scrolls. */
+  top: auto !important;
+  bottom: 16px !important;
+  left: min(max(16px, anchor(left, 0px)), calc(100vw - 16px - min(460px, 100vw - 32px)));
+  right: auto;
+  margin-top: 0;
+}
+
+@media (max-width: 520px) {
+  .creation-settings-panel,
+  #creation-settings-panel,
+  #creation-box .creation-settings-panel {
+    width: min(460px, calc(100vw - 24px));
+    max-width: min(460px, calc(100vw - 24px));
+    left: min(max(12px, anchor(left, 0px)), calc(100vw - 12px - min(460px, 100vw - 24px)));
+  }
+}
+
+#creation-retry:not([hidden]) {
+  min-height: var(--tv-control-h-sm, 32px);
+  padding: 0 10px;
+  border: 1px solid var(--tv-border);
+  border-radius: var(--tv-radius-pill, 999px);
+  background: var(--tv-fill-quiet, color-mix(in srgb, var(--tv-text) 4%, transparent));
+  color: var(--tv-text);
+  font-size: var(--tv-text-md, 13px);
+  cursor: pointer;
+}
+
+.creation-duration-slider.is-static .creation-duration-slider-body,
+.creation-quantity-slider.is-static .creation-quantity-slider-body {
+  display: none;
+}
+
+.creation-skill-cluster {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.creation-skill-cluster.has-skill #creation-skill {
+  /* Equal inset on the end: inset + 18px + inset, matching control height. */
+  padding-inline-end: var(--tv-hit-min);
+}
+#creation-skill-clear {
+  position: absolute;
+  /* Equal top / bottom / end inset: (control height - 18px) / 2. */
+  --creation-skill-clear-size: 18px;
+  inset-inline-end: calc((var(--tv-hit-min) - var(--creation-skill-clear-size)) / 2);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--creation-skill-clear-size);
+  height: var(--creation-skill-clear-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tv-radius-pill, 999px);
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+  color: var(--tv-text);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+#creation-skill-clear[hidden] {
+  display: none !important;
+}
+.creation-skill-cluster.has-skill:hover #creation-skill-clear,
+.creation-skill-cluster.has-skill:focus-within #creation-skill-clear,
+#creation-skill-clear:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none), (pointer: coarse) {
+  .creation-skill-cluster.has-skill #creation-skill-clear:not([hidden]) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+#creation-skill-clear:hover,
+#creation-skill-clear:focus-visible {
+  background: color-mix(in srgb, var(--tv-text) 14%, transparent);
+}
+
+/* Re-assert original Model Settings surfaces after toolbar chrome (lines above
+   used a (1,1,1) button reset that flattened selects, ratio tiles, and the
+   summary capsule, and a later box-shadow:none that removed the selected ratio inset). */
+#creation-box .creation-controls button.creation-settings-select {
+  display: inline-flex;
+  justify-content: space-between;
+  height: auto;
+  min-height: var(--tv-hit-min);
+  min-width: 0;
+  width: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: color-mix(in srgb, var(--tv-text) 7%, transparent);
+  color: var(--tv-text);
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+}
+#creation-box .creation-controls button.creation-settings-select:hover,
+#creation-box .creation-controls button.creation-settings-select[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+#creation-box .creation-controls button.creation-ratio-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 46px;
+  min-width: 0;
+  padding: 4px 3px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: color-mix(in srgb, var(--tv-text) 7%, transparent);
+  color: color-mix(in srgb, var(--tv-text) 72%, transparent);
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 500;
+}
+#creation-box .creation-controls button.creation-ratio-option:hover {
+  color: var(--tv-text);
+  background: color-mix(in srgb, var(--tv-text) 8%, transparent);
+}
+#creation-box .creation-controls button.creation-ratio-option[aria-checked="true"] {
+  color: var(--tv-text);
+  background: color-mix(in srgb, var(--tv-text) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tv-text) 22%, transparent);
+}
+/* Toolbar + / Skill: same capsule language as ee12f45 .creation-settings-trigger
+   and .creation-omni-task-trigger (transparent rest, fill-quiet hover/open,
+   36px / radius-sm, no box-shadow). Do not style in-tile #reference-add.
+   Do not use a broad .creation-controls :is(button,select) reset. */
+#creation-box .creation-toolbar #reference-add,
+#creation-box .creation-toolbar #creation-skill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--tv-hit-min);
+  min-height: var(--tv-hit-min);
+  min-width: var(--tv-hit-min);
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  box-shadow: none;
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    color var(--tv-dur-fast) var(--tv-ease),
+    background-color var(--tv-dur-fast) var(--tv-ease);
+}
+#creation-box .creation-toolbar #reference-add:hover:enabled,
+#creation-box .creation-toolbar #creation-skill:hover:enabled,
+#creation-box .creation-toolbar #creation-skill.has-skill,
+#creation-box .creation-toolbar #creation-skill[aria-expanded="true"] {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+/* Beat the toolbar padding: 0 11px reset so the clear button keeps equal end inset. */
+#creation-box .creation-toolbar .creation-skill-cluster.has-skill #creation-skill {
+  padding-inline-end: var(--tv-hit-min);
+}
+#creation-box .creation-toolbar #reference-add:focus-visible,
+#creation-box .creation-toolbar #creation-skill:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+/* Model summary capsule: reuse ee12f45 trigger states (transparent + fill-quiet, radius-sm). */
+#creation-box #creation-settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: hidden;
+  height: var(--tv-hit-min);
+  min-height: var(--tv-hit-min);
+  min-width: 0;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--tv-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--tv-text) 78%, transparent);
+  box-shadow: none;
+  font: inherit;
+  font-size: var(--tv-text-md);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#creation-box #creation-settings-trigger:hover,
+#creation-box #creation-settings-trigger:active,
+#creation-box #creation-settings-trigger[aria-expanded="true"] {
+  color: var(--tv-text);
+  background: var(--tv-fill-quiet);
+}
+#creation-box #creation-settings-trigger:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset);
+}
+
+
+/* t237: skill-library empty/error copy is a single centered status, not the
+   first track of the card auto-fill grid. Loading keeps its own column grid. */
+.skill-results[data-state="error"],
+.skill-results[data-state="empty"] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  place-content: center;
+  text-align: center;
+}

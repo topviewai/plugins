@@ -14,7 +14,7 @@
   --ms-accent-soft: #9f60ff2e;
   --ms-success: #7ee2a8;
   --ms-danger: #ff9b9b;
-  --ms-ring: 0 0 0 2px var(--ms-bg), 0 0 0 4px #b98cff;
+  --ms-ring: 0 0 0 2px var(--ms-bg), 0 0 0 4px var(--tv-focus-line);
   inset: 0;
   width: min(1320px, calc(100% - 24px));
   height: calc(100% - 24px);
@@ -139,10 +139,10 @@
 }
 #motion-studio .motion-card:hover { border-color: #ffffff3d; }
 #motion-studio .motion-card[aria-pressed="true"] {
-  border-color: var(--ms-accent);
-  box-shadow: 0 0 0 2px var(--ms-accent), 0 6px 20px #731dfb40;
+  border-color: var(--tv-focus-line);
+  box-shadow: 0 0 0 2px var(--tv-focus-line), 0 6px 20px #0004;
 }
-#motion-studio .motion-card[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0 2px var(--ms-accent), 0 0 0 4px var(--ms-bg), 0 0 0 6px #b98cff; }
+#motion-studio .motion-card[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0 2px var(--tv-focus-line), 0 0 0 4px var(--ms-bg), 0 0 0 6px var(--tv-focus-line); }
 /* Check badge on the selected card, matching the composer's reference tile. */
 #motion-studio .motion-card[aria-pressed="true"]::before {
   position: absolute;
@@ -405,28 +405,41 @@
   margin: 0;
   box-sizing: border-box;
   width: min(128px, calc(100vw - 16px));
-  padding: 4px;
+  padding: 6px;
   overflow: auto;
-  border: 1px solid var(--ms-line-strong);
-  border-radius: 8px;
-  background: var(--tv-fill-2);
+  border: 1px solid var(--home-control-line, var(--tv-border));
+  border-radius: 12px;
+  background: var(--tv-background);
   color: var(--ms-text);
-  box-shadow: 0 8px 24px #0004;
+  box-shadow: 0 4px 16px #00000014;
 }
-#motion-ratio-menu button {
+#motion-ratio-menu:popover-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+#motion-studio #motion-ratio-menu button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 32px;
-  padding: 4px 8px;
-  border-radius: 5px;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
   color: inherit;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
-#motion-ratio-menu button:is(:hover, :focus-visible, [aria-checked="true"]) {
-  background: var(--ms-hover);
+#motion-studio #motion-ratio-menu button:hover {
+  background: color-mix(in srgb, var(--tv-text) 4%, var(--tv-background));
+}
+#motion-studio #motion-ratio-menu button[aria-checked="true"] {
+  background: var(--tv-surface);
+  font-weight: 550;
+}
+#motion-studio #motion-ratio-menu button:focus-visible {
+  outline: 1px solid var(--ms-muted);
+  outline-offset: -1px;
+  box-shadow: none;
 }
 #motion-ratio-menu button[aria-checked="true"]::after {
   content: "";
@@ -468,7 +481,7 @@
   border: 0;
   border-radius: 12px;
   background: var(--ms-accent-strong);
-  box-shadow: inset 0 1px 0 #fff6, inset 0 -2px 0 #00000059, 0 3px 0 #5b12d4;
+  box-shadow: inset 0 1px 0 #fff6, inset 0 -2px 0 #00000059, 0 3px 0 #0004;
   color: white;
   font-size: 13px;
   font-weight: 600;
@@ -478,12 +491,12 @@
   transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 #motion-studio .motion-submit:hover:not(:disabled) { background: #7e32ff; }
-#motion-studio .motion-submit:focus-visible { box-shadow: inset 0 1px 0 #fff6, 0 3px 0 #5b12d4, var(--ms-ring); }
+#motion-studio .motion-submit:focus-visible { box-shadow: inset 0 1px 0 #fff6, 0 3px 0 #0004, var(--ms-ring); }
 #motion-studio .motion-submit:disabled { background: #2b2b2b; box-shadow: inset 0 1px 0 #ffffff14, 0 3px 0 #161616; color: var(--ms-faint); cursor: not-allowed; }
-#motion-studio .motion-submit[aria-busy="true"] { background: var(--ms-accent-strong); box-shadow: inset 0 1px 0 #fff6, 0 3px 0 #5b12d4; color: #fffc; cursor: progress; }
+#motion-studio .motion-submit[aria-busy="true"] { background: var(--ms-accent-strong); box-shadow: inset 0 1px 0 #fff6, 0 3px 0 #0004; color: #fffc; cursor: progress; }
 /* Done (filled / copied): tonal purple from the same button family, check instead of arrow. */
-#motion-studio .motion-submit[data-done="true"] { background: #731dfb2e; box-shadow: inset 0 0 0 1px #9b6bff8c, 0 3px 0 #731dfb38; color: #d4c0ff; }
-#motion-studio .motion-submit[data-done="true"]:focus-visible { box-shadow: inset 0 0 0 1px #9b6bff8c, var(--ms-ring); }
+#motion-studio .motion-submit[data-done="true"] { background: #731dfb2e; box-shadow: inset 0 0 0 1px var(--tv-focus-line), 0 3px 0 #0003; color: #d4c0ff; }
+#motion-studio .motion-submit[data-done="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--tv-focus-line), var(--ms-ring); }
 #motion-studio .motion-submit-check { display: none; }
 #motion-studio .motion-submit[data-done="true"] .motion-submit-check { display: block; }
 #motion-studio .motion-submit[data-done="true"] .motion-submit-icon,
@@ -549,7 +562,7 @@
   --ms-accent: var(--tv-accent);
   --ms-accent-strong: var(--tv-accent);
   --ms-accent-soft: color-mix(in srgb, var(--tv-accent) 18%, transparent);
-  --ms-ring: 0 0 0 2px var(--ms-bg), 0 0 0 4px var(--tv-accent);
+  --ms-ring: 0 0 0 2px var(--ms-bg), 0 0 0 4px var(--tv-focus-line);
   width: var(--tv-modal-width);
   height: var(--tv-modal-height);
   padding: var(--tv-modal-pad);
@@ -568,7 +581,7 @@
 #motion-studio .motion-tabs button[aria-selected="true"]:is(:hover, :active, :focus, :focus-visible) { background: var(--tv-text); color: var(--ms-bg); }
 #motion-studio .motion-card { border: 0; border-radius: var(--tv-card-radius); background: var(--tv-fill-1); transition: box-shadow 0.15s ease, filter 0.15s ease; }
 #motion-studio .motion-card:hover { filter: brightness(1.06); }
-#motion-studio .motion-card[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tv-accent); }
+#motion-studio .motion-card[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tv-focus-line); }
 .motion-gallery { scrollbar-color: color-mix(in srgb, var(--tv-text) 18%, transparent) transparent; }
 .motion-gallery::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--tv-text) 18%, transparent) padding-box; }
 /* No overlay fade: it washed out the second-row titles in light themes. A hairline marks the composer edge instead. */
@@ -588,7 +601,7 @@
   background: var(--tv-fill-1);
   box-shadow: inset 0 0 0 1px var(--ms-line);
 }
-.motion-dock:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tv-accent) 55%, transparent); }
+.motion-dock:focus-within { box-shadow: inset 0 0 0 1px var(--tv-focus-line-subtle); }
 .motion-reference { border-inline-end-color: var(--ms-line); }
 #motion-studio .motion-reference-tile { border-color: var(--ms-line-strong); background: var(--tv-fill-2); color: var(--ms-muted); box-shadow: none; }
 #motion-studio .motion-reference-tile:hover { border-color: color-mix(in srgb, var(--tv-text) 28%, transparent); color: var(--ms-text); }
@@ -609,7 +622,7 @@
 #motion-studio .motion-submit:focus-visible { box-shadow: var(--ms-ring); }
 #motion-studio .motion-submit:disabled { background: var(--tv-fill-2); box-shadow: none; color: var(--ms-faint); }
 #motion-studio .motion-submit[aria-busy="true"] { background: var(--tv-accent); box-shadow: none; color: var(--tv-accent-text); }
-#motion-studio .motion-submit[data-done="true"] { background: color-mix(in srgb, var(--tv-accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tv-accent) 55%, transparent); color: var(--tv-accent); }
+#motion-studio .motion-submit[data-done="true"] { background: color-mix(in srgb, var(--tv-accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tv-focus-line) 55%, transparent); color: var(--tv-accent); }
 .motion-notice { color: var(--ms-muted); }
 .motion-notice[data-tone="success"] { color: var(--tv-accent); }
 #motion-studio .motion-copy-fallback { background: var(--tv-fill-2); }
@@ -626,3 +639,13 @@
 @media (max-width: 600px) { .motion-cards { --motion-columns: 2; } }
 @media (max-width: 345px) { .motion-cards { --motion-columns: 1; } }
 #motion-studio .motion-cards-portrait .motion-card { aspect-ratio: 9 / 16; }
+
+/* Center the message and retry action together in the template area. */
+.motion-gallery:is([data-state="empty"],[data-state="error"]) {display:grid;place-items:center;padding:12px;scrollbar-gutter:auto;margin-inline:0}
+.motion-gallery:is([data-state="empty"],[data-state="error"]) .motion-cards {display:none}
+.motion-gallery-state {box-sizing:border-box;width:min(100%,480px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:var(--ms-muted)}
+.motion-gallery-message {margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#motion-studio .motion-gallery-state .motion-retry {display:inline-flex;align-items:center;justify-content:center;min-height:34px;height:auto;max-width:100%;margin:0;padding:7px 14px;border:1px solid var(--ms-line-strong);border-radius:8px;background:var(--ms-surface);color:var(--ms-text);font:inherit;font-size:13px;line-height:1.4;white-space:normal}
+#motion-studio .motion-gallery-state .motion-retry:hover {background:var(--ms-elevated)}
+#motion-studio .motion-gallery-state .motion-retry:focus:not(:focus-visible) {outline:none;box-shadow:none}
+#motion-studio .motion-gallery-state .motion-retry:focus-visible {outline:2px solid var(--ms-muted);outline-offset:2px;box-shadow:none}

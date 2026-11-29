@@ -293,8 +293,10 @@ Canvas exposes exactly three audio task types, and **none of them is a general t
 | taskType | What it is for | What it is **not** |
 | --- | --- | --- |
 | `music` | Score / BGM | Not narration, not SFX |
-| `audio_design` | Standalone SFX and ambience beds | Not speech |
+| `audio_design` | Standalone SFX and ambience beds; also the model for Drama Studio character voice samples (see below) | Not general speech |
 | `voice_design` | Designing a reusable **voice identity** (timbre) | **Not TTS.** Do not send a script here to have it read aloud |
+
+Character voices for Drama Studio are the exception to "Not speech": design them with `audio_design` and model `seed-audio-1.0`, using a prompt that describes the voice and the sample line it says. `audio_design` and `voice_design` are different task types with different model lists. `voice_design` listing only Qwen3 TTS does not mean Seed Audio 1.0 is unavailable; read the `audio_design` capability instead and pin `models: ["seed-audio-1.0"]` (Seed Audio 1.5 is listed first by default; do not pick it). Prompt shape, length limits and the upload-and-bind steps are in the `topview-drama-studio` skill, `references/assets.md`, "Making a voice clip".
 
 Two consequences:
 

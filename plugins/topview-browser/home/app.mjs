@@ -1,4 +1,6 @@
+import { toast } from "./toast.mjs";
 import { homeError, localizeHomeError } from "./errors.mjs";
+import { requestOpenStudioInCodexBrowser } from "./codex-browser-open.mjs";
 import { language, localeReady, t, translateScene } from "./locale.mjs";
 import {
   resolveQuickStart,
@@ -11,7 +13,31 @@ import { libraryScenes, searchLibrary, skillTrialPrompt } from "./catalog.mjs";
 import { CDN_ASSETS, scenarioCover } from "./cdn-assets.mjs";
 import { createHomeClient } from "./services.mjs";
 import { createCreditCache } from "./credits.mjs";
-import { createStarterPicker } from "./starter-prompts.mjs";
+
+async function writeClipboardText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall through to the execCommand path when the Clipboard API is blocked */
+  }
+  try {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.append(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    field.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
 await localeReady;
 const client = createHomeClient(() => window.topviewHomeServices);
 
@@ -27,7 +53,7 @@ let projectErrorTrigger;
 
 projectErrorDialog.addEventListener("close", () => projectErrorTrigger?.focus());
 
-function showProjectOpenError(error, trigger) {
+function showProjectOpenError(error, trigger, project) {
   const needsAuthorization = projectAuthorizationErrors.has(error?.code);
   projectErrorTrigger = trigger;
   $("#project-error-title").textContent = t("projectOpen.failedTitle");
@@ -38,6 +64,17 @@ function showProjectOpenError(error, trigger) {
   $("#project-error-close").setAttribute("aria-label", t("projectOpen.close"));
   reauthorizeGuide.textContent = t("projectOpen.reauthorizeGuide");
   reauthorizeGuide.hidden = !needsAuthorization;
+  const fallback = $("#project-error-link");
+  const id = project?.boardId || project?.canvasId;
+  const canOpenLink = !needsAuthorization && typeof id === "string" &&
+    /^[\w.:@-]{1,128}$/.test(id) && id !== "." && id !== "..";
+  fallback.hidden = !canOpenLink;
+  fallback.removeAttribute("href");
+  if (canOpenLink) {
+    const kind = project.boardId ? "board" : "canvas";
+    fallback.href = new URL("/" + kind + "/" + encodeURIComponent(id), location.origin).href;
+    fallback.textContent = fallback.href;
+  }
   if (!projectErrorDialog.open) projectErrorDialog.showModal();
 }
 
@@ -161,47 +198,16 @@ function sizeLibraryViewport() {
     `${Math.min(twoRows, Math.max(240, window.innerHeight - 300))}px`,
   );
 }
-let releaseToastDialog = () => {};
-function toast(message) {
-  const node = $("#toast");
-  const hasPopover = typeof node.showPopover === "function" && typeof node.hidePopover === "function";
-  if (hasPopover) node.setAttribute("popover", "manual");
-  else node.removeAttribute("popover");
-  const hideLayer = () => {
-    if (hasPopover && node.matches(":popover-open")) node.hidePopover();
-  };
-  const present = () => {
-    releaseToastDialog();
-    hideLayer();
-    // A manual popover enters the native top layer without moving keyboard focus.
-    // Keep the live region inside an open dialog so it is not made inert by showModal().
-    const dialog = document.querySelector("dialog[open]");
-    (dialog || document.body).append(node);
-    node.toggleAttribute("data-dialog-fallback", Boolean(dialog) && !hasPopover);
-    if (hasPopover) node.showPopover();
-    if (dialog) {
-      const onClose = () => {
-        if (node.classList.contains("show")) present();
-      };
-      dialog.addEventListener("close", onClose, { once: true });
-      releaseToastDialog = () => {
-        dialog.removeEventListener("close", onClose);
-        releaseToastDialog = () => {};
-      };
-    }
-  };
-  node.textContent = message;
-  node.classList.add("show");
-  present();
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => {
-    releaseToastDialog();
-    node.classList.remove("show");
-    hideLayer();
-    node.removeAttribute("data-dialog-fallback");
-    document.body.append(node);
-  }, 2600);
-}
+$("#canvas-open").onclick = async ({ currentTarget: button }) => {
+  if (button.disabled) return;
+  const services = window.topviewHomeServices;
+  if (typeof services?.openStudioInCodexBrowser !== "function" && typeof services?.openWebsiteStudio === "function") {
+    await services.openWebsiteStudio("canvas");
+    return;
+  }
+  await requestOpenStudioInCodexBrowser("canvas", button);
+};
+
 // The scene picker is a modal over the homepage (same shell as Motion Studio), so home stays mounted.
 function showWorkbench() {
   if (!$("#workbench").classList.contains("visible")) lastFocus = document.activeElement;
@@ -442,6 +448,8 @@ function openQuickStart(type, category = homeContent.imageCategories[0]?.key) {
   clearTimeout(shuffleTimer);
   $("#quick-ideas").classList.remove("is-swapping");
   quickType = type;
+  $("#quick-copy").hidden = true;
+  $("#quick-copy-prompt").value = "";
   if (type === "image") imageCategory = category;
   active = null;
   group = "create";
@@ -503,7 +511,16 @@ async function applyQuickPreset(type, presetId) {
   $("#composer").classList.add("has-preset");
   $("#prompt").value = scene.prompt;
   syncSend();
-  void addToCodex(draftScene(scene, scene.prompt));
+  const prompt = draftScene(scene, scene.prompt);
+  const services = window.topviewHomeServices;
+  if (services?.openWebsiteStudio && !services.composeDraft) {
+    const field = $("#quick-copy-prompt");
+    field.value = prompt;
+    $("#quick-copy").hidden = false;
+    field.focus();
+  } else {
+    void addToCodex(prompt);
+  }
   window.dispatchEvent(
     new CustomEvent("topview:scenario-selected", {
       detail: {
@@ -536,7 +553,6 @@ function renderChat() {
 // so the home section shows only 我的项目. Set to true to restore the tab switcher and
 // both entry cards; nothing else needs to change.
 const SHOW_SCENE_ENTRIES = false;
-const pickStarterPrompt = createStarterPicker({ prompts: () => homeContent.starters });
 function renderExamples(recent = !SHOW_SCENE_ENTRIES) {
   if (!SHOW_SCENE_ENTRIES) recent = true;
   projectBrowser?.dispose();
@@ -551,7 +567,40 @@ function renderExamples(recent = !SHOW_SCENE_ENTRIES) {
   $("#examples").classList.toggle("projects-view", recent);
   if (recent) {
     projectBrowser = window.TopviewHomeProjects.mount($("#examples"), {
+      onConnect: () => window.topviewHomeServices?.connectAccount?.(),
       resourceOrigin: window.topviewHomeServices?.resourceOrigin,
+      listBoards: (options) => {
+        const host = window.topviewHomeServices;
+        if (!host?.boardCall) throw Object.assign(new Error("Account service not connected"), {code:"AUTHORIZATION_REQUIRED"});
+        return host.boardCall("list", options);
+      },
+      canOpenInAgent: () => window.topviewHomeServices?.canOpenProjectInCodexBrowser?.() === true,
+      onOpenInAgent: typeof window.topviewHomeServices?.openProjectInCodexBrowser === "function"
+        ? (project) => window.topviewHomeServices.openProjectInCodexBrowser(
+          project.dramaId ? "drama" : project.boardId ? "board" : "canvas",
+          project.dramaId || project.boardId || project.canvasId,
+        )
+        : undefined,
+      onOpenBoard: (boardId) =>
+        window.dispatchEvent(new CustomEvent("topview:open-board", { detail: { boardId } })),
+      openBoard: (boardId) => {
+        const host = window.topviewHomeServices;
+        if (typeof host?.openPluginBoard === "function") return host.openPluginBoard(boardId);
+        if (typeof host?.openWebsiteStudio === "function") return host.openWebsiteStudio("board", boardId);
+        throw Object.assign(new Error("Board opening service not connected"), { code: "AUTHORIZATION_REQUIRED" });
+      },
+      listDramaProjects: (options) => {
+        const host = window.topviewHomeServices;
+        if (typeof host?.listDramaProjects !== "function")
+          throw Object.assign(new Error("Account service not connected"), { code: "AUTHORIZATION_REQUIRED" });
+        return host.listDramaProjects(options);
+      },
+      openDramaProject: (projectId) => {
+        const host = window.topviewHomeServices;
+        if (typeof host?.openDramaProject !== "function")
+          throw Object.assign(new Error("Drama Studio opening service not connected"), { code: "AUTHORIZATION_REQUIRED" });
+        return host.openDramaProject(projectId);
+      },
       listProjects: async (options) => {
         const service = window.topviewHomeServices;
         if (typeof service?.listProjects !== "function")
@@ -560,15 +609,33 @@ function renderExamples(recent = !SHOW_SCENE_ENTRIES) {
           });
         return service.listProjects(options);
       },
-      // Empty account: "workbench.createNow" drops a random starter task into the Codex composer (send:false).
-      // It is only filled (send:false), so the feedback says so.
-      onCreate: () => addToCodex(pickStarterPrompt()?.text || "@topview ", [], { successMessage: t("composer.addedReview") }),
+      onCreate: (kind) => {
+        const entry = { Board: '[data-board-entry="projects"]', Canvas: "#canvas-open", "Drama Studio": "#drama-studio-start" }[kind];
+        if (entry) $(entry).click();
+      },
+      onContinue: async (project, card) => {
+        const kind = project.boardId ? "Board" : "Canvas";
+        const id = project.boardId || project.canvasId;
+        const path = "/" + kind.toLowerCase() + "/" + encodeURIComponent(id);
+        const reference = kind + " · " + project.name + "\n" + new URL(path, location.origin).href;
+        if (window.topviewHomeServices?.composeDraft) {
+          await addToCodex(reference);
+          return;
+        }
+        const annotation = document.oai?.annotation;
+        if (annotation?.request && reference.length <= 240) {
+          try {
+            if (annotation.request(card, { initialComment: reference, omitScreenshot: true }).accepted) return;
+          } catch {}
+        }
+        window.prompt(t("projects.copyForCodex"), reference);
+      },
       onOpenError: showProjectOpenError,
       openProject: async (canvasId) => {
         const service = window.topviewHomeServices;
         if (typeof service?.openProject !== "function")
           throw Object.assign(new Error("Project opening service not connected"), { code: "AUTHORIZATION_REQUIRED" });
-        return service.openProject(canvasId);
+        return service.openProject(canvasId, true);
       },
     });
     return;
@@ -607,6 +674,18 @@ function updateFiles() {
     .join("");
   syncSend();
 }
+$("#quick-copy-button").onclick = async () => {
+  const field = $("#quick-copy-prompt");
+  try {
+    const copied = await writeClipboardText(field.value);
+    if (!copied) throw new Error('clipboard');
+    toast(t("motion.promptCopied"));
+  } catch {
+    field.focus();
+    field.select();
+    toast(t("motion.clipboardUnavailable"));
+  }
+};
 function addFiles(list) {
   if (busy) return;
   const incoming = Array.from(list).filter((f) => f.size > 0 && f.size <= 50 * 1024 * 1024);
@@ -741,11 +820,28 @@ const credits = createCreditCache({
     amount.toggleAttribute("aria-busy", state === "loading");
   },
 });
+let accountRequest = 0;
+async function refreshWebsiteAccount() {
+  const request = ++accountRequest;
+  const services = window.topviewHomeServices;
+  if (!services?.getWebsiteAccount) return;
+  const account = await services.getWebsiteAccount().catch(() => null);
+  if (accountRequest !== request || services !== window.topviewHomeServices) return;
+  const name = account?.name?.trim() || "";
+  const label = $("#website-account-name");
+  label.textContent = name;
+  label.hidden = !name;
+  const button = $("#avatar-button");
+  button.textContent = Array.from(name)[0]?.toLocaleUpperCase(language) || "T";
+  button.setAttribute("aria-label", name ? name + " · " + t("header.viewCredits") : t("header.viewCredits"));
+}
+void refreshWebsiteAccount();
 const refreshCredits = () => void credits.refresh();
 $("#avatar-button").addEventListener("pointerenter", refreshCredits);
 $("#avatar-button").addEventListener("focus", refreshCredits);
 window.addEventListener("topview:services-ready", () => {
   TopviewHomeTheme.connect(window.topviewHomeServices);
+  void refreshWebsiteAccount();
   void credits.refresh({ force: true });
   refreshLibrary();
   if ($("#recent-tab").classList.contains("active")) renderExamples(true);

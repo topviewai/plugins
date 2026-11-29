@@ -1,16 +1,23 @@
 import { languageOptions } from "./language-options.mjs";
 
 /**
- * UI copy lives in the main site's TransModule.PluginHome locale files (semantic keys,
- * `{{slot}}` placeholders). The host hands the selected language and its English fallback
- * to this runtime through `getMessages(language)`; the runtime bundles no dictionaries.
+ * UI copy uses semantic keys (TransModule.PluginHome shape).
+ *
+ * Canvas-style locale pipeline (see topview-canvas packages/widget/src/locale):
+ * - Bundle dictionaries under ./messages/<lang>.json (English always available as fallback)
+ * - First paint always uses bundled dictionaries (never waits on the host)
+ * - Host getMessages still wins when it arrives; markup is re-localized in the background
+ * - Markup carries English defaults via data-i18n / data-i18n-attrs
  */
 const preferenceKey = "topview.plugin-home.locale";
 const supported = new Map(languageOptions.map(({ value }) => [value.toLowerCase(), value]));
 const browser = typeof document !== "undefined";
 const MESSAGES_TIMEOUT_MS = 8000;
+const bundledCache = new Map();
 let messages = {};
 let fallback = {};
+/** In-memory manual locale — primary session store (not localStorage-only). */
+let memoryPreference = null;
 export let language = "en";
 
 export function normalizeLanguage(value) {
@@ -24,9 +31,44 @@ export function normalizeLanguage(value) {
   return supported.get(base) || null;
 }
 
+/** Optional disk mirror only — never the sole source of truth. */
+function optionalDiskPreference() {
+  try {
+    return normalizeLanguage(localStorage.getItem(preferenceKey));
+  } catch {
+    return null;
+  }
+}
+
+function optionalDiskWritePreference(value) {
+  try {
+    if (value) localStorage.setItem(preferenceKey, value);
+    else localStorage.removeItem(preferenceKey);
+  } catch {
+    /* iframe / private mode */
+  }
+}
+
+/**
+ * Manual locale preference: URL `choice` → memory → optional localStorage.
+ * Host Follow Agent clears manual choice (empty value).
+ */
 function preference() {
-  try { return normalizeLanguage(localStorage.getItem(preferenceKey)); }
-  catch { return null; }
+  if (typeof location !== "undefined") {
+    try {
+      const fromUrl = normalizeLanguage(new URL(location.href).searchParams.get("choice"));
+      if (fromUrl) return fromUrl;
+    } catch {
+      /* ignore */
+    }
+  }
+  if (memoryPreference) return memoryPreference;
+  return optionalDiskPreference();
+}
+
+function setPreference(value) {
+  memoryPreference = value ? normalizeLanguage(value) : null;
+  optionalDiskWritePreference(memoryPreference);
 }
 
 function lookup(dictionary, key) {
@@ -56,10 +98,73 @@ export function translateScene(scene) {
 
 const isDictionary = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
-/** Install host-provided copy; non-dictionary input clears it. */
+/** Overlay host strings onto bundled dictionaries without dropping missing keys. */
+function deepMerge(base, overlay) {
+  if (!isDictionary(base)) return isDictionary(overlay) ? { ...overlay } : {};
+  if (!isDictionary(overlay)) return { ...base };
+  const out = { ...base };
+  for (const [key, value] of Object.entries(overlay)) {
+    out[key] = isDictionary(value) && isDictionary(out[key])
+      ? deepMerge(out[key], value)
+      : value;
+  }
+  return out;
+}
+
+/** Install host-provided or bundled copy; non-dictionary input clears it. */
 export function applyMessages(next) {
   messages = isDictionary(next?.messages) ? next.messages : {};
   fallback = isDictionary(next?.fallback) ? next.fallback : {};
+}
+
+/** Canvas-style bundled dictionaries next to this module. */
+export async function loadBundledDictionary(code) {
+  const normalized = normalizeLanguage(code) || "en";
+  if (bundledCache.has(normalized)) return bundledCache.get(normalized);
+  const url = new URL(`./messages/${normalized}.json`, import.meta.url);
+  let dictionary = {};
+  try {
+    if (typeof fetch === "function") {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 1500) : null;
+      try {
+        const response = await fetch(url, controller ? { signal: controller.signal } : {});
+        if (response.ok) {
+          const data = await response.json();
+          if (isDictionary(data)) dictionary = data;
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+  } catch {
+    /* try Node read below */
+  }
+  if (!Object.keys(dictionary).length && typeof process !== "undefined" && process.versions?.node) {
+    try {
+      const { readFileSync } = await import("node:fs");
+      const data = JSON.parse(readFileSync(url, "utf8"));
+      if (isDictionary(data)) dictionary = data;
+    } catch {
+      dictionary = {};
+    }
+  }
+  bundledCache.set(normalized, dictionary);
+  return dictionary;
+}
+
+async function loadBundledPair(code) {
+  const normalized = normalizeLanguage(code) || "en";
+  const [bundledSelected, bundledEn] = await Promise.all([
+    loadBundledDictionary(normalized),
+    normalized === "en" ? Promise.resolve(null) : loadBundledDictionary("en"),
+  ]);
+  const english = bundledEn || (normalized === "en" ? bundledSelected : {});
+  return {
+    normalized,
+    messages: bundledSelected,
+    fallback: english,
+  };
 }
 
 // The Browser host installs services on iframe load, which can follow module evaluation.
@@ -70,13 +175,20 @@ function installedServices(target) {
   });
 }
 
-export async function loadMessages(code, { target = globalThis, timeoutMs = MESSAGES_TIMEOUT_MS } = {}) {
+async function loadHostDictionaries(code, { target, timeoutMs, waitForInstall = true }) {
   let timer;
   try {
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error("Plugin messages timed out")), timeoutMs);
     });
-    const services = await Promise.race([installedServices(target), timeout]);
+    let services = target.topviewHomeServices;
+    if (typeof services?.getMessages !== "function") {
+      if (!waitForInstall) return { messages: {}, fallback: {} };
+      services = await Promise.race([installedServices(target), timeout]);
+    }
+    if (typeof services?.getMessages !== "function") {
+      return { messages: {}, fallback: {} };
+    }
     const result = await Promise.race([services.getMessages(code), timeout]);
     return {
       messages: isDictionary(result?.messages) ? result.messages : {},
@@ -87,6 +199,32 @@ export async function loadMessages(code, { target = globalThis, timeoutMs = MESS
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Prefer host dictionaries when present (production main-site).
+ * Otherwise use bundled selected language with English fallback.
+ *
+ * `waitForHost` (default true) keeps test / explicit callers able to resolve host
+ * copy. The homepage init path uses bundled-first and upgrades in the background.
+ */
+export async function loadMessages(code, {
+  target = globalThis,
+  timeoutMs = MESSAGES_TIMEOUT_MS,
+} = {}) {
+  // Host-only loader. Empty on missing/failed/malformed host — homepage init
+  // paints bundled dictionaries separately and overlays host when it arrives.
+  const normalized = normalizeLanguage(code) || "en";
+  return loadHostDictionaries(normalized, {
+    target,
+    timeoutMs,
+    waitForInstall: true,
+  });
+}
+
+export async function loadBundledMessages(code) {
+  const bundled = await loadBundledPair(code);
+  return { messages: bundled.messages, fallback: bundled.fallback };
 }
 
 /**
@@ -113,19 +251,27 @@ function localizeMarkup() {
 
 function bindLanguageMenu() {
   const trigger = document.querySelector("#language-button");
+  const shell = trigger?.closest("#credits-card");
   const list = document.querySelector("#language-options");
-  if (!trigger || !list) return;
+  if (!shell || !trigger || !list) return;
+  // Rebuild when host copy upgrades Follow Agent / when locale reinits.
+  list.replaceChildren();
   const url = new URL(location.href);
   const manual = preference() || normalizeLanguage(url.searchParams.get("choice"));
-  const options = [{ value: "", label: t("header.followCodex") }, ...languageOptions];
+  // Prefer host/bundled copy; never paint the raw key if messages are missing.
+  const followHostLabel = hasMessage("header.followCodex")
+    ? t("header.followCodex")
+    : "Follow Agent";
+  const options = [{ value: "", label: followHostLabel }, ...languageOptions];
   for (const { value, label } of options) {
     const button = document.createElement("button");
     button.type = "button";
+    button.role = "option";
     button.textContent = label;
     button.lang = value || language;
     button.dir = "auto";
     const selected = manual === value || (!manual && !value);
-    button.setAttribute("aria-pressed", String(selected));
+    button.setAttribute("aria-selected", String(selected));
     if (selected) {
       const check = document.createElement("span");
       check.textContent = "✓";
@@ -133,31 +279,54 @@ function bindLanguageMenu() {
       button.append(check);
     }
     button.addEventListener("click", () => {
-      try {
-        if (value) localStorage.setItem(preferenceKey, value);
-        else localStorage.removeItem(preferenceKey);
-      } catch {
-        if (value) url.searchParams.set("choice", value);
-        else url.searchParams.delete("choice");
-        location.replace(url.href);
-        return;
-      }
-      url.searchParams.delete("choice");
+      // Durable manual choice lives in the URL; memory + optional disk mirror it.
+      setPreference(value || null);
+      if (value) url.searchParams.set("choice", value);
+      else url.searchParams.delete("choice");
       location.replace(url.href);
     });
     list.append(button);
   }
+  if (shell.dataset.languageBound === "1") return;
+  shell.dataset.languageBound = "1";
   function setOpen(open) {
     list.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
   }
-  trigger.addEventListener("click", () => {
+  trigger.addEventListener("click", (event) => {
+    event.stopPropagation();
     setOpen(list.hidden);
-    if (!list.hidden) list.querySelector("[aria-pressed=true]")?.focus();
+    if (!list.hidden) list.querySelector('[aria-selected="true"]')?.focus();
   });
-  const popover = document.querySelector("#credits-card");
-  new MutationObserver(() => { if (popover.hidden) setOpen(false); })
-    .observe(popover, { attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("click", (event) => {
+    if (!list.hidden && !shell.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || list.hidden) return;
+    setOpen(false);
+    trigger.focus();
+  });
+}
+
+async function upgradeFromHost(code, bundledPair, { target = globalThis, timeoutMs = MESSAGES_TIMEOUT_MS } = {}) {
+  const host = await loadHostDictionaries(code, {
+    target,
+    timeoutMs,
+    waitForInstall: true,
+  });
+  if (!Object.keys(host.messages).length) return false;
+  applyMessages({
+    messages: deepMerge(bundledPair.messages, host.messages),
+    fallback: Object.keys(host.fallback).length
+      ? deepMerge(bundledPair.fallback, host.fallback)
+      : bundledPair.fallback,
+  });
+  if (browser) {
+    localizeMarkup();
+    bindLanguageMenu();
+    window.dispatchEvent(new CustomEvent("topview:messages-upgraded", { detail: { source: "host" } }));
+  }
+  return true;
 }
 
 if (browser) {
@@ -174,16 +343,38 @@ if (browser) {
     }
   });
 }
+
+/** Settles after host upgrade attempt (success, empty, or timeout). */
+export let hostMessagesReady = Promise.resolve(false);
+
 async function initializeLocale() {
   if (!browser) return;
   const params = new URLSearchParams(location.search);
-  language = preference() || normalizeLanguage(params.get("choice"))
-    || normalizeLanguage(params.get("hostLocale")) || "en";
-  applyMessages(await loadMessages(language));
-  // Without host copy the English markup defaults stay, so the declared language follows them.
+  // URL choice / memory / optional disk, then host locale, then English.
+  language =
+    preference() ||
+    normalizeLanguage(params.get("hostLocale")) ||
+    "en";
+  // First paint: bundled dictionaries only — never block on host getMessages.
+  const bundled = await loadBundledPair(language);
+  applyMessages({ messages: bundled.messages, fallback: bundled.fallback });
   if (!Object.keys(messages).length && !Object.keys(fallback).length) language = "en";
   localizeMarkup();
   bindLanguageMenu();
+  // Host copy still preferred per-key when it arrives. Do not block first paint
+  // on a missing host (up to 8s); if getMessages is already installed, overlay now
+  // so callers awaiting localeReady see host copy.
+  hostMessagesReady = upgradeFromHost(language, bundled).catch(() => false);
+  if (typeof globalThis.topviewHomeServices?.getMessages === "function") {
+    await hostMessagesReady;
+  }
 }
 export const localeReady = initializeLocale();
-if (browser) window.TopviewHomeLocale = { t, ready: localeReady, get language() { return language; } };
+if (browser) {
+  window.TopviewHomeLocale = {
+    t,
+    ready: localeReady,
+    get hostReady() { return hostMessagesReady; },
+    get language() { return language; },
+  };
+}
