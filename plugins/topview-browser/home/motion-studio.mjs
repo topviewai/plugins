@@ -1,8 +1,34 @@
+import { toast } from "./toast.mjs";
 import { createMotionPreviewCache, motionPreviewSource } from "./motion-preview-cache.mjs";
 import { homeError, localizeHomeError } from "./errors.mjs";
 import { formatDuration } from "./format.mjs";
 import { localeReady, t } from "./locale.mjs";
 import { MOTION_MAX_ASSETS, mergeMotionFiles, motionAssetHint, motionAssetRange, motionReadiness, nextTabIndex } from "./motion-studio-model.mjs";
+
+async function writeClipboardText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall through to the execCommand path when the Clipboard API is blocked */
+  }
+  try {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+    document.body.append(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    field.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
 await localeReady;
 const dialog = document.querySelector("#motion-studio");
 const openButton = document.querySelector("#motion-open");
@@ -14,6 +40,13 @@ const notice = dialog.querySelector(".motion-notice");
 const submit = form.querySelector(".motion-submit");
 const submitLabel = submit.querySelector(".motion-submit-label");
 const retry = dialog.querySelector(".motion-retry");
+const galleryState = dialog.querySelector(".motion-gallery-state");
+const galleryMessage = dialog.querySelector(".motion-gallery-message");
+function setGalleryState(state, text = "") {
+  gallery.dataset.state = state;
+  galleryState.hidden = state !== "empty" && state !== "error";
+  galleryMessage.textContent = text;
+}
 const reference = dialog.querySelector(".motion-reference");
 const referenceTile = dialog.querySelector(".motion-reference-tile");
 const selected = dialog.querySelector(".motion-selection");
@@ -421,6 +454,7 @@ function renderGallery() {
     card.onclick = () => updateReference(item);
     return card;
   }));
+  setGalleryState(visible.length ? "ready" : "empty", visible.length ? "" : t("motion.noTemplates"));
   updatePreviewQueues();
 }
 
@@ -435,47 +469,27 @@ function revealGallery() {
 
 
 
-const CATALOG_SESSION_KEY = "topview:motion-catalog:v1";
-
-async function loadSessionCatalog() {
-  try {
-    const cached = sessionStorage.getItem(CATALOG_SESSION_KEY);
-    if (cached) {
-      const result = JSON.parse(cached);
-      if (Array.isArray(result.tabs) && result.templates?.length) return result;
-    }
-  } catch {
-    // Storage is optional in the embedded browser.
-  }
-  const result = await service().listMotionTemplates();
-  if (result.templates.length) {
-    try {
-      sessionStorage.setItem(CATALOG_SESSION_KEY, JSON.stringify(result));
-    } catch {
-      // The in-page promise still keeps the catalog for this page.
-    }
-  }
-  return result;
-}
-
+// Load once per page so the host registers the same templates the gallery displays.
 let catalogRequest;
 function load() {
   if (catalogRequest) return catalogRequest;
   retry.hidden = true;
+  setGalleryState("loading");
   setNotice(t("motion.loading"), "info");
   cards.setAttribute("aria-busy", "true");
   cards.innerHTML = '<div class="motion-placeholder" aria-hidden="true"></div>'.repeat(6);
-  catalogRequest = loadSessionCatalog().then((result) => {
+  catalogRequest = Promise.resolve().then(() => service().listMotionTemplates()).then((result) => {
     catalog = result;
     renderGallery();
-    setNotice(catalog.templates.length ? "" : t("motion.noTemplates"), catalog.templates.length ? "" : "error");
+    setNotice();
     retry.hidden = catalog.templates.length > 0;
     if (!catalog.templates.length) catalogRequest = undefined;
     preloadHomeTemplates();
   }).catch((error) => {
     catalogRequest = undefined;
     cards.replaceChildren();
-    setNotice(localizeHomeError(error, { fallback: "motion.loadFailed", scope: "motion-load" }), "error");
+    setGalleryState("error", localizeHomeError(error, { fallback: "motion.loadFailed", scope: "motion-load" }));
+    setNotice();
     retry.hidden = false;
   }).finally(() => {
     cards.removeAttribute("aria-busy");
@@ -537,6 +551,10 @@ function renderFiles() {
 }
 
 openButton.onclick = () => {
+  if (typeof window.topviewHomeServices?.openWebsiteStudio === "function") {
+    window.topviewHomeServices.openWebsiteStudio("motion");
+    return;
+  }
   dialog.showModal();
   updatePreviewQueues();
   // Start on the style picker instead of the close button.
@@ -562,7 +580,7 @@ clear.onclick = () => {
 };
 form.elements.duration.oninput = syncDuration;
 form.elements.idea.addEventListener("input", () => {
-  if (notice.dataset.tone === "success" || notice.dataset.tone === "error") resetFeedback();
+  if (filled || !fallback.hidden) resetFeedback();
   sync();
 });
 form.elements.idea.addEventListener("keydown", (event) => {
@@ -576,7 +594,7 @@ form.elements.files.onchange = () => {
   form.elements.files.value = "";
   renderFiles();
   resetFeedback();
-  if (merged.overflow) setNotice(t("workbench.maxFiles"), "error");
+  if (merged.overflow) toast(t("workbench.maxFiles"));
   sync();
 };
 form.addEventListener("change", (event) => {
@@ -608,8 +626,9 @@ form.onsubmit = async (event) => {
     if (copyMode()) {
       const prompt = service().buildMotionCopyBrief(input);
       try {
-        await navigator.clipboard.writeText(prompt);
-        setNotice(input.files.length ? t("motion.promptCopiedAttach") : t("motion.promptCopied"), "success");
+        const copied = await writeClipboardText(prompt);
+        if (!copied) throw new Error('clipboard');
+        toast(input.files.length ? t("motion.promptCopiedAttach") : t("motion.promptCopied"));
         submit.dataset.copied = "true";
         submitLabel.textContent = t("motion.copied");
         copiedTimer = setTimeout(() => { delete submit.dataset.copied; sync(); }, 2000);
@@ -618,17 +637,17 @@ form.onsubmit = async (event) => {
         fallback.hidden = false;
         fallback.focus();
         fallback.select();
-        setNotice(t("motion.clipboardUnavailable"), "error");
+        toast(t("motion.clipboardUnavailable"));
       }
     } else {
       await service().composeMotionDraft(input);
       // Stay in Motion Studio with the selection and inputs kept, so the user can
       // review, tweak and fill again without starting over.
       filled = true;
-      setNotice(t("composer.addedReview"), "success");
+      toast(t("composer.addedReview"));
     }
   } catch (error) {
-    setNotice(localizeHomeError(error, { scope: "motion-compose" }), "error");
+    toast(localizeHomeError(error, { scope: "motion-compose" }));
   } finally {
     pending = false;
     submit.removeAttribute("aria-busy");

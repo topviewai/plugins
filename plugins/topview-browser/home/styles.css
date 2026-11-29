@@ -867,7 +867,7 @@ button svg {
 button:focus-visible,
 textarea:focus-visible,
 input:focus-visible {
-  outline-color: #b9a2de;
+  outline-color: var(--tv-focus-line);
 }
 .topbar {
   border-bottom: 1px solid #ffffff06;
@@ -1507,7 +1507,7 @@ input:focus-visible {
 }
 .entry:hover {
   background: #251f2c;
-  border-color: #5c466f;
+  border-color: var(--tv-border);
 }
 .upload {
   background: #19161d;
@@ -1521,7 +1521,7 @@ input:focus-visible {
 }
 .entry-tags span {
   background: #c8a8ec05;
-  border-color: #c8a8ec19;
+  border-color: var(--tv-border);
   color: #a79aae;
 }
 .entry-icon {
@@ -1547,7 +1547,7 @@ input:focus-visible {
   color: #c5a2ee;
 }
 .scene:focus-visible {
-  outline-color: #bb95e8;
+  outline-color: var(--tv-focus-line);
 }
 .example:first-child .cover > svg {
   filter: brightness(0.86) saturate(0.85);
@@ -1632,7 +1632,7 @@ input:focus-visible {
   max-width: calc(100vw - 36px);
   z-index: 30;
   padding: 12px;
-  border: 1px solid #4c405c;
+  border: 1px solid var(--tv-border);
   border-radius: 18px;
   background: #2a2532;
   box-shadow: 0 16px 46px #0006;
@@ -1870,8 +1870,8 @@ input:focus-visible {
 }
 .quick-type[aria-pressed="true"],
 .quick-idea[aria-pressed="true"] {
-  border-color: var(--tv-accent);
-  box-shadow: 0 0 0 1px var(--tv-accent);
+  border-color: var(--tv-focus-line);
+  box-shadow: 0 0 0 1px var(--tv-focus-line);
 }
 .quick-type[aria-pressed="true"] span,
 .quick-idea[aria-pressed="true"] strong {
@@ -2095,7 +2095,7 @@ input:focus-visible {
   }
 }
 .film-skill[aria-pressed="true"] .scene-picture {
-  outline: 2px solid var(--tv-accent);
+  outline: 2px solid var(--tv-focus-line);
   outline-offset: 3px;
 }
 .selected-bar.visible {
@@ -2159,17 +2159,18 @@ input:focus-visible {
 
 [dir="rtl"] .credits-card { right: auto; left: 0; }
 
-/* Hero entry cards: one shared component for 视频创意 / 图片创作 / Motion Studio.
-   ≥821px: 2 + 1 tall (Motion spans both rows); 521–820px: two cards + Motion banner; ≤520px: stack. */
+/* Keep the three workspaces above the two creation explorers. */
 .hero-cards {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  grid-template-areas: "video motion" "image motion";
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas: "board board drama drama motion motion" "image image image video video video";
   gap: 16px;
 }
 .hero-video { grid-area: video; }
 .hero-image { grid-area: image; }
 .hero-motion { grid-area: motion; }
+.hero-board { grid-area: board; }
+.hero-drama { grid-area: drama; }
 .hero-card {
   position: relative;
   display: flex;
@@ -2193,7 +2194,7 @@ input:focus-visible {
 }
 .hero-card:hover {
   background: color-mix(in srgb, var(--tv-elevated) 70%, var(--tv-surface));
-  border-color: color-mix(in srgb, var(--tv-accent) 55%, transparent);
+  border-color: color-mix(in srgb, var(--tv-focus-line) 55%, transparent);
   box-shadow: 0 10px 28px #0000003d;
   transform: translateY(-2px);
 }
@@ -2214,7 +2215,7 @@ input:focus-visible {
   height: 20px;
   margin-bottom: 20px;
   padding: 8px;
-  border: 1px solid color-mix(in srgb, var(--tv-accent) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tv-focus-line) 24%, transparent);
   border-radius: 10px;
   background: color-mix(in srgb, var(--tv-accent) 12%, transparent);
   color: var(--tv-accent);
@@ -2269,7 +2270,7 @@ input:focus-visible {
 @media (max-width: 820px) {
   .hero-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "video image" "motion motion";
+    grid-template-areas: "board drama" "motion motion" "image video";
   }
   .hero-card { min-height: 168px; padding: 20px; }
   .hero-card-copy { max-width: 56%; }
@@ -2279,7 +2280,7 @@ input:focus-visible {
   .hero-motion { justify-content: space-between; }
 }
 @media (max-width: 520px) {
-  .hero-cards { grid-template-columns: minmax(0, 1fr); grid-template-areas: "video" "image" "motion"; gap: 12px; }
+  .hero-cards { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "drama" "motion" "image" "video"; gap: 12px; }
   .hero-card { min-height: 148px; }
   .hero-card-icon { margin-bottom: 14px; }
   .hero-card-copy, .hero-motion .hero-card-copy { max-width: 72%; }
@@ -2373,14 +2374,14 @@ input:focus-visible {
   transform: translateY(-2px);
 }
 .quick-type:focus-visible,
-.quick-idea:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 2px; }
+.quick-idea:focus-visible { outline: 2px solid var(--tv-focus-line); outline-offset: 2px; }
 .quick-type[aria-pressed="true"],
 .quick-idea[aria-pressed="true"] {
   background: color-mix(in srgb, var(--tv-accent) 10%, var(--tv-card));
   box-shadow:
     0 0 0 1.5px var(--tv-accent),
     0 1px 2px var(--tv-card-shadow-ink),
-    0 10px 24px -12px color-mix(in srgb, var(--tv-accent) 55%, transparent);
+    0 10px 24px -12px color-mix(in srgb, var(--tv-focus-line) 55%, transparent);
 }
 .quick-type[aria-pressed="true"] span { color: var(--tv-accent); }
 
@@ -2403,7 +2404,7 @@ input:focus-visible {
 }
 .quick-shuffle:hover { background: color-mix(in srgb, var(--tv-text) 7%, transparent); color: var(--tv-text); }
 .quick-shuffle:active { background: color-mix(in srgb, var(--tv-text) 11%, transparent); }
-.quick-shuffle:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 1px; }
+.quick-shuffle:focus-visible { outline: 2px solid var(--tv-focus-line); outline-offset: 1px; }
 .quick-shuffle svg { transform-origin: 50% 50%; }
 .quick-shuffle.is-spinning svg { animation: quick-shuffle-turn 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
 @keyframes quick-shuffle-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -2643,11 +2644,11 @@ input:focus-visible {
 .quick-type[aria-pressed="true"],
 .quick-idea[aria-pressed="true"] {
   background: color-mix(in srgb, var(--tv-accent) 12%, var(--tv-fill-1));
-  box-shadow: inset 0 0 0 1.5px var(--tv-accent);
+  box-shadow: inset 0 0 0 1.5px var(--tv-focus-line);
 }
 /* One ring around the entire scene card, not a second ring around its thumbnail.
    An outer shadow stays visible above the image without adding a seam below it. */
-.quick-type[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tv-accent); }
+.quick-type[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tv-focus-line); }
 @media (max-width: 700px) {
   .quick-type { flex-basis: calc((100% - 12px) / 2.2); }
 }
@@ -2835,6 +2836,32 @@ input:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) { .hero-snake { display: none; } }
 
+.website-account-name {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--tv-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.quick-copy {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.quick-copy[hidden] { display: none; }
+.quick-copy textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--tv-border);
+  border-radius: 8px;
+  color: var(--tv-text);
+  background: var(--tv-surface);
+  font: inherit;
+}
+.quick-copy button { justify-self: start; }
+
 /* Compact scene strip over compact idea cards, retaining the shared 960 × 720 shell. */
 .scene-panel.tv-modal > .panel-head { min-height: 28px; }
 .quick-explorer { flex: 1 0 auto; }
@@ -2910,3 +2937,5 @@ input:focus-visible {
   background: var(--tv-fill-2);
   color: var(--tv-text);
 }
+
+#project-error-link { overflow-wrap: anywhere; user-select: text; }

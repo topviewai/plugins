@@ -1,0 +1,30 @@
+{
+  "resource": {
+    "uri": "ui://topview-browser/home",
+    "mimeType": "text/html;profile=mcp-app",
+    "_meta": {
+      "ui": {
+        "csp": {
+          "connectDomains": [
+            "https://mcp-browser.topview.ai",
+            "https://topview-frontend.topviewai.app"
+          ],
+          "resourceDomains": ["https://topview-frontend.topviewai.app"]
+        }
+      },
+      "openai/ui": {
+        "availableDisplayModes": ["fullscreen"]
+      }
+    }
+  },
+  "tool": {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://topview-browser/home"
+      },
+      "openai/ui": {
+        "entrypoints": [{ "type": "global" }]
+      }
+    }
+  }
+}

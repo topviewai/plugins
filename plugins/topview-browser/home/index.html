@@ -10,12 +10,37 @@
     <link rel="stylesheet" href="projects.css" />
     <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="motion-studio.css" />
+  <link rel="stylesheet" href="creation.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <!-- Hero icons: a 24-unit canvas at 28px, rounded 1.5-unit strokes and one
              solid host-accent detail. Motion uses a larger neutral keyframe, not dense trails. -->
+        <symbol id="hero-board" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </g>
+        </symbol>
+        <symbol id="hero-canvas" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" x2="2" y1="6" y2="6" />
+            <line x1="22" x2="2" y1="18" y2="18" />
+            <line x1="6" x2="6" y1="2" y2="22" />
+            <line x1="18" x2="18" y1="2" y2="22" />
+          </g>
+        </symbol>
+        <symbol id="hero-drama" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+            <path d="m6.2 5.3 3.1 3.9" />
+            <path d="m12.4 3.4 3.1 4" />
+            <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+          </g>
+        </symbol>
         <symbol id="hero-video" viewBox="0 0 24 24">
           <g class="hero-icon-strokes" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.25V6a3 3 0 0 1 3-3h2.25M15.75 3H18a3 3 0 0 1 3 3v2.25M21 15.75V18a3 3 0 0 1-3 3h-2.25M8.25 21H6a3 3 0 0 1-3-3v-2.25" />
@@ -286,6 +311,7 @@
             aria-label="Credit balance" data-i18n-attrs="aria-label:header.creditBalance"
             hidden
           >
+            <p class="website-account-name" id="website-account-name" hidden></p>
             <button class="credits-row" id="credits-recharge" type="button" title="Top up credits" data-i18n-attrs="title:header.topUp" aria-haspopup="dialog">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" /></svg>
               <span data-i18n="header.credits">Credits</span>
@@ -305,44 +331,217 @@
     </header>
     <main>
       <section class="home" id="home">
+        <div class="hero-stage">
         <div class="hero-heading">
           <div>
             <!-- Brand lockup from the design team (Horizontal_Purple.svg); wordmark follows the theme text color. -->
             <h1 class="wordmark"><svg class="wordmark-logo" viewBox="0 0 939 210" role="img" aria-label="Topview" xmlns="http://www.w3.org/2000/svg"><path d="M532.423 80.6172C535.576 80.6172 538.411 81.022 540.9 81.8232C543.399 82.6245 545.596 83.6837 547.475 85.002C549.413 86.3202 551.032 87.8543 552.351 89.5947C553.72 91.3437 554.824 93.1785 555.677 95.1084C556.521 96.9952 557.133 98.8994 557.512 100.838C557.934 102.768 558.149 104.603 558.149 106.344V131.226C558.149 134.379 557.745 137.231 556.952 139.772C556.151 142.271 555.082 144.485 553.764 146.424C552.445 148.302 550.921 149.931 549.172 151.301C547.431 152.619 545.596 153.696 543.657 154.549C541.779 155.393 539.866 156.031 537.937 156.453C536.007 156.832 534.163 157.021 532.423 157.021H499.278V138.644H532.423C534.869 138.644 536.713 138.007 537.937 136.74C539.16 135.465 539.771 133.629 539.771 131.226V106.49C539.771 103.94 539.135 102.061 537.868 100.838C536.636 99.6059 534.827 98.9942 532.423 98.9941H499.416C496.917 98.9941 495.039 99.6321 493.764 100.907C492.489 102.131 491.852 103.94 491.852 106.344V180.913H473.482V106.344C473.482 103.19 473.878 100.364 474.68 97.8652C475.481 95.3668 476.541 93.1788 477.859 91.292C479.229 89.3621 480.78 87.7332 482.529 86.415C484.27 85.0453 486.088 83.9429 487.966 83.0986C489.896 82.2457 491.834 81.634 493.764 81.2549C495.745 80.8327 497.581 80.6172 499.278 80.6172H532.423ZM592.216 138.084C596.687 138.084 600.978 137.111 605.079 135.181C609.223 133.251 613.135 130.709 616.813 127.547C620.484 124.342 623.879 120.714 626.989 116.665C630.143 112.616 632.952 108.462 635.398 104.224C637.845 99.942 639.921 95.7463 641.618 91.6455C643.358 87.5445 644.66 83.8739 645.504 80.6172H665.01C662.933 87.0789 660.513 93.4376 657.73 99.7012C654.956 105.973 651.75 111.953 648.123 117.656C644.539 123.308 640.507 128.563 636.035 133.414C631.607 138.222 626.679 142.391 621.26 145.924C615.892 149.413 610.024 152.171 603.666 154.195C597.351 156.177 590.493 157.159 583.101 157.159C581.825 157.159 580.627 156.927 579.49 156.453C578.362 155.988 577.371 155.35 576.526 154.549C575.673 153.696 575.019 152.73 574.545 151.653C574.071 150.516 573.839 149.319 573.839 148.044V80.6172H592.216V138.084ZM371.636 74.0518H331.142V157.021H312.765V74.0518H272.193V55.6719H371.636V74.0518ZM432.42 80.6172C437.124 80.6172 441.13 81.4698 444.43 83.167C447.73 84.8643 450.392 87.0014 452.417 89.5947C454.442 92.1449 455.907 94.9191 456.803 97.9346C457.742 100.95 458.215 103.759 458.215 106.344V131.226C458.215 134.379 457.81 137.231 457.009 139.772C456.208 142.271 455.148 144.485 453.83 146.424C452.512 148.302 450.978 149.931 449.237 151.301C447.497 152.619 445.653 153.696 443.724 154.549C441.837 155.393 439.906 156.031 437.925 156.453C435.995 156.832 434.16 157.021 432.42 157.021H399.267C396.725 157.021 393.942 156.573 390.927 155.677C387.911 154.781 385.111 153.325 382.518 151.301C379.976 149.224 377.83 146.562 376.09 143.313C374.393 140.014 373.54 135.981 373.54 131.226V106.344C373.54 101.631 374.393 97.6504 376.09 94.4023C377.83 91.1025 379.976 88.4397 382.518 86.415C385.111 84.3388 387.911 82.8569 390.927 81.9609C393.942 81.065 396.725 80.6172 399.267 80.6172H432.42ZM700.157 157.021H681.779V80.6172H700.157V157.021ZM774.718 80.6172C777.259 80.6172 779.999 81.0649 782.92 81.9609C785.884 82.857 788.615 84.322 791.113 86.3467C793.663 88.3283 795.783 90.9385 797.48 94.1865C799.169 97.3915 800.022 101.303 800.022 105.921C800.022 108.463 799.574 111.22 798.678 114.192C797.782 117.113 796.326 119.844 794.293 122.386C792.32 124.884 789.7 126.987 786.452 128.685C783.247 130.373 779.336 131.226 774.718 131.226H741.573V113.771H774.718C777.216 113.77 779.146 113.012 780.516 111.505C781.877 109.954 782.566 108.041 782.566 105.783C782.566 103.38 781.782 101.493 780.231 100.123C778.724 98.7619 776.889 98.0811 774.718 98.0811H741.573C739.075 98.0811 737.144 98.8564 735.774 100.407C734.413 101.915 733.724 103.802 733.724 106.067V131.717C733.724 134.172 734.482 136.076 735.99 137.446C737.541 138.807 739.454 139.497 741.711 139.497H774.718V157.021H741.573C739.032 157.021 736.274 156.573 733.302 155.677C730.381 154.781 727.65 153.342 725.108 151.369C722.61 149.344 720.508 146.725 718.811 143.521C717.122 140.272 716.269 136.335 716.269 131.717V105.921C716.269 103.379 716.716 100.648 717.612 97.7275C718.508 94.7552 719.947 92.0239 721.92 89.5254C723.953 86.9837 726.564 84.8643 729.77 83.167C733.018 81.4698 736.955 80.6172 741.573 80.6172H774.718ZM872.041 80.7637C873.876 80.3846 875.669 80.5737 877.409 81.3232C879.158 82.0297 880.519 83.1671 881.51 84.7178C882.544 86.2255 883.069 87.8974 883.069 89.7412V133.414C887.024 129.597 890.6 125.574 893.805 121.326C897.01 117.087 899.982 112.727 902.713 108.256C905.496 103.733 908.081 99.158 910.484 94.54C912.94 89.879 915.318 85.2352 917.627 80.6172H938.192C935.272 87.1737 932.11 93.627 928.724 99.9854C925.329 106.301 921.771 112.28 918.049 117.94C914.37 123.592 910.605 128.822 906.745 133.63C902.877 138.386 899.034 142.513 895.218 145.993C891.453 149.439 887.756 152.144 884.129 154.126C880.545 156.056 877.15 157.021 873.945 157.021C872.627 157.021 871.403 156.788 870.274 156.314C869.137 155.841 868.155 155.203 867.303 154.402C866.458 153.558 865.794 152.567 865.329 151.438C864.855 150.31 864.614 149.086 864.614 147.76V113.486L828.152 154.265C827.205 155.204 826.171 155.91 825.042 156.384C823.956 156.806 822.828 157.021 821.647 157.021C820.372 157.021 819.175 156.788 818.046 156.314C816.961 155.841 815.995 155.203 815.143 154.402C814.298 153.558 813.617 152.567 813.092 151.438C812.627 150.31 812.386 149.086 812.386 147.76V80.6172H830.763V124.161L867.371 83.2363C868.698 81.9181 870.249 81.0911 872.041 80.7637ZM399.413 98.9941C396.958 98.9941 395.097 99.6321 393.83 100.907C392.555 102.131 391.917 103.94 391.917 106.344V131.226C391.917 133.629 392.555 135.465 393.83 136.74C395.097 138.007 396.958 138.644 399.413 138.644H432.42C434.91 138.644 436.771 138.007 438.003 136.74C439.226 135.465 439.838 133.629 439.838 131.226V106.49C439.838 103.94 439.2 102.061 437.925 100.838C436.658 99.6061 434.823 98.9942 432.42 98.9941H399.413ZM691.262 14C691.262 27.9789 702.316 39.416 715.816 39.416C702.316 39.416 691.262 50.854 691.262 64.833C691.262 50.8541 680.216 39.4162 666.707 39.416C680.216 39.4158 691.262 27.9788 691.262 14Z" fill="currentColor"/><path d="M0 48C0 21.4903 21.4903 0 48 0H162C188.51 0 210 21.4903 210 48V162C210 188.51 188.51 210 162 210H48C21.4903 210 0 188.51 0 162V48Z" fill="#731DFB"/><path d="M176.91 95.1199C176.91 95.1199 146.407 149.535 138.442 146.643C130.479 143.758 119.116 120.336 119.116 120.336C119.116 120.336 101.494 154.242 89.2383 153.278C77.0091 152.316 70.5897 132.804 70.5625 132.721L46.6504 168.272L36.9102 152.365C36.9102 152.365 57.6155 114.012 66.124 114.415C74.6323 114.811 74.8021 133.799 79.5762 132.879C84.3505 131.964 110.371 90.4558 110.371 90.4558C110.371 90.4558 123.201 115.907 128.96 116.008C134.712 116.107 161.519 69.2388 161.585 69.1238L176.91 95.1199ZM77.7285 36.3464C77.7285 52.0505 90.1126 64.9001 105.249 64.9001C90.1126 64.9001 77.7285 77.7488 77.7285 93.4529C77.7285 77.7488 65.3435 64.9001 50.207 64.9001C65.3435 64.9001 77.7285 52.0505 77.7285 36.3464Z" fill="white"/></svg></h1>
-            <p class="intro" data-i18n="hero.tagline">
-              Create images and videos — just tell your Agent
-            </p>
           </div>
         </div>
-        <div class="entry-grid hero-cards">
-          <button class="hero-card hero-video" data-quick-type="product">
-            <span class="hero-card-copy">
-              <svg class="hero-card-icon" width="28" height="28" aria-hidden="true"><use href="#hero-video" /></svg>
-              <span class="hero-card-title"><span class="hero-card-label" data-i18n="hero.video.title">Video Creation</span></span>
-              <span class="hero-card-subtitle" data-i18n="hero.video.subtitle">From one idea to your next work</span>
-            </span>
-            <!-- Codex-home-style line drawing: a vintage film camera; on hover the reels turn and the film runs. -->
-            <svg class="hero-card-art hero-line-art line-art-camera" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><pattern id="la-grid-v" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke-width=".75" /></pattern><radialGradient id="la-fade-v" cx="62%" cy="52%" r="58%"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="la-mask-v"><rect width="320" height="200" fill="url(#la-fade-v)" stroke="none" /></mask></defs><rect class="la-grid" width="320" height="200" fill="url(#la-grid-v)" stroke="none" mask="url(#la-mask-v)" /><g class="la-guide" stroke-dasharray="2 4"><path d="M92 59H272M150 14V100M222 18V96" /><circle cx="150" cy="60" r="42" /></g><g class="la-guide"><path d="M108 12H192M108 8V16M192 8V16" /></g><g class="la-main"><g class="la-reel"><circle cx="150" cy="60" r="34" /><circle cx="150" cy="60" r="28" class="la-soft" /><circle cx="150" cy="60" r="4.5" /><circle cx="169" cy="60" r="6.5" /><circle cx="159.5" cy="76.45" r="6.5" /><circle cx="140.5" cy="76.45" r="6.5" /><circle cx="131" cy="60" r="6.5" /><circle cx="140.5" cy="43.55" r="6.5" /><circle cx="159.5" cy="43.55" r="6.5" /></g><g class="la-reel la-reel-rear"><circle cx="222" cy="58" r="30" /><circle cx="222" cy="58" r="24" class="la-soft" /><circle cx="222" cy="58" r="4" /><circle cx="238" cy="58" r="5.5" /><circle cx="230" cy="71.86" r="5.5" /><circle cx="214" cy="71.86" r="5.5" /><circle cx="206" cy="58" r="5.5" /><circle cx="214" cy="44.14" r="5.5" /><circle cx="230" cy="44.14" r="5.5" /></g><path d="M150 94V102M222 88V102" /><g class="la-loop"><path d="M116 62C110 84 116 97 130 102M252 58C258 80 254 95 240 102" /></g><rect x="124" y="102" width="124" height="58" rx="7" /><rect x="136" y="114" width="36" height="22" rx="3" class="la-soft" /><path d="M136 147H198" class="la-soft" /><circle cx="222" cy="131" r="12" /><circle cx="222" cy="131" r="3" /><path d="M231 139L244 150" /><circle cx="130" cy="108" r="1.2" class="la-soft" /><circle cx="242" cy="108" r="1.2" class="la-soft" /><rect x="104" y="116" width="20" height="30" rx="2" /><path d="M110 116V146M116 116V146" class="la-soft" /><path d="M104 119L80 107V155L104 143" /><path d="M186 160L164 196M186 160L208 196" /><path d="M186 160V196" class="la-soft" /></g><g class="la-film"><path d="M248 143C272 145 286 159 300 184M248 153C268 155 280 167 291 189" class="la-main" /><path class="la-sprocket" d="M248 148C270 150 283 163 295.5 186.5" stroke-dasharray="3 4" /></g><ellipse class="la-accent" cx="80" cy="131" rx="4" ry="24" /></svg>
+        <form class="creation-prompt creation-box" id="creation-box" data-mode="image" autocomplete="off">
+          <div class="creation-mode" role="tablist" aria-label="Output type" data-i18n-attrs="aria-label:creation.outputType">
+            <button type="button" role="tab" id="creation-tab-image" data-mode="image" data-creation-mode="image" data-i18n="composer.creation.image" aria-selected="true" aria-controls="creation-prompt-input" tabindex="0">Image</button>
+            <button type="button" role="tab" id="creation-tab-video" data-mode="video" data-creation-mode="video" data-i18n="composer.creation.video" aria-selected="false" aria-controls="creation-prompt-input" tabindex="-1">Video</button>
+          </div>
+          <div class="creation-body">
+            <div class="creation-media" id="creation-media" hidden aria-live="polite"></div>
+            <label class="sr-only" for="creation-prompt-input" data-i18n="creation.promptLabel">Prompt</label>
+            <div class="creation-prompt-editor-wrap">
+              <div
+                id="creation-prompt-input"
+                class="creation-prompt-editor is-empty"
+                role="textbox"
+                aria-multiline="true"
+                contenteditable="true"
+                data-placeholder="Describe the image you want to generate."
+                data-i18n-attrs="data-placeholder:creation.imagePlaceholder"
+                aria-describedby="creation-shortcut-hint"
+                spellcheck="true"
+                data-empty="1"
+              ></div>
+              <div class="creation-mention-menu" id="creation-mention-menu" role="listbox" aria-label="Mention references" data-i18n-attrs="aria-label:creation.mentionMenu" hidden></div>
+            </div>
+                        <textarea id="creation-text" hidden aria-hidden="true" tabindex="-1"></textarea>
+            <p class="creation-shortcut-hint sr-only" id="creation-shortcut-hint" data-i18n="creation.shortcutHint">Press Command or Control and Enter to send. Type @ to mention uploaded media.</p>
+            <div class="creation-toolbar creation-controls">
+              <div class="creation-params" role="group" aria-label="Generation parameters" data-i18n-attrs="aria-label:creation.params">
+                <button type="button" id="reference-add" class="creation-reference-add" aria-label="Add reference images" data-i18n-attrs="aria-label:composer.creation.addReferences"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+                <input type="file" id="reference-picker" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple hidden>
+                <div class="creation-skill-cluster" id="creation-skill-cluster"><button type="button" id="creation-skill" aria-haspopup="dialog" aria-expanded="false" aria-controls="creation-skills"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v14c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5zM12 6v14"/></svg><span data-i18n="composer.creation.skill">Skill</span></button><button type="button" id="creation-skill-clear" class="creation-skill-clear" hidden data-i18n-attrs="aria-label:composer.creation.removeSkill;title:composer.creation.removeSkill" aria-label="Remove skill" title="Remove skill"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+                <select id="creation-model" aria-label="Model" data-i18n-attrs="aria-label:composer.creation.model" hidden></select>
+
+                <div class="creation-settings-cluster" id="creation-settings-cluster">
+                <button
+                  type="button"
+                  class="creation-settings-trigger"
+                  id="creation-settings-trigger"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="creation-settings-panel"
+                  aria-label="Generation settings"
+                  data-i18n-attrs="aria-label:creation.settings"
+                  hidden
+                >
+                  <span class="creation-settings-summary" id="creation-settings-summary"></span>
+                  <svg class="creation-param-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <span class="creation-settings-tooltip" id="creation-settings-tooltip" role="tooltip" hidden></span>
+                </div>
+                <button type="button" id="creation-retry" data-i18n="errors.retry" hidden>Retry</button>
+                <div id="creation-options" class="creation-options-anchor" hidden></div>
+
+                <!-- Canvas: Omni task ParamDropdown sits outside ModelSettingsPopover -->
+                <div class="creation-omni-task" id="creation-omni-task" hidden>
+                  <button
+                    type="button"
+                    class="creation-omni-task-trigger"
+                    id="creation-omni-task-trigger"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="creation-omni-task-menu"
+                    aria-label="Omni task type"
+                    data-i18n-attrs="aria-label:creation.omniTask"
+                  >
+                    <span class="creation-omni-task-label" id="creation-omni-task-label" data-i18n="creation.omniTaskEdit">Video edit</span>
+                    <svg class="creation-param-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="creation-settings-menu creation-omni-task-menu" id="creation-omni-task-menu" role="listbox" hidden></div>
+                </div>
+                <div
+                  class="creation-settings-panel"
+                  id="creation-settings-panel"
+                  role="dialog"
+                  aria-label="Generation settings"
+                  data-i18n-attrs="aria-label:creation.settings"
+                  hidden
+                >
+                  <!-- Model+Mode → Resolution + Draft switch (synced) → Duration → Ratio -->
+                  <div class="creation-settings-row creation-settings-row--pair" id="creation-model-pair-row">
+                    <div class="creation-settings-field" data-field="model">
+                      <div class="creation-settings-label" data-i18n="creation.model">Model</div>
+                      <button type="button" class="creation-settings-select" id="creation-model-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="creation-model-menu" aria-label="Model" data-i18n-attrs="aria-label:creation.model">
+                        <span class="creation-settings-select-label"></span>
+                        <svg class="creation-param-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="creation-settings-menu" id="creation-model-menu" role="listbox" hidden></div>
+                    </div>
+                    <div class="creation-settings-field" data-field="video-tool" id="creation-video-tool-field" hidden>
+                      <div class="creation-settings-label" data-i18n="creation.mode">Mode</div>
+                      <button type="button" class="creation-settings-select" id="creation-video-tool" aria-haspopup="listbox" aria-expanded="false" aria-controls="creation-video-tool-menu" aria-label="Mode" data-i18n-attrs="aria-label:creation.mode">
+                        <span class="creation-settings-select-label"></span>
+                        <svg class="creation-param-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="creation-settings-menu" id="creation-video-tool-menu" role="listbox" hidden></div>
+                    </div>
+                    <div class="creation-settings-field" data-field="resolution" id="creation-resolution-pair-field">
+                      <div class="creation-settings-label" data-i18n="creation.resolution">Resolution</div>
+                      <button type="button" class="creation-settings-select" id="creation-resolution" aria-haspopup="listbox" aria-expanded="false" aria-controls="creation-resolution-menu" aria-label="Resolution" data-i18n-attrs="aria-label:creation.resolution">
+                        <span class="creation-settings-select-label"></span>
+                        <svg class="creation-param-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <div class="creation-settings-menu" id="creation-resolution-menu" role="listbox" hidden></div>
+                    </div>
+                  </div>
+                  <div class="creation-settings-row creation-settings-row--pair" id="creation-video-resolution-row" hidden>
+                    <div class="creation-settings-field" data-field="resolution-slot" id="creation-resolution-slot"></div>
+                    <div class="creation-settings-field" data-field="draft" id="creation-draft-field" hidden>
+                      <div class="creation-settings-label" aria-hidden="true">&nbsp;</div>
+                      <label class="creation-draft-switch" data-i18n-attrs="title:creation.draftModeTooltip">
+                        <input type="checkbox" id="creation-draft-toggle" aria-label="Draft 480p" data-i18n-attrs="aria-label:creation.draft480" />
+                        <span class="creation-draft-switch-text" data-i18n="creation.draft480">Draft 480p</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="creation-settings-field" data-field="duration" id="creation-duration-field" hidden>
+                    <div class="creation-settings-label" id="creation-duration-label" data-i18n="creation.duration">Duration</div>
+                    <div class="creation-duration-slider" id="creation-duration-slider" data-duration-mode="custom">
+                      <div class="creation-duration-slider-header">
+                        <div class="creation-duration-mode" id="creation-duration-mode" hidden role="group" aria-label="Duration mode" data-i18n-attrs="aria-label:creation.durationMode">
+                          <button type="button" class="creation-duration-mode-btn" data-duration-mode="custom" data-i18n="creation.durationCustom" aria-pressed="true">Custom</button>
+                          <button type="button" class="creation-duration-mode-btn" data-duration-mode="auto" data-i18n="creation.durationAuto" aria-pressed="false">Auto</button>
+                        </div>
+                        <span class="creation-duration-slider-value" id="creation-duration-value">5s</span>
+                      </div>
+                      <div class="creation-duration-slider-body">
+                        <input type="range" class="creation-duration-slider-input" id="creation-duration-range" min="0" max="0" step="1" value="0" aria-labelledby="creation-duration-label" />
+                        <div class="creation-duration-slider-ticks" id="creation-duration-ticks" aria-hidden="true"></div>
+                        <div class="creation-duration-slider-limits" aria-hidden="true">
+                          <span id="creation-duration-min">4s</span>
+                          <span id="creation-duration-max">30s</span>
+                        </div>
+                        <p class="creation-duration-auto-hint" id="creation-duration-auto-hint" data-i18n="creation.durationAutoHint" hidden>Credits are charged based on the actual video duration.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="creation-settings-field" data-field="ratio" id="creation-ratio-field">
+                    <div class="creation-settings-label" data-i18n="creation.aspectRatio">Aspect ratio</div>
+                    <div class="creation-ratio-grid" id="creation-ratio-grid" role="radiogroup" aria-label="Aspect ratio" data-i18n-attrs="aria-label:creation.aspectRatio"></div>
+                  </div>
+                  <!-- Canvas SliderParameter: image numberOfImages / video generationCount — always shown, 1–4 -->
+                  <div class="creation-settings-field" data-field="quantity" id="creation-quantity-field">
+                    <div class="creation-quantity-slider" id="creation-quantity-slider">
+                      <div class="creation-quantity-slider-header">
+                        <label class="creation-settings-label" id="creation-quantity-label" for="creation-quantity-range" data-i18n="creation.quantity">Quantity</label>
+                        <span class="creation-quantity-slider-value" id="creation-quantity-value">1</span>
+                      </div>
+                      <div class="creation-quantity-slider-body">
+                        <input type="range" class="creation-quantity-slider-input" id="creation-quantity-range" min="1" max="4" step="1" value="1" aria-labelledby="creation-quantity-label" />
+                        <div class="creation-quantity-slider-ticks" id="creation-quantity-ticks" aria-hidden="true"></div>
+                        <div class="creation-quantity-slider-limits" aria-hidden="true">
+                          <span>1</span>
+                          <span>4</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="creation-toolbar-end">
+                <div class="creation-credit-cost" id="creation-credit-cost" hidden>
+                  <svg class="creation-credit-icon" width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.18084 2.34512C9.21654 2.15396 9.31798 1.9813 9.46758 1.85706C9.61719 1.73281 9.80553 1.66479 10 1.66479C10.1945 1.66479 10.3828 1.73281 10.5324 1.85706C10.682 1.9813 10.7835 2.15396 10.8192 2.34512L11.695 6.97679C11.7572 7.30608 11.9172 7.60897 12.1542 7.84593C12.3912 8.08289 12.694 8.24292 13.0233 8.30512L17.655 9.18096C17.8462 9.21666 18.0188 9.3181 18.1431 9.4677C18.2673 9.61731 18.3353 9.80565 18.3353 10.0001C18.3353 10.1946 18.2673 10.3829 18.1431 10.5325C18.0188 10.6821 17.8462 10.7836 17.655 10.8193L13.0233 11.6951C12.694 11.7573 12.3912 11.9174 12.1542 12.1543C11.9172 12.3913 11.7572 12.6942 11.695 13.0235L10.8192 17.6551C10.7835 17.8463 10.682 18.0189 10.5324 18.1432C10.3828 18.2674 10.1945 18.3355 10 18.3355C9.80553 18.3355 9.61719 18.2674 9.46758 18.1432C9.31798 18.0189 9.21654 17.8463 9.18084 17.6551L8.305 13.0235C8.2428 12.6942 8.08277 12.3913 7.84581 12.1543C7.60885 11.9174 7.30596 11.7573 6.97667 11.6951L2.345 10.8193C2.15384 10.7836 1.98118 10.6821 1.85693 10.5325C1.73269 10.3829 1.66467 10.1946 1.66467 10.0001C1.66467 9.80565 1.73269 9.61731 1.85693 9.4677C1.98118 9.3181 2.15384 9.21666 2.345 9.18096L6.97667 8.30512C7.30596 8.24292 7.60885 8.08289 7.84581 7.84593C8.08277 7.60897 8.2428 7.30608 8.305 6.97679L9.18084 2.34512Z"/></svg>
+                  <span class="creation-credit-approx" id="creation-credit-approx" hidden aria-hidden="true">≈</span>
+                  <span class="creation-credit-value" id="creation-credit-value"></span>
+                  <button type="button" class="creation-credit-hint" id="creation-credit-hint" hidden aria-label="About estimated credits" aria-describedby="creation-credit-tooltip" data-i18n-attrs="aria-label:creation.creditEstimateInfo">
+                    <svg class="creation-credit-hint-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 16v-4" />
+                      <path d="M12 8h.01" />
+                    </svg>
+                    <span class="creation-credit-tooltip" id="creation-credit-tooltip" role="tooltip"></span>
+                  </button>
+                </div>
+                <button type="submit" class="creation-submit" id="creation-submit" aria-label="Add to chat" title="Add to chat (⌘/Ctrl+Enter)" data-i18n-attrs="aria-label:creation.addToChat;title:creation.addToChatHint" disabled>
+                  <svg class="creation-submit-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12 12 5l7 7M12 19V7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+          <dialog id="creation-skills" aria-labelledby="creation-skills-title">
+            <header><strong id="creation-skills-title" data-i18n="composer.creation.skillLibrary">Skill Library</strong><button type="button" data-close aria-label="Close" data-i18n-attrs="aria-label:projectOpen.close">×</button></header>
+            <div class="skill-filters"><span class="skill-category"><select name="skillCategory" aria-label="Category" data-i18n-attrs="aria-label:composer.creation.category"><option value="all" data-i18n="motion.category.all">All</option><option value="film" data-i18n="composer.creation.film">Film</option><option value="marketing" data-i18n="composer.creation.marketing">Marketing</option><option value="other" data-i18n="workbench.other">Other</option></select></span><input type="search" aria-label="Search skills" placeholder="Search skills" data-i18n-attrs="aria-label:composer.creation.searchSkills;placeholder:composer.creation.searchSkills"></div>
+            <div class="skill-results"></div>
+          </dialog>
+        <div class="entry-grid hero-cards studio-row" role="navigation" aria-label="Studios" data-i18n-attrs="aria-label:composer.creation.studios">
+          <button class="hero-card hero-board" type="button" data-board-entry="projects" aria-label="Open Board">
+            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-board" /></svg>
+            <span class="hero-card-label" data-i18n="studios.entryBoard">Board</span>
           </button>
-          <button class="hero-card hero-image" data-quick-type="image">
-            <span class="hero-card-copy">
-              <svg class="hero-card-icon" width="28" height="28" aria-hidden="true"><use href="#hero-image" /></svg>
-              <span class="hero-card-title"><span class="hero-card-label" data-i18n="hero.image.title">Image Creation</span></span>
-              <span class="hero-card-subtitle" data-i18n="hero.image.subtitle">Create and edit visuals for any need</span>
-            </span>
-            <!-- Line drawing: a pen over stacked sheets; on hover the pen draws the sketch stroke by stroke. -->
-            <svg class="hero-card-art hero-line-art line-art-pen" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><pattern id="la-grid-i" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke-width=".75" /></pattern><radialGradient id="la-fade-i" cx="62%" cy="52%" r="58%"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient><mask id="la-mask-i"><rect width="320" height="200" fill="url(#la-fade-i)" stroke="none" /></mask></defs><rect class="la-grid" width="320" height="200" fill="url(#la-grid-i)" stroke="none" mask="url(#la-mask-i)" /><g class="la-sheets"><rect x="136" y="34" width="140" height="122" rx="6" transform="rotate(7 206 95)" stroke-dasharray="4 5" class="la-soft" /><rect x="120" y="40" width="140" height="122" rx="6" transform="rotate(-3 190 101)" class="la-soft" /></g><rect class="la-sheet la-main" x="104" y="48" width="140" height="122" rx="6" /><rect x="116" y="60" width="116" height="98" rx="3" stroke-dasharray="2 4" class="la-guide" /><path d="M110 54H120M110 54V64M238 54H228M238 54V64M110 164H120M110 164V154M238 164H228M238 164V154" class="la-guide" /><circle cx="210" cy="84" r="9" class="la-soft" /><path class="la-ruler la-guide" d="M104 184H244" stroke-width="6" stroke-dasharray=".8 9.2" stroke-linecap="butt" /><path d="M104 188H244" class="la-guide" /><path class="la-accent la-draw" d="M120 146L150 110L168 128L192 98L228 146" pathLength="1" /><g class="la-pen la-main"><g transform="rotate(-50)"><path d="M0 0L16 -5V5Z" /><path d="M4 0H12" class="la-soft" /><rect x="16" y="-5" width="14" height="10" rx="1.5" /><rect x="30" y="-6" width="64" height="12" rx="3" /><path d="M42 -6V-9H82" /><path d="M94 -6Q101 0 94 6" /></g></g></svg>
+          <button class="hero-card hero-canvas" type="button" id="canvas-open" data-studio="canvas" aria-label="Open Canvas">
+            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-canvas" /></svg>
+            <span class="hero-card-label" data-i18n="studios.entryCanvas">Canvas</span>
           </button>
-          <button class="hero-card hero-motion motion-entry" id="motion-open" aria-haspopup="dialog">
-            <!-- Kinetic type: staggered MOTION wordmark on a keyframe track over dimmed real Motion templates. -->
-            <span class="hero-card-art motion-type-art" aria-hidden="true"><span class="motion-type-bg"></span><span class="motion-type"><span class="mt-l">M</span><span class="mt-l">O</span><span class="mt-l">T</span><span class="mt-l">I</span><span class="mt-l">O</span><span class="mt-l">N</span></span></span>
-            <span class="hero-card-copy">
-              <svg class="hero-card-icon" width="28" height="28" aria-hidden="true"><use href="#hero-motion" /></svg>
-              <span class="hero-card-title"><span class="hero-card-label">Motion Studio</span></span>
-              <span class="hero-card-subtitle" data-i18n="hero.motion.subtitle">Pick a proven style, make it your own</span>
-            </span>
-            <span class="hero-card-cta" aria-hidden="true" data-i18n="hero.motion.cta">Pick a style<svg width="14" height="14"><use href="#arrow" /></svg></span>
+          <button class="hero-card hero-drama" type="button" id="drama-studio-start" aria-haspopup="dialog" aria-label="Open Drama Studio">
+            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-drama" /></svg>
+            <span class="hero-card-label" data-i18n="studios.entryDrama">Drama Studio</span>
           </button>
+          <button class="hero-card hero-motion motion-entry" type="button" id="motion-open" aria-haspopup="dialog" aria-label="Open Motion Studio">
+            <span class="hero-card-icon motion-ae-icon" aria-hidden="true">AE</span>
+            <span class="hero-card-label" data-i18n="studios.entryMotion">Motion Studio</span>
+          </button>
+        </div>
         </div>
         <div class="section-top">
           <span class="section-title" id="section-label"
@@ -420,6 +619,11 @@
               </button>
             </div>
             <div class="quick-ideas" id="quick-ideas"></div>
+            <div class="quick-copy" id="quick-copy" hidden>
+              <label for="quick-copy-prompt" data-i18n="motion.copyablePrompt">Prompt to copy</label>
+              <textarea id="quick-copy-prompt" rows="3" readonly></textarea>
+              <button id="quick-copy-button" type="button" class="quick-shuffle" data-i18n="motion.copyPrompt">Copy prompt</button>
+            </div>
           </section>
         </div>
         <div
@@ -487,11 +691,14 @@
       <div class="motion-tabs" role="tablist" aria-label="Template categories" data-i18n-attrs="aria-label:motion.categories"></div>
       <div class="motion-gallery" id="motion-gallery" role="tabpanel" aria-label="Templates" data-i18n-attrs="aria-label:motion.templates">
         <div class="motion-cards"></div>
-        <button class="motion-retry" type="button" data-i18n="motion.reloadTemplates" hidden>Reload templates</button>
+        <div class="motion-gallery-state" hidden>
+          <p class="motion-gallery-message" role="status" aria-live="polite"></p>
+          <button class="motion-retry" type="button" data-i18n="motion.reloadTemplates" hidden>Reload templates</button>
+        </div>
       </div>
       <form class="motion-form" novalidate>
         <div class="motion-agents" role="radiogroup" aria-label="Send mode" data-i18n-attrs="aria-label:motion.sendMode">
-          <label><input type="radio" name="agent" value="chatgpt" checked /><span data-i18n="composer.addToCodexChat"><img class="codex-mark" src="https://topview-frontend.topviewai.app/plugin/codex-home/openai-white.c63c8da8ee.svg" width="14" height="14" alt="" />Add to Codex chat</span></label>
+          <label><input type="radio" name="agent" value="chatgpt" checked /><span data-i18n="composer.addToCodexChat"><img class="codex-mark" src="https://topview-frontend.topviewai.app/plugin/codex-home/openai-white.c63c8da8ee.svg" width="14" height="14" alt="" />Add to Agent chat</span></label>
           <label title="Copy the prompt to paste into another agent" data-i18n-attrs="title:motion.otherAgentHint"><input type="radio" name="agent" value="other" aria-describedby="motion-other-hint" /><span data-i18n="motion.otherAgent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>Other Agent</span></label>
           <span class="motion-sr" id="motion-other-hint" data-i18n="motion.otherAgentHint">Copy the prompt to paste into another agent</span>
         </div>
@@ -522,7 +729,6 @@
               <input type="hidden" name="ratio" value="16:9" />
               <span id="motion-ratio-label" data-i18n="motion.ratio" hidden>Aspect ratio</span>
               <button class="motion-setting motion-ratio" type="button" popovertarget="motion-ratio-menu" aria-haspopup="menu" aria-labelledby="motion-ratio-label motion-ratio-value">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2" /><rect width="20" height="12" x="2" y="6" rx="2" /></svg>
                 <span id="motion-ratio-value">16:9</span>
                 <svg class="motion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </button>
@@ -545,7 +751,7 @@
           <button class="motion-submit" type="submit" aria-describedby="motion-notice motion-asset-hint" disabled>
             <svg class="motion-submit-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
             <svg class="motion-submit-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            <span class="motion-submit-label" data-i18n="composer.addToCodex">Add to Codex</span>
+            <span class="motion-submit-label" data-i18n="composer.addToCodex">Add to Agent</span>
           </button>
         </div>
         <div class="motion-notice" id="motion-notice" role="status"></div>
@@ -560,6 +766,7 @@
         </button>
       </form>
       <p id="project-error-message"></p>
+      <a id="project-error-link" target="_blank" rel="noopener noreferrer" hidden></a>
       <p id="project-reauthorize-guide" hidden></p>
       <form method="dialog">
         <button id="project-error-confirm" autofocus></button>
@@ -567,11 +774,14 @@
     </dialog>
     <div role="status" aria-live="polite" aria-atomic="true" popover="manual" class="toast" id="toast"></div>
 
+    <link rel="stylesheet" href="board-workspace.css" />
+    <script type="module" src="board-workspace.mjs"></script>
+    <script type="module" src="drama-workspace.mjs"></script>
     <script src="projects.js"></script>
     <script src="theme.js"></script>
     <script src="account-menu.js"></script>
     <script type="module" src="app.mjs"></script>
     <script type="module" src="motion-studio.mjs"></script>
-    <script type="module" src="snake.mjs"></script>
+  <script type="module" src="creation.mjs"></script>
   </body>
 </html>

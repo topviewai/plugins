@@ -5,14 +5,16 @@
 .account-projects-actions{display:flex;align-items:center;gap:8px;flex:none}
 
 
-.account-projects-sort{display:flex;align-items:center;gap:8px;font-size:11px;color:#89818f;border:1px solid #42364d;padding:7px 10px;border-radius:10px;background:#1c1721;white-space:nowrap}
+.account-projects-sort{display:flex;align-items:center;gap:8px;font-size:11px;color:#89818f;border:1px solid var(--tv-border);padding:7px 10px;border-radius:10px;background:#1c1721;white-space:nowrap}
 
-/* All projects are visible: 6 / 4 / 3 / 2 per row. */
-.account-projects-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+/* Fill the plugin content width with auto-fill (min 200px) so a handful of cards
+   sit closer to 4-across around 960–1080 instead of 6-across with empty tracks.
+   390 would otherwise collapse to one column, so keep only the 480 2-col floor. */
+.account-projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 
 .account-projects-grid:empty{display:none}
 .account-project-card{font:inherit;cursor:pointer;min-width:0;overflow:hidden;border-radius:14px;border:1px solid #ffffff14;background:#111013;padding:4px;text-align:start;color:#eee;box-shadow:inset 0 1px 0 #ffffff12;transition:border-color .2s,background-color .2s,transform .2s,box-shadow .2s}
-.account-project-card:hover{border-color:#8a659f;background:#1c1721;transform:translateY(-2px);box-shadow:0 10px 24px #00000033}.account-project-card:focus-visible{outline:2px solid #bb95e8;outline-offset:3px}.account-project-card:disabled{opacity:.6;cursor:wait;transform:none}
+.account-project-card:hover{border-color:var(--tv-focus-line);background:#1c1721;transform:translateY(-2px);box-shadow:0 10px 24px #00000033}.account-project-card:focus-visible{outline:2px solid var(--tv-focus-line);outline-offset:3px}.account-project-card:disabled{opacity:.6;cursor:wait;transform:none}
 .account-project-collage{aspect-ratio:16/10;display:grid;grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr;gap:2px;border-radius:10px;overflow:hidden;background:#111013}
 .account-project-cover{min-width:0;min-height:0;overflow:hidden;background:linear-gradient(155deg,#29262c,#19171d 60%,#121114)}
 .account-project-cover-0{grid-row:1/3}.account-project-cover-1{background:linear-gradient(155deg,#252229,#17151b)}.account-project-cover-2{background:linear-gradient(155deg,#211e25,#141217)}
@@ -22,27 +24,25 @@
 .account-project-skeleton .account-project-cover{animation:account-project-pulse 1.4s ease-in-out infinite}
 .account-project-skeleton-line{display:block;height:9px;width:72%;margin:4px 0 7px;border-radius:5px;background:var(--tv-elevated,#29262c);animation:account-project-pulse 1.4s ease-in-out infinite}.account-project-skeleton-line.is-short{width:42%;margin-bottom:2px}
 @keyframes account-project-pulse{50%{opacity:.55}}
-.account-projects-status{text-align:center;padding:38px 20px;border:1px dashed #302736;background:#19151e;border-radius:14px}.account-projects-status[hidden]{display:none}.account-projects-status-title{font-size:14px;color:#c7b5d8;margin:0 0 8px}.account-projects-status-description{font-size:12px;color:#8f829b;line-height:1.7;margin:0}.account-projects-retry{font:inherit;font-size:12px;color:#d6bcef;border:1px solid #594268;background:#302239;border-radius:8px;padding:8px 13px;margin-top:16px;cursor:pointer}
+.account-projects-status{text-align:center;padding:38px 20px;border:1px dashed var(--tv-border);background:#19151e;border-radius:14px}.account-projects-status[hidden]{display:none}.account-projects-status-title{font-size:14px;color:#c7b5d8;margin:0 0 8px}.account-projects-status-description{font-size:12px;color:#8f829b;line-height:1.7;margin:0}.account-projects-retry{font:inherit;font-size:12px;color:#d6bcef;border:1px solid var(--tv-border);background:#302239;border-radius:8px;padding:8px 13px;margin-top:16px;cursor:pointer}
 /* Loading is announced to assistive tech while the skeleton row is what sighted users see. */
 .account-projects-status.is-loading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media(max-width:900px){.account-projects-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:680px){.account-projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.account-projects-title{font-size:15px}.account-projects-sort{padding:6px 8px;gap:6px}}
+@media(max-width:680px){.account-projects-title{font-size:15px}.account-projects-sort{padding:6px 8px;gap:6px}.account-projects-grid{gap:10px}}
 @media(max-width:480px){.account-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.account-projects-sort{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){.account-project-card,.account-project-cover img{transition:none}.account-project-card:hover{transform:none}.account-project-skeleton .account-project-cover,.account-project-skeleton-line{animation:none}}
 /* Empty: a static ghost row in the card style, with the message centred over it. */
 .account-project-ghost{cursor:default;pointer-events:none;opacity:.45;box-shadow:none}
 .account-projects.is-empty .account-projects-status{position:absolute;inset:48px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border:0;border-radius:14px;background:radial-gradient(ellipse at center,var(--tv-background,#111013) 30%,color-mix(in srgb,var(--tv-background,#111013) 55%,transparent) 75%)}
 .account-projects.is-empty .account-projects-status[hidden]{display:none}
-.account-projects-create{font:inherit;font-size:13px;font-weight:550;line-height:1;color:var(--tv-accent-text,#24172f);background:var(--tv-accent,#8b5cf6);border:0;border-radius:999px;padding:10px 18px;margin-top:4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:filter .15s,transform .15s}
-.account-projects-create:hover{filter:brightness(1.1);transform:translateY(-1px)}.account-projects-create:focus-visible{outline:2px solid var(--tv-accent,#bb95e8);outline-offset:3px}
-.account-projects.is-empty .account-projects-status-title{font-size:15px;font-weight:550;margin:0 0 14px}
-@media(prefers-reduced-motion:reduce){.account-projects-create{transition:none}.account-projects-create:hover{transform:none}}
-.account-projects-create[data-done="true"]{background:#731dfb2e;box-shadow:inset 0 0 0 1px #9b6bff8c;color:#d4c0ff;filter:none;transform:none;cursor:default}
+.account-projects-create{font:inherit;font-size:13px;font-weight:550;line-height:1;color:var(--tv-text);background:color-mix(in srgb,var(--tv-text) 7%,var(--tv-background));border:0;border-radius:999px;padding:10px 18px;margin-top:4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s}
+.account-projects-create:hover:enabled{background:color-mix(in srgb,var(--tv-text) 12%,var(--tv-background))}.account-projects-create:focus-visible{outline:2px solid var(--tv-focus-line);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.account-projects-create{transition:none}}
+.account-projects-create[data-done="true"]{background:#731dfb2e;box-shadow:inset 0 0 0 1px var(--tv-focus-line);color:#d4c0ff;filter:none;transform:none;cursor:default}
 
 /* One current-sort button; all project cards are rendered by default. */
 .account-projects-sort { font: inherit; font-size: 12px; color: var(--tv-muted); background: var(--tv-fill-1); border: 1px solid var(--tv-border); padding: 8px 12px; cursor: pointer; }
 .account-projects-sort:hover { color: var(--tv-text); background: var(--tv-fill-2); }
-.account-projects-sort:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 3px; }
+.account-projects-sort:focus-visible { outline: 2px solid var(--tv-focus-line); outline-offset: 3px; }
 
 /* Flat sort control only: suppress native button bevels and any decorative shadow, not its border/focus ring. */
 .account-projects-sort,
@@ -69,3 +69,206 @@
 .account-projects-actions .account-projects-sort:hover { color: var(--tv-accent); background: transparent; }
 .account-projects-actions .account-projects-sort:active { opacity: 0.65; }
 @media (prefers-reduced-motion: reduce) { .account-projects-actions .account-projects-sort { transition: none; } }
+
+.account-project-menu {
+  position: fixed; inset: auto; margin: 0; padding: 5px;
+  max-width: calc(100vw - 12px); box-sizing: border-box;
+  font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: Canvas; color: CanvasText; border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 12px; box-shadow: 0 8px 26px #0002;
+}
+.account-project-menu button {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 29px;
+  padding: 4px 10px; text-align: start; font: inherit; color: inherit;
+  border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+}
+.account-project-menu svg {
+  width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.account-project-menu button:hover, .account-project-menu button:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* Home-only project layout: status never overlays the toolbar. */
+.account-projects {--project-focus-border:#707070}
+@media(prefers-color-scheme:light){:root:not([data-tv-theme="dark"]) .account-projects {--project-focus-border:#858585}}
+:root[data-tv-theme="light"] .account-projects {--project-focus-border:#858585}
+.account-projects .account-projects-header {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;min-width:0}
+.account-projects .account-projects-tools {min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.account-projects .account-projects-filters {flex-wrap:nowrap;gap:4px}
+.account-projects .account-projects-filters button {border-radius:8px;min-height:32px;padding:7px 10px;font-weight:400}
+.account-projects .account-projects-filters [aria-pressed="true"] {background:var(--tv-surface);color:var(--tv-text);font-weight:600}
+.account-projects .account-projects-filters button:hover {background:var(--tv-surface);color:var(--tv-text)}
+.account-projects .account-projects-filters [aria-pressed="true"]:hover {background:var(--tv-elevated)}
+.account-projects .account-projects-search-bar {display:flex;align-items:center;gap:8px;margin-bottom:12px;min-width:0}
+.account-projects .account-projects-search {box-sizing:border-box;flex:0 1 320px;min-width:0;width:320px;height:32px;padding:0 10px;border:1px solid var(--home-control-line,var(--tv-border));border-radius:8px;font:inherit;font-size:13px;line-height:1.2;background:var(--tv-surface)}
+.account-projects .account-projects-search:focus {outline:none;box-shadow:none;border-color:var(--project-focus-border)}
+.account-projects .account-projects-search-bar button {min-height:32px;padding:7px 10px;border:1px solid var(--home-control-line,var(--tv-border));border-radius:8px;background:var(--tv-surface);font-size:13px;line-height:1.2;white-space:normal}
+.account-projects .account-projects-search-bar .account-projects-order {margin-inline-start:auto;flex:none}
+.account-projects .account-projects-search-bar button:hover {background:var(--tv-elevated)}
+.account-projects .account-projects-search-bar button:focus {outline:none;box-shadow:none}
+.account-projects .account-projects-search-bar button:focus-visible {border-color:var(--project-focus-border)}
+.account-projects-body {position:relative;min-width:0}
+.account-projects.is-empty .account-projects-status {position:static;inset:auto;box-sizing:border-box;min-height:180px;padding:28px 16px;gap:8px;background:transparent;border:0}
+.account-projects.is-empty .account-projects-status-title {margin:0;font-size:12px;font-weight:400;line-height:1.6;color:var(--tv-muted)}
+.account-projects.is-empty .account-projects-status-description {margin:0;overflow-wrap:anywhere}
+.account-projects.is-empty .account-projects-create {margin-top:6px}
+.account-projects[data-state="empty"] .account-projects-search-bar {display:none}
+.account-projects .account-projects-pager {justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px;color:var(--tv-muted)}
+.account-projects-page-status {font-variant-numeric:tabular-nums;text-align:center;overflow-wrap:anywhere}
+.account-projects .account-projects-pager button {border-radius:8px;min-height:32px}
+.account-projects .account-projects-pager button:hover:enabled {background:var(--tv-surface);color:var(--tv-text)}
+.account-projects .account-projects-pager button:disabled {opacity:.45;cursor:default}
+@media(max-width:600px){
+ .account-projects .account-projects-header {grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+ .account-projects .account-projects-title {white-space:normal;overflow:visible;text-overflow:clip}
+ .account-projects .account-projects-tools {justify-content:flex-start;gap:8px;width:100%}
+ .account-projects .account-projects-search {flex:1;width:auto}
+ .account-projects .account-projects-pager {justify-content:center}
+ .account-projects.is-empty .account-projects-status {min-height:0;padding:8px 12px}
+}
+@media(forced-colors:active){.account-projects .account-projects-search:focus-visible,.account-projects .account-projects-search-bar button:focus-visible {outline:1px solid Highlight;outline-offset:1px}.account-projects .account-projects-filters [aria-pressed="true"] {outline:1px solid Highlight;outline-offset:-1px}}
+
+:root[data-home-focus-modality="pointer"] #home .account-projects .account-projects-search:focus {border-color:var(--home-pointer-input-border)}
+.account-projects .account-projects-search-bar [hidden]{display:none}
+
+/* Home sort: quiet text trigger; keyboard focus is independent of pointer hover. */
+
+#home .account-projects .account-projects-search-bar .account-projects-order {
+ border-color:transparent;background:transparent;box-shadow:none;color:var(--tv-muted);gap:7px;
+ font:inherit;font-size:13px;line-height:1.2;min-height:32px;transition:color .12s,background .12s;
+}
+#home .account-projects .account-projects-search-bar .account-projects-order:hover,
+#home .account-projects .account-projects-search-bar .account-projects-order[aria-expanded="true"] {color:var(--tv-text);background:color-mix(in srgb,var(--tv-text) 5%,transparent);border-color:transparent}
+#home .account-projects .account-projects-search-bar .account-projects-order:focus-visible {outline:1px solid var(--tv-focus-line);outline-offset:2px;border-color:transparent;box-shadow:none}
+#home .account-projects .account-projects-search-bar .account-projects-order::after {content:"";display:block;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);flex:none}
+.account-project-sort-menu {position:fixed;z-index:1000;box-sizing:border-box;min-width:146px;max-width:calc(100vw - 16px);padding:5px;border:1px solid color-mix(in srgb,var(--tv-text) 10%,transparent);border-radius:10px;background:var(--tv-elevated);color:var(--tv-text);box-shadow:0 4px 14px #00000012;font:13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.account-project-sort-menu[hidden]{display:none}
+.account-project-sort-menu button {font:inherit;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:34px;width:100%;background:transparent;border:0;border-radius:6px;padding:7px 9px;text-align:start;cursor:pointer}
+.account-project-sort-menu button[aria-checked="true"]{background:color-mix(in srgb,var(--tv-text) 6%,transparent);font-weight:500}
+.account-project-sort-menu button:hover:enabled {background:color-mix(in srgb,var(--tv-text) 9%,transparent)}
+.account-project-sort-menu button:focus-visible {outline:1px solid var(--tv-focus-line);outline-offset:-1px}
+.account-project-sort-menu button:disabled {color:var(--tv-muted);opacity:.55;cursor:default}
+.account-project-sort-menu .account-project-sort-check {margin-inline-start:auto;flex:none;font-size:13px;line-height:1}
+@media(forced-colors:active){#home .account-projects .account-projects-search-bar .account-projects-order:focus-visible,.account-project-sort-menu button:focus-visible{outline:1px solid Highlight}.account-project-sort-menu{border-color:ButtonText}.account-project-sort-menu button[aria-checked="true"]{outline:1px solid ButtonText;outline-offset:-2px}}
+@media(prefers-reduced-motion:reduce){#home .account-projects .account-projects-search-bar .account-projects-order{transition:none}}
+
+/* Home-aligned surfaces: follow host theme tokens instead of a fixed dark plate. */
+.account-projects { color: var(--tv-text); }
+.account-projects-title { font-size: 16px; font-weight: 600; color: var(--tv-text); }
+.account-projects-sort { color: var(--tv-muted); background: var(--tv-surface); }
+.account-project-card {
+  color: var(--tv-text);
+  background: var(--tv-surface);
+  border: 1px solid var(--tv-border);
+  box-shadow: none;
+}
+.account-project-card:hover {
+  border-color: var(--tv-focus-line);
+  background: var(--tv-elevated, var(--tv-surface));
+}
+.account-project-collage,
+.account-project-cover { background: var(--tv-elevated, color-mix(in srgb, var(--tv-text) 6%, var(--tv-surface))); }
+.account-project-name { font-size: 13px; font-weight: 600; color: var(--tv-text); }
+.account-project-time { font-size: 12px; color: var(--tv-muted); }
+.account-projects-status {
+  background: var(--tv-surface);
+  border: 1px dashed var(--tv-border);
+}
+.account-projects-status-title { font-size: 14px; font-weight: 600; color: var(--tv-text); margin: 0 0 8px; }
+.account-projects-status-description { font-size: 12px; line-height: 1.6; color: var(--tv-muted); }
+.account-projects-retry,
+.account-projects-connect {
+  font: inherit;
+  font-size: 12px;
+  color: var(--tv-text);
+  border: 1px solid var(--tv-border);
+  background: var(--tv-surface);
+  border-radius: 8px;
+  padding: 8px 13px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.account-projects[data-state="connect"] .account-projects-status-title { font-size: 15px; }
+.account-projects.is-empty .account-projects-status {
+  background: radial-gradient(ellipse at center, var(--tv-background) 30%, color-mix(in srgb, var(--tv-background) 55%, transparent) 75%);
+}
+
+/* t235: empty / no-results hints stay on the muted secondary layer — weaker
+   than section titles and no darker than body ink. CTA uses the same quiet
+   surface + border language as the search submit / unselected filter chips
+   (32px / 8px). Not a solid ink block, and not a 999px 7% soft chip.
+   390 first-screen padding from t230 is reasserted. */
+.account-projects.is-empty .account-projects-status {
+  background: transparent;
+}
+.account-projects.is-empty .account-projects-status-title,
+.account-projects[data-state="empty"] .account-projects-status-title,
+.account-projects[data-state="no-results"] .account-projects-status-title {
+  margin: 0;
+  font-size: var(--tv-text-md, 13px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--tv-muted);
+}
+.account-projects.is-empty .account-projects-status-description,
+.account-projects[data-state="empty"] .account-projects-status-description,
+.account-projects[data-state="no-results"] .account-projects-status-description {
+  margin: 0;
+  font-size: var(--tv-text-sm, 12px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--tv-muted);
+}
+.account-projects-create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin-top: 8px;
+  min-height: var(--tv-control-h-sm, 32px);
+  height: var(--tv-control-h-sm, 32px);
+  padding: 0 16px;
+  border: 1px solid var(--home-control-line, var(--tv-border));
+  border-radius: var(--tv-radius-sm, 8px);
+  background: var(--tv-surface);
+  color: var(--tv-text);
+  font: inherit;
+  font-size: var(--tv-text-md, 13px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+  transition: background-color var(--tv-dur-fast, 140ms) var(--tv-ease), border-color var(--tv-dur-fast, 140ms) var(--tv-ease);
+}
+.account-projects-create:hover,
+.account-projects-create:hover:enabled {
+  filter: none;
+  transform: none;
+  opacity: 1;
+  background: var(--tv-elevated);
+  color: var(--tv-text);
+}
+.account-projects-create:focus-visible {
+  outline: 2px solid var(--tv-focus-ring);
+  outline-offset: var(--tv-focus-offset, 2px);
+}
+.account-projects-create[data-done="true"] {
+  background: var(--tv-surface);
+  color: var(--tv-muted);
+  border-color: var(--home-control-line, var(--tv-border));
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  opacity: var(--tv-disabled-opacity, 0.42);
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-projects-create { transition: none; }
+}
+@media (max-width: 600px) {
+  .account-projects.is-empty .account-projects-status { min-height: 0; padding: 8px 12px; }
+}
