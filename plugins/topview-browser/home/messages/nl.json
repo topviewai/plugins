@@ -94,6 +94,16 @@
     "added": "Toegevoegd",
     "addedReview": "Toegevoegd aan de Agent-invoer. Controleer en verstuur.",
     "codexBrowserRequestSent": "Overgedragen aan Agent om te openen",
+    "openContext": {
+      "visitStudio": {
+        "board": "Open Board",
+        "canvas": "Open Canvas",
+        "drama": "Open Drama Studio",
+        "avatar": "Open Avatar"
+      },
+      "visitNamedProject": "Open het project {{name}}",
+      "visitUnnamedProject": "Open dit project"
+    },
     "addFailed": "Niet toegevoegd aan de Agent-invoeringskist",
     "openFromSidebar": "Open de Topview in de Agent-zijdebalk of probeer het opnieuw na het updaten van de plug-in.",
     "connectBeforeSkill": "Ga eerst naar Topview en selecteer vervolgens de vaardigheidsscenario.",
@@ -115,7 +125,7 @@
       "openStudio": "{{name}} openen",
       "referenceLimit": "Dit model accepteert maximaal {{max}} referentiebeelden.",
       "removeSkill": "Skill verwijderen",
-    "unnamedSkill": "Naamloze skill",
+      "unnamedSkill": "Naamloze skill",
       "replace": "Vervangen",
       "resolution": "Resolutie",
       "searchSkills": "Skills zoeken",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Dit model ondersteunt geen {{type}}-referenties.",
       "failedToReadFile": "Het bestand kon niet worden gelezen, probeer een ander bestand"
     },
-
     "draftNoCharge": "Dit is een Canvas-generatieschatting. Toevoegen aan het Agent-concept genereert niets en schrijft geen credits af."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Alles-in-één paneel voor modelaanroepen en assetbeheer; geschikt voor eenvoudige taken en ultralange video's",
     "canvasHint": "Knooppuntgebaseerde creatie op oneindig canvas; geschikt voor microfilms en verhaalshorts onder de 10 minuten",
     "dramaHint": "Gebouwd voor short-drama-creatie; geschikt voor doorlopende short drama's met meerdere afleveringen",

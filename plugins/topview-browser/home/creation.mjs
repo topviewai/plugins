@@ -64,6 +64,7 @@ function unnamedSkillLabel() {
 
 function selectSkill(item) {
   selectedSkill = item;
+  if (!skillTrigger) return;
   const label = skillTrigger.querySelector("span");
   const cluster = document.getElementById("creation-skill-cluster") || skillTrigger.parentElement;
   const clear = document.getElementById("creation-skill-clear");
@@ -149,13 +150,12 @@ if (skillClear && !skillClear.dataset.bound) {
   });
 }
 
-skillTrigger.onclick = async () => {
+async function loadOpenSkillLibrary() {
   const host = service(), request = ++skillRequest;
   if (skillSource !== host) selectSkill(null);
   skillSource = host;
   skillSearch.value = "";
   skillSearch.placeholder = copy("searchSkills");
-  skillDialog.showModal();
   syncSkillExpanded();
   skillSearch.focus();
   skillsLoading = true;
@@ -176,7 +176,12 @@ skillTrigger.onclick = async () => {
       }
     }
   }
-};
+}
+function openSkillLibrary() {
+  if (skillDialog.open) return void loadOpenSkillLibrary();
+  skillDialog.showModal();
+}
+if (skillTrigger) skillTrigger.onclick = () => openSkillLibrary();
 
 function warmSkillLibrary() {
   preloadPublicSkills().then(({ items }) => {
@@ -195,11 +200,15 @@ else setTimeout(warmSkillLibrary, 0);
 skillSearch.oninput = drawSkills;
 skillDialog.querySelector("select").onchange = drawSkills;
 function syncSkillExpanded() {
-  skillTrigger.setAttribute("aria-expanded", skillDialog.open ? "true" : "false");
+  skillTrigger?.setAttribute("aria-expanded", skillDialog.open ? "true" : "false");
 }
 skillDialog.querySelector("[data-close]").onclick = () => skillDialog.close();
 skillDialog.addEventListener("close", syncSkillExpanded);
 skillDialog.addEventListener("cancel", syncSkillExpanded);
+skillDialog.addEventListener("toggle", (event) => {
+  syncSkillExpanded();
+  if (event.newState === "open") void loadOpenSkillLibrary();
+});
 
 const modelSelect = el("creation-model");
 // Enhance the model and ratio/resolution controls; native selects remain the value source and fallback.
@@ -371,7 +380,6 @@ async function load() {
   if (retry) retry.hidden = true;
   if (form) syncSubmitEnabled(form);
   const result = await refreshLiveCatalog({
-    fetchBoardCatalog: () => service()?.boardCall?.("catalog", {}),
     fetchPublicModels: publicModels,
   });
   if (result.stale) return;
@@ -410,14 +418,6 @@ if (form) {
     legacy.addEventListener("input", syncEditorFromLegacy);
     legacy.addEventListener("change", syncEditorFromLegacy);
   }
-  const add = el("reference-add");
-  if (add) {
-    add.addEventListener("click", () => {
-      const mediaAdd = form.querySelector(".creation-media-add, .creation-media-slot-hit, .creation-media-slot button");
-      if (mediaAdd && !mediaAdd.disabled) mediaAdd.click();
-      else el("reference-picker")?.click();
-    });
-  }
   const picker = el("reference-picker");
   if (picker) {
     picker.onchange = async () => {
@@ -431,7 +431,7 @@ if (form) {
 el("creation-retry").onclick = load;
 window.addEventListener("topview:services-ready", () => { load(); });
 
-for (const [selector, name] of [["[data-board-entry=projects]", "Board"], ["#canvas-open", "Canvas"], ["#drama-studio-start", "Drama Studio"], ["#motion-open", "Motion Studio"]]) {
+for (const [selector, name] of [["#canvas-open", "Canvas"], ["#drama-studio-start", "Drama Studio"], ["#motion-open", "Motion Studio"], ["#avatar-open", "Avatar"], ["[data-board-entry=projects]", "Board"]]) {
   document.querySelector(selector)?.setAttribute("aria-label", t("composer.creation.openStudio", { name }));
 }
 

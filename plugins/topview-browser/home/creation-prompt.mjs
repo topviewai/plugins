@@ -802,28 +802,67 @@ function closeSettingsPanel(root, { restoreFocus = false } = {}) {
   if (restoreFocus && wasOpen) trigger.focus();
 }
 
+/** Origin of a position:fixed containing block, if a transformed ancestor creates one. */
+function fixedPositionOrigin(element) {
+  let node = element.parentElement;
+  while (node && node !== document.documentElement) {
+    const style = getComputedStyle(node);
+    const transformed = style.transform !== "none";
+    const filtered = style.filter !== "none";
+    const perspectived = style.perspective !== "none";
+    const contained = /(?:layout|paint|strict|content)/.test(style.contain);
+    const willChange = /(?:transform|filter|perspective|contain)/.test(style.willChange);
+    const backdrop = style.backdropFilter !== "none" && style.backdropFilter !== "";
+    if (transformed || filtered || perspectived || contained || willChange || backdrop) {
+      const box = node.getBoundingClientRect();
+      return { x: box.left, y: box.top };
+    }
+    node = node.parentElement;
+  }
+  return { x: 0, y: 0 };
+}
+
 function layoutSettingsPanel(root) {
   const panel = $("#creation-settings-panel", root);
   const trigger = $("#creation-settings-trigger", root);
   if (!panel || !trigger || panel.hidden) return;
   const gap = 8;
-  const margin = 12;
-  const rect = trigger.getBoundingClientRect();
+  const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const spaceBelow = vh - rect.bottom - gap - margin;
-  const spaceAbove = rect.top - gap - margin;
-  const preferBelow = spaceBelow >= Math.min(280, spaceAbove) || spaceBelow >= spaceAbove;
-  const available = Math.max(160, preferBelow ? spaceBelow : spaceAbove);
-  panel.style.setProperty("--creation-settings-available", `${Math.floor(available)}px`);
-  if (preferBelow) {
-    panel.style.top = `calc(100% + ${gap}px)`;
-    panel.style.bottom = "auto";
+  const margin = vw <= 520 ? 12 : 16;
+  const rect = trigger.getBoundingClientRect();
+  const origin = fixedPositionOrigin(panel);
+  // Keep the agreed stylesheet cap (100dvh - 32px). If the slot under the
+  // trigger is tight, shift the panel rather than shrinking that cap.
+  panel.style.maxHeight = "";
+  const cssMax = Math.max(0, vh - 32);
+  const maxBox = Math.max(0, vh - margin * 2);
+  const panelWidth = panel.offsetWidth || Math.min(460, vw - margin * 2);
+  const panelHeight = Math.min(panel.offsetHeight || 0, cssMax, maxBox);
+  const left = Math.min(
+    Math.max(margin, rect.left),
+    Math.max(margin, vw - panelWidth - margin),
+  );
+  const preferredBelow = rect.bottom + gap;
+  const preferredAbove = rect.top - gap - panelHeight;
+  const fitsBelow = preferredBelow + panelHeight <= vh - margin + 0.5;
+  const fitsAbove = preferredAbove >= margin - 0.5;
+  let top;
+  if (fitsBelow) {
+    top = preferredBelow;
     panel.style.transformOrigin = "top left";
-  } else {
-    panel.style.top = "auto";
-    panel.style.bottom = `calc(100% + ${gap}px)`;
+  } else if (fitsAbove) {
+    top = preferredAbove;
     panel.style.transformOrigin = "bottom left";
+  } else {
+    top = Math.min(preferredBelow, vh - margin - panelHeight);
+    top = Math.max(margin, top);
+    panel.style.transformOrigin = "top left";
   }
+  panel.style.top = `${Math.round(top - origin.y)}px`;
+  panel.style.bottom = "auto";
+  panel.style.left = `${Math.round(left - origin.x)}px`;
+  panel.style.right = "auto";
 }
 
 function openSettingsPanel(root) {

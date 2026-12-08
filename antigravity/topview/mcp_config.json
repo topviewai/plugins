@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tv": {
+      "url": "https://mcp-browser.topview.ai",
+      "headers": {
+        "X-Topview-Plugin-Version": "1.1.4",
+        "X-Topview-Plugin-Client": "antigravity"
+      }
+    }
+  }
+}

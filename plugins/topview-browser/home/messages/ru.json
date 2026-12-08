@@ -94,6 +94,16 @@
     "added": "Вставлено",
     "addedReview": "Добавлено в поле ввода Agent. Проверьте и отправьте.",
     "codexBrowserRequestSent": "Передано Agent для открытия",
+    "openContext": {
+      "visitStudio": {
+        "board": "Открыть Board",
+        "canvas": "Открыть Canvas",
+        "drama": "Открыть Drama Studio",
+        "avatar": "Открыть Avatar"
+      },
+      "visitNamedProject": "Открыть проект {{name}}",
+      "visitUnnamedProject": "Открыть этот проект"
+    },
     "addFailed": "Не может быть добавлено в поле ввода Agent",
     "openFromSidebar": "Откройте Topview с боковой полосы Agent или попробуйте снова после обновления плагина.",
     "connectBeforeSkill": "Сначала подключайтесь к Topview, а затем выберите сцену навыков.",
@@ -115,7 +125,7 @@
       "openStudio": "Открыть {{name}}",
       "referenceLimit": "Эта модель принимает до {{max}} референсных изображений.",
       "removeSkill": "Удалить навык",
-    "unnamedSkill": "Навык без названия",
+      "unnamedSkill": "Навык без названия",
       "replace": "Заменить",
       "resolution": "Разрешение",
       "searchSkills": "Искать навыки",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Эта модель не поддерживает референсы типа {{type}}.",
       "failedToReadFile": "Не удалось прочитать файл, попробуйте другой"
     },
-
     "draftNoCharge": "Это оценка генерации Canvas. Добавление в черновик Agent не запускает генерацию и не списывает кредиты."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Единая панель вызова моделей и управления материалами — для простых задач и сверхдлинных видео",
     "canvasHint": "Узловое создание на бесконечном холсте — для микрофильмов и сюжетных короткометражек до 10 минут",
     "dramaHint": "Создан для short drama — подходит для многосерийных непрерывных коротких драм",

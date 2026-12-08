@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "topview",
+  "displayName": "Topview",
+  "description": "Create, organize, and edit images, videos, and short dramas in Topview Canvas, Boards, and Drama Studio from your agent.",
+  "version": "1.1.4",
+  "logo": "./assets/topview-icon-padded.png",
+  "suggestedPrompts": [
+    "Open my Topview Canvas in the browser and help me continue editing it.",
+    "Use my product assets to create short-form video ad concepts and organize them in Canvas.",
+    "Develop my script into a short drama in Drama Studio and export the first episode."
+  ],
+  "author": {
+    "name": "Topview",
+    "url": "https://www.topview.ai"
+  },
+  "homepage": "https://www.topview.ai",
+  "repository": "https://github.com/topviewai/plugins",
+  "keywords": [
+    "topview",
+    "topviewai",
+    "canvas",
+    "marketing",
+    "ecommerce",
+    "video",
+    "board",
+    "drama-studio"
+  ]
+}

@@ -250,8 +250,8 @@ function localizeMarkup() {
 }
 
 function bindLanguageMenu() {
+  const shell = document.querySelector(".topbar-language");
   const trigger = document.querySelector("#language-button");
-  const shell = trigger?.closest("#credits-card");
   const list = document.querySelector("#language-options");
   if (!shell || !trigger || !list) return;
   // Rebuild when host copy upgrades Follow Agent / when locale reinits.

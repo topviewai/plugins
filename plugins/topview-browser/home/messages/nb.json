@@ -94,6 +94,16 @@
     "added": "Lagt til",
     "addedReview": "Lagt til i Agent-feltet. Se over og send.",
     "codexBrowserRequestSent": "Overlatt til Agent for å åpne",
+    "openContext": {
+      "visitStudio": {
+        "board": "Åpne Board",
+        "canvas": "Åpne Canvas",
+        "drama": "Åpne Drama Studio",
+        "avatar": "Åpne Avatar"
+      },
+      "visitNamedProject": "Åpne prosjektet {{name}}",
+      "visitUnnamedProject": "Åpne dette prosjektet"
+    },
     "addFailed": "Ikke lagt til Agent-innføringsboksen",
     "openFromSidebar": "Du kan åpne Topview fra Agent-sidefeltet, eller prøve det igjen etter at du oppdaterer plugins.",
     "connectBeforeSkill": "Først koble til Topview, og deretter velg ferdigheter scenen",
@@ -115,7 +125,7 @@
       "openStudio": "Åpne {{name}}",
       "referenceLimit": "Denne modellen godtar opptil {{max}} referansebilder.",
       "removeSkill": "Fjern ferdighet",
-    "unnamedSkill": "Ferdighet uten navn",
+      "unnamedSkill": "Ferdighet uten navn",
       "replace": "Erstatt",
       "resolution": "Oppløsning",
       "searchSkills": "Søk i ferdigheter",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Denne modellen støtter ikke {{type}}-referanser.",
       "failedToReadFile": "Klarte ikke å lese filen. Prøv en annen fil"
     },
-
     "draftNoCharge": "Dette er et Canvas-genereringsanslag. Å legge det i Agent-utkastet genererer ikke og trekker ikke kreditter."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Alt-i-ett-panel for modellkall og asset-håndtering; egnet for enkle oppgaver og ultralange videoer",
     "canvasHint": "Nodebasert skaping på uendelig canvas; egnet for mikrofilmer og historie-shorts under 10 minutter",
     "dramaHint": "Bygget for short-drama-produksjon; egnet for flerdelte, sammenhengende short dramas",

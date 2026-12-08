@@ -94,6 +94,16 @@
     "added": "已填入",
     "addedReview": "已填入 Agent 輸入框，確認後再傳送",
     "codexBrowserRequestSent": "已交給 Agent 開啟",
+    "openContext": {
+      "visitStudio": {
+        "board": "打開畫板",
+        "canvas": "打開畫布",
+        "drama": "打開短劇",
+        "avatar": "打開數字人"
+      },
+      "visitNamedProject": "打開{{name}}專案",
+      "visitUnnamedProject": "打開這個專案"
+    },
     "addFailed": "未能新增到 Agent 輸入框",
     "openFromSidebar": "請從 Agent 側邊欄開啟 Topview，或重新整理外掛後重試。",
     "connectBeforeSkill": "請先連線 Topview，再選擇技能場景",
@@ -115,7 +125,7 @@
       "openStudio": "開啟{{name}}",
       "referenceLimit": "此模型最多接受 {{max}} 張參考圖。",
       "removeSkill": "移除技能",
-    "unnamedSkill": "未命名技能",
+      "unnamedSkill": "未命名技能",
       "replace": "取代",
       "resolution": "解析度",
       "searchSkills": "搜尋技能",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "目前模型不支援 {{type}} 參考素材",
       "failedToReadFile": "無法讀取檔案，請換一個試試"
     },
-
     "draftNoCharge": "這是 Canvas 生成預估。填入 Agent 草稿不會生成，也不會扣費。"
   },
   "studios": {
@@ -538,6 +547,7 @@
     "entryCanvas": "畫布",
     "entryDrama": "短劇",
     "entryMotion": "Motion",
+    "entryAvatar": "數字人",
     "boardHint": "一站式模型呼叫與素材管理面板，適合簡單任務和超長影片創作",
     "canvasHint": "無限畫布節點式創作，適合10分鐘以內微電影、故事短片",
     "dramaHint": "專為短劇創作開發，適合製作多集連續短劇",

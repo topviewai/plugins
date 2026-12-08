@@ -94,6 +94,16 @@
     "added": "Adicionado",
     "addedReview": "Adicionado à entrada do Agent. Revise e envie.",
     "codexBrowserRequestSent": "Entregue ao Agent para abrir",
+    "openContext": {
+      "visitStudio": {
+        "board": "Abrir Board",
+        "canvas": "Abrir Canvas",
+        "drama": "Abrir Drama Studio",
+        "avatar": "Abrir Avatar"
+      },
+      "visitNamedProject": "Abrir o projeto {{name}}",
+      "visitUnnamedProject": "Abrir este projeto"
+    },
     "addFailed": "Não foi possível adicionar a caixa de entrada do Agent",
     "openFromSidebar": "Abra o Topview na barra lateral do Agent ou tente novamente depois de atualizar o plugin.",
     "connectBeforeSkill": "Conecte-se primeiro ao Topview e selecione uma cena de habilidades.",
@@ -115,7 +125,7 @@
       "openStudio": "Abrir {{name}}",
       "referenceLimit": "Este modelo aceita até {{max}} imagens de referência.",
       "removeSkill": "Remover skill",
-    "unnamedSkill": "Skill sem nome",
+      "unnamedSkill": "Skill sem nome",
       "replace": "Substituir",
       "resolution": "Resolução",
       "searchSkills": "Buscar skills",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Este modelo não aceita referências do tipo {{type}}.",
       "failedToReadFile": "Falha ao ler o arquivo; tente outro arquivo"
     },
-
     "draftNoCharge": "Esta é uma estimativa de geração do Canvas. Adicionar ao rascunho do Agent não gera nem cobra créditos."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Painel tudo-em-um para chamar modelos e gerir assets; ideal para tarefas simples e vídeos muito longos",
     "canvasHint": "Criação baseada em nós em canvas infinito; ideal para microfilmes e curtas narrativas com menos de 10 minutos",
     "dramaHint": "Feito para criar short dramas; ideal para séries contínuas de vários episódios",

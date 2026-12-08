@@ -94,6 +94,16 @@
     "added": "입력됨",
     "addedReview": "Agent 입력창에 입력했어요. 확인 후 보내세요.",
     "codexBrowserRequestSent": "Agent에 열도록 전달했습니다",
+    "openContext": {
+      "visitStudio": {
+        "board": "Board 열기",
+        "canvas": "Canvas 열기",
+        "drama": "Drama Studio 열기",
+        "avatar": "Avatar 열기"
+      },
+      "visitNamedProject": "{{name}} 프로젝트 열기",
+      "visitUnnamedProject": "이 프로젝트 열기"
+    },
     "addFailed": "Agent 입력 상자에 추가할 수 없음",
     "openFromSidebar": "Agent 측면 바에서 Topview를 열거나 플러그인을 업데이트한 후 다시 시도하십시오.",
     "connectBeforeSkill": "먼저 Topview에 연결하고 기술 시나리오를 선택하십시오.",
@@ -115,7 +125,7 @@
       "openStudio": "{{name}} 열기",
       "referenceLimit": "이 모델은 참조 이미지를 최대 {{max}}장까지 받을 수 있습니다.",
       "removeSkill": "스킬 제거",
-    "unnamedSkill": "이름 없는 스킬",
+      "unnamedSkill": "이름 없는 스킬",
       "replace": "바꾸기",
       "resolution": "해상도",
       "searchSkills": "스킬 검색",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "이 모델은 {{type}} 참조 자료를 지원하지 않습니다.",
       "failedToReadFile": "파일을 읽지 못했습니다. 다른 파일을 시도해 주세요"
     },
-
     "draftNoCharge": "Canvas 생성 예상 비용입니다. Agent 초안에 추가해도 생성되거나 차감되지 않습니다."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "모델 호출과 소재 관리를 한곳에서 다루는 패널로, 간단한 작업과 초장편 영상 제작에 적합합니다",
     "canvasHint": "무한 캔버스 노드 기반 제작으로, 10분 이내 단편 영화·스토리 숏폼에 적합합니다",
     "dramaHint": "숏드라마 제작을 위해 설계되어, 여러 회차의 연속 숏드라마 제작에 적합합니다",

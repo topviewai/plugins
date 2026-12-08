@@ -94,6 +94,16 @@
     "added": "Added",
     "addedReview": "Added to the Agent input. Review it, then send.",
     "codexBrowserRequestSent": "Handed over to Agent to open",
+    "openContext": {
+      "visitStudio": {
+        "board": "Open Board",
+        "canvas": "Open Canvas",
+        "drama": "Open Drama Studio",
+        "avatar": "Open Avatar"
+      },
+      "visitNamedProject": "Open the {{name}} project",
+      "visitUnnamedProject": "Open this project"
+    },
     "addFailed": "Could not add to the Agent input",
     "openFromSidebar": "Open Topview from the Agent sidebar, or refresh the plugin and try again.",
     "connectBeforeSkill": "Connect Topview before choosing a skill scene",
@@ -109,7 +119,7 @@
       "resolution": "Resolution",
       "skill": "Skill",
       "removeSkill": "Remove skill",
-    "unnamedSkill": "Unnamed skill",
+      "unnamedSkill": "Unnamed skill",
       "searchSkills": "Search skills",
       "skillLibrary": "Skill Library",
       "category": "Category",
@@ -537,6 +547,7 @@
     "entryCanvas": "Canvas",
     "entryDrama": "Drama Studio",
     "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "One-stop model calling and asset management panel, suited to simple tasks and ultra-long video creation",
     "canvasHint": "Infinite canvas node-based creation, suited to micro-films and story shorts under 10 minutes",
     "dramaHint": "Built for short-drama creation, suited to producing multi-episode continuous short dramas",

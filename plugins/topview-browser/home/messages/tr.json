@@ -94,6 +94,16 @@
     "added": "Eklendi",
     "addedReview": "Agent giriş alanına eklendi. Kontrol edip gönderin.",
     "codexBrowserRequestSent": "Açması için Agent’e teslim edildi",
+    "openContext": {
+      "visitStudio": {
+        "board": "Board'u aç",
+        "canvas": "Canvas'ı aç",
+        "drama": "Drama Studio'yu aç",
+        "avatar": "Avatar'ı aç"
+      },
+      "visitNamedProject": "{{name}} projesini aç",
+      "visitUnnamedProject": "Bu projeyi aç"
+    },
     "addFailed": "Agent giriş kutusuna eklemedi",
     "openFromSidebar": "Lütfen Agent yan çubuğundan Topview'i açın veya eklentiyi güncelleştirdikten sonra tekrar deneyin.",
     "connectBeforeSkill": "Lütfen önce Topview'i bağlayın ve sonra beceri sahnesini seçin.",
@@ -115,7 +125,7 @@
       "openStudio": "{{name}} uygulamasını aç",
       "referenceLimit": "Bu model en fazla {{max}} referans görseli kabul eder.",
       "removeSkill": "Skill’i kaldır",
-    "unnamedSkill": "Adsız skill",
+      "unnamedSkill": "Adsız skill",
       "replace": "Değiştir",
       "resolution": "Çözünürlük",
       "searchSkills": "Skill ara",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Bu model {{type}} referanslarını desteklemiyor.",
       "failedToReadFile": "Dosya okunamadı, lütfen başka bir dosya deneyin"
     },
-
     "draftNoCharge": "Bu bir Canvas üretim tahminidir. Agent taslağına eklemek üretim başlatmaz ve kredi düşmez."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Model çağırma ve varlık yönetimini bir araya getiren panel; basit işler ve çok uzun videolar için uygun",
     "canvasHint": "Sonsuz canvas üzerinde düğüm tabanlı yaratım; 10 dakikadan kısa mikro filmler ve hikâye kısa filmleri için uygun",
     "dramaHint": "Kısa dizi (short drama) üretimi için geliştirildi; çok bölümlü sürekli kısa diziler için uygun",

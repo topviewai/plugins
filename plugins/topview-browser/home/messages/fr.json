@@ -94,6 +94,16 @@
     "added": "Ajouté",
     "addedReview": "Ajouté à la saisie Agent. Vérifiez, puis envoyez.",
     "codexBrowserRequestSent": "Remis à Agent pour ouverture",
+    "openContext": {
+      "visitStudio": {
+        "board": "Ouvrir Board",
+        "canvas": "Ouvrir Canvas",
+        "drama": "Ouvrir Drama Studio",
+        "avatar": "Ouvrir Avatar"
+      },
+      "visitNamedProject": "Ouvrir le projet {{name}}",
+      "visitUnnamedProject": "Ouvrir ce projet"
+    },
     "addFailed": "Ne pas ajouter à la boîte d'entrée Agent",
     "openFromSidebar": "Ouvrez Topview dans la barre latérale du Agent ou réessayez après la mise à jour du plug-in.",
     "connectBeforeSkill": "Connectez-vous à Topview, puis choisissez la scène des compétences.",
@@ -115,7 +125,7 @@
       "openStudio": "Ouvrir {{name}}",
       "referenceLimit": "Ce modèle accepte jusqu’à {{max}} images de référence.",
       "removeSkill": "Retirer le skill",
-    "unnamedSkill": "Skill sans nom",
+      "unnamedSkill": "Skill sans nom",
       "replace": "Remplacer",
       "resolution": "Résolution",
       "searchSkills": "Rechercher des skills",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Ce modèle ne prend pas en charge les références {{type}}.",
       "failedToReadFile": "Impossible de lire le fichier, veuillez en essayer un autre"
     },
-
     "draftNoCharge": "Ceci est une estimation de génération Canvas. L’ajouter au brouillon Agent ne génère rien et ne débite aucun crédit."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Panneau tout-en-un pour appeler les modèles et gérer les assets — adapté aux tâches simples et aux vidéos très longues",
     "canvasHint": "Création nodale sur canvas illimité — adaptée aux micro-films et courts récits de moins de 10 minutes",
     "dramaHint": "Conçu pour la création de short dramas — adapté aux séries continues en plusieurs épisodes",

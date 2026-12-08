@@ -94,6 +94,16 @@
     "added": "Đã thêm",
     "addedReview": "Đã thêm vào ô nhập Agent. Kiểm tra rồi gửi.",
     "codexBrowserRequestSent": "Đã giao cho Agent mở",
+    "openContext": {
+      "visitStudio": {
+        "board": "Mở Board",
+        "canvas": "Mở Canvas",
+        "drama": "Mở Drama Studio",
+        "avatar": "Mở Avatar"
+      },
+      "visitNamedProject": "Mở dự án {{name}}",
+      "visitUnnamedProject": "Mở dự án này"
+    },
     "addFailed": "Không thể thêm vào hộp nhập Agent",
     "openFromSidebar": "Mở Topview từ thanh bên của Agent hoặc thử lại sau khi cập nhật plugin.",
     "connectBeforeSkill": "Hãy kết nối với Topview trước, sau đó chọn một cảnh kỹ năng.",
@@ -115,7 +125,7 @@
       "openStudio": "Mở {{name}}",
       "referenceLimit": "Mô hình này chấp nhận tối đa {{max}} ảnh tham chiếu.",
       "removeSkill": "Gỡ skill",
-    "unnamedSkill": "Skill chưa có tên",
+      "unnamedSkill": "Skill chưa có tên",
       "replace": "Thay thế",
       "resolution": "Độ phân giải",
       "searchSkills": "Tìm skill",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Mô hình này không hỗ trợ tệp tham chiếu loại {{type}}.",
       "failedToReadFile": "Không đọc được tệp, hãy thử tệp khác"
     },
-
     "draftNoCharge": "Đây là ước tính tạo nội dung trên Canvas. Thêm vào bản nháp Agent sẽ không tạo và không trừ tín dụng."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Bảng điều khiển gọi mô hình và quản lý tài nguyên tất cả trong một; phù hợp việc đơn giản và video siêu dài",
     "canvasHint": "Sáng tạo dạng nút trên canvas vô hạn; phù hợp phim ngắn / câu chuyện dưới 10 phút",
     "dramaHint": "Thiết kế cho sáng tạo short drama; phù hợp làm nhiều tập short drama liên tục",

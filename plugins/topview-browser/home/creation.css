@@ -11,7 +11,7 @@
 #creation-options select {border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;background:var(--surface,Canvas);min-height:32px;max-width:100%;padding:3px 8px}
 #creation-submit {margin-inline-start:auto}
 #creation-box :disabled {opacity:.45;cursor:default}
-.hero-stage .studio-row {display:grid;grid-template-areas:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:32px}
+.hero-stage .studio-row {display:grid;grid-template-areas:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:32px}
 .hero-stage .studio-row .hero-card {grid-column:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;height:auto;min-height:50px;padding:12px 16px;border-radius:12px;background:transparent}
 .hero-stage .studio-row .hero-card-icon {position:static;width:20px;height:20px}
 .motion-ae-icon {border:1px solid;border-radius:4px;font-size:10px;display:grid;place-items:center}
@@ -476,17 +476,23 @@ body[data-auth="signed-out"] .topbar-credits {
   position: relative;
   flex-shrink: 0;
 }
-/* Canvas ImageReference / UnifiedOmni: 44×44 + only, no type label */
+/* t282: image / Omni + and video first/last-frame empty slots share one tile.
+   首帧图 / 尾帧图 labels need the 56px slot, so the + enlarges to match.
+   Size follows the existing row token already used by filled thumbs. */
+.creation-media-add,
+.creation-media-slot {
+  box-sizing: border-box;
+  width: var(--creation-media-row-height);
+  height: var(--creation-media-row-height);
+  border-radius: var(--tv-radius-sm);
+}
+/* Image / Omni reference: + only, no type label */
 .creation-media-add {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  width: 44px;
-  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
   background: color-mix(in srgb, var(--tv-text) 4.5%, transparent);
   color: color-mix(in srgb, var(--tv-text) 62%, transparent);
   font: inherit;
@@ -501,12 +507,8 @@ body[data-auth="signed-out"] .topbar-credits {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  box-sizing: border-box;
-  width: 56px;
-  height: 56px;
   padding: 4px;
   border: 0;
-  border-radius: var(--tv-radius-sm);
   background: var(--tv-background);
   color: color-mix(in srgb, var(--tv-text) 62%, transparent);
   font: inherit;
@@ -1662,13 +1664,17 @@ body[data-auth="signed-out"] .topbar-credits {
   border-radius: 3px;
 }
 .creation-settings-summary {
-  /* Truncate long Model · Mode · … inside the trigger; full text stays in the DOM + aria-label/title */
+  /* Truncate long Model · Mode · … inside the trigger; full text stays in the DOM + aria-label/title.
+     overflow:hidden + inherited line-height:1 (from the 36px --tv-hit-min trigger) clips
+     glyph descenders (g, y, p, q, j) of 13px --tv-text-md. Keep ellipsis for tight
+     toolbars (ee12f45 unslop used overflow:visible; flex:0 0 auto instead). */
   display: block;
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.35;
 }
 .creation-param-chevron {
   flex: 0 0 auto;
@@ -1798,6 +1804,7 @@ body[data-auth="signed-out"] .topbar-credits {
   text-overflow: ellipsis;
   min-width: 0;
   white-space: nowrap;
+  line-height: 1.35;
 }
 .creation-settings-menu {
   position: absolute;
@@ -2122,7 +2129,11 @@ body[data-auth="signed-out"] .topbar-credits {
   }
   .home {
     width: calc(100% - 24px);
-    padding-top: 20px;
+    margin-top: 0;
+    padding-top: var(--tv-space-4);
+  }
+  .hero-stage .studio-row {
+    margin-top: var(--tv-space-4);
   }
   .creation-toolbar {
     flex-direction: column;
@@ -2277,12 +2288,11 @@ body[data-auth="signed-out"] .topbar-credits {
   overscroll-behavior: contain;
   position: fixed;
   position-anchor: --creation-settings-trigger;
-  /* Beat layoutSettingsPanel's inline top/bottom so a tight available slot
-     cannot clip content. Pin to the viewport bottom with a 16px margin;
-     height still hugs content (image stays shorter than video). If content
-     exceeds max-height, the panel fills that cap and scrolls. */
-  top: auto !important;
-  bottom: 16px !important;
+  /* Sit just below the trigger. layoutSettingsPanel overwrites top/left in
+     viewport pixels, flips above when the lower slot is tight, and keeps the
+     panel in the viewport. Do not pin to the viewport bottom. */
+  top: calc(anchor(bottom, 0px) + 8px);
+  bottom: auto;
   left: min(max(16px, anchor(left, 0px)), calc(100vw - 16px - min(460px, 100vw - 32px)));
   right: auto;
   margin-top: 0;

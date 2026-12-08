@@ -2,7 +2,7 @@
 
 Official public plugin source for the browser-based Topview Canvas integration.
 The public listing is named **Topview** and its stable internal plugin and MCP
-identifier is `topview-browser`. This guide covers [version 1.1.0](https://github.com/topviewai/plugins/releases/tag/v1.1.0). The retained iframe/embed edition is private and
+identifier is `topview-browser`. This guide covers [version 1.1.4](https://github.com/topviewai/plugins/releases/tag/v1.1.4). The retained iframe/embed edition is private and
 is intentionally absent from this repository and every public marketplace.
 
 Topview lets an Agent create, organize, and edit Canvas content through MCP.
@@ -17,6 +17,7 @@ cookies. A separate sign-in to the Topview website may be required.
 - [Cursor installation](docs/cursor.md)
 - [Grok Bot installation](docs/grok-bot.md)
 - [Hermes installation](docs/hermes.md)
+- [Google Antigravity installation](docs/antigravity.md)
 - [Security and host behavior](docs/browser-contract.md)
 
 ## Install Hermes with one prompt

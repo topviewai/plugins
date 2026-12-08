@@ -94,6 +94,16 @@
     "added": "已填入",
     "addedReview": "已填入 Agent 输入框，确认后发送",
     "codexBrowserRequestSent": "已交给 Agent 打开",
+    "openContext": {
+      "visitStudio": {
+        "board": "打开画板",
+        "canvas": "打开画布",
+        "drama": "打开短剧",
+        "avatar": "打开数字人"
+      },
+      "visitNamedProject": "打开{{name}}项目",
+      "visitUnnamedProject": "打开这个项目"
+    },
     "addFailed": "未能添加到 Agent 输入框",
     "openFromSidebar": "请从 Agent 侧边栏打开 Topview，或刷新插件后重试。",
     "connectBeforeSkill": "请先连接 Topview，再选择技能场景",
@@ -109,7 +119,7 @@
       "resolution": "分辨率",
       "skill": "技能",
       "removeSkill": "移除技能",
-    "unnamedSkill": "未命名技能",
+      "unnamedSkill": "未命名技能",
       "searchSkills": "搜索技能",
       "skillLibrary": "技能库",
       "category": "分类",
@@ -537,6 +547,7 @@
     "entryCanvas": "画布",
     "entryDrama": "短剧",
     "entryMotion": "Motion",
+    "entryAvatar": "数字人",
     "boardHint": "一站式模型调用与素材管理面板，适合简单任务和超长视频创作",
     "canvasHint": "无限画布节点式创作，适合10分钟以内微电影、故事短片",
     "dramaHint": "专为短剧创作开发，适合制作多集连续短剧",

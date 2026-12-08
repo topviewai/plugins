@@ -94,6 +94,16 @@
     "added": "入力しました",
     "addedReview": "Agent の入力欄に入力しました。確認して送信してください。",
     "codexBrowserRequestSent": "開く処理を Agent に渡しました",
+    "openContext": {
+      "visitStudio": {
+        "board": "Boardを開く",
+        "canvas": "Canvasを開く",
+        "drama": "Drama Studioを開く",
+        "avatar": "Avatarを開く"
+      },
+      "visitNamedProject": "{{name}}プロジェクトを開く",
+      "visitUnnamedProject": "このプロジェクトを開く"
+    },
     "addFailed": "Agent 入力ボックスに追加できません。",
     "openFromSidebar": "Agent サイド バーから Topview を開くか、プラグインを更新した後に再度試してみてください。",
     "connectBeforeSkill": "まず、Topview に接続して、その後スキルシーンを選択してください。",
@@ -115,7 +125,7 @@
       "openStudio": "{{name}}を開く",
       "referenceLimit": "このモデルは参照画像を最大 {{max}} 枚まで受け付けます。",
       "removeSkill": "スキルを削除",
-    "unnamedSkill": "名前のないスキル",
+      "unnamedSkill": "名前のないスキル",
       "replace": "置き換え",
       "resolution": "解像度",
       "searchSkills": "スキルを検索",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "このモデルは {{type}} の参照素材に対応していません。",
       "failedToReadFile": "ファイルを読み取れませんでした。別のファイルを試してください"
     },
-
     "draftNoCharge": "これは Canvas の生成見積もりです。Agent の下書きに追加しても生成や課金は行われません。"
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "モデル呼び出しと素材管理をまとめたパネル。簡単な作業や超長尺動画の制作に向いています",
     "canvasHint": "無限キャンバス上のノード式制作。10分以内の短編映画やストーリー短編に向いています",
     "dramaHint": "短編ドラマ制作向け。複数話の連続短編ドラマ制作に適しています",

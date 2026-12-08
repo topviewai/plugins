@@ -94,6 +94,16 @@
     "added": "Tilføjet",
     "addedReview": "Tilføjet til Agent-feltet. Gennemse og send.",
     "codexBrowserRequestSent": "Overdraget til Agent til åbning",
+    "openContext": {
+      "visitStudio": {
+        "board": "Åbn Board",
+        "canvas": "Åbn Canvas",
+        "drama": "Åbn Drama Studio",
+        "avatar": "Åbn Avatar"
+      },
+      "visitNamedProject": "Åbn projektet {{name}}",
+      "visitUnnamedProject": "Åbn dette projekt"
+    },
     "addFailed": "Ikke tilføjet til Agent-indtægtsfeltet",
     "openFromSidebar": "Du kan åbne Topview fra Agent sidefeltet eller prøve igen efter at have opdateret plugins.",
     "connectBeforeSkill": "Gå først til Topview, og vælg en færdighedsscenario.",
@@ -115,7 +125,7 @@
       "openStudio": "Åbn {{name}}",
       "referenceLimit": "Denne model accepterer op til {{max}} referencebilleder.",
       "removeSkill": "Fjern skill",
-    "unnamedSkill": "Unavngivet skill",
+      "unnamedSkill": "Unavngivet skill",
       "replace": "Erstat",
       "resolution": "Opløsning",
       "searchSkills": "Søg skills",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Denne model understøtter ikke {{type}}-referencer.",
       "failedToReadFile": "Filen kunne ikke læses. Prøv en anden fil"
     },
-
     "draftNoCharge": "Dette er et Canvas-genereringsestimat. Tilføjelse til Agent-kladde genererer ikke og trækker ikke kreditter."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Alt-i-én panel til modelkald og asset-styring; velegnet til simple opgaver og ultralange videoer",
     "canvasHint": "Nodebaseret skabelse på uendeligt canvas; velegnet til mikrofilm og historiekorte under 10 minutter",
     "dramaHint": "Bygget til short-drama-produktion; velegnet til flerafsnitlige, sammenhængende short dramas",

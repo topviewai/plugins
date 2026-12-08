@@ -94,6 +94,16 @@
     "added": "Dodano",
     "addedReview": "Dodano do pola Agent. Sprawdź i wyślij.",
     "codexBrowserRequestSent": "Przekazano Agentowi do otwarcia",
+    "openContext": {
+      "visitStudio": {
+        "board": "Otwórz Board",
+        "canvas": "Otwórz Canvas",
+        "drama": "Otwórz Drama Studio",
+        "avatar": "Otwórz Avatar"
+      },
+      "visitNamedProject": "Otwórz projekt {{name}}",
+      "visitUnnamedProject": "Otwórz ten projekt"
+    },
     "addFailed": "Nie można dodać do pola wejściowego Agent",
     "openFromSidebar": "Proszę otworzyć Topview w pasku bocznym Agent lub spróbować ponownie po uaktualnieniu wtyczki.",
     "connectBeforeSkill": "Najpierw skontaktuj się z Topview, a następnie wybierz scenę umiejętności.",
@@ -115,7 +125,7 @@
       "openStudio": "Otwórz {{name}}",
       "referenceLimit": "Ten model akceptuje maksymalnie {{max}} obrazów referencyjnych.",
       "removeSkill": "Usuń skill",
-    "unnamedSkill": "Skill bez nazwy",
+      "unnamedSkill": "Skill bez nazwy",
       "replace": "Zastąp",
       "resolution": "Rozdzielczość",
       "searchSkills": "Szukaj skilli",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Ten model nie obsługuje materiałów referencyjnych typu {{type}}.",
       "failedToReadFile": "Nie udało się odczytać pliku, wypróbuj inny plik"
     },
-
     "draftNoCharge": "To szacunek generowania w Canvas. Dodanie do szkicu Agent nie generuje ani nie pobiera kredytów."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Panel all-in-one do wywoływania modeli i zarządzania materiałami; do prostych zadań i bardzo długich filmów",
     "canvasHint": "Tworzenie węzłowe na nieskończonym canvasie; do mikrofilmów i krótkich historii do 10 minut",
     "dramaHint": "Zaprojektowany do tworzenia short dramas; do wieloodcinkowych, ciągłych short dramas",

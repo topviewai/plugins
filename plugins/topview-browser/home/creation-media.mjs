@@ -695,33 +695,32 @@ export function renderCreationMedia(root) {
   } else {
     // Plugin home: local upload only — + opens the native file picker directly
     // (no secondary Upload-local popover; no Canvas board picker).
-    // When the toolbar #reference-add exists, it is the single generic add
-    // control in the established + → Skill → model order. Do not render a
-    // second in-strip + for the same action.
-    const toolbarAdd = root.querySelector("#reference-add");
-    if (!toolbarAdd) {
-      const isOmni = plan.layout === VideoUploadLayout.OMNI_REFERENCE;
-      const addWrap = document.createElement("div");
-      addWrap.className = "creation-media-add-wrap";
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "creation-media-add";
-      addBtn.setAttribute(
-        "aria-label",
-        isOmni
-          ? copy("creation.uploadMedia", "Upload reference media")
-          : copy("creation.uploadImage", "Upload reference image"),
-      );
-      addBtn.innerHTML =
-        '<span class="creation-media-add-plus" aria-hidden="true">+</span>';
-      addBtn.disabled = media.items.length >= plan.maxTotal;
-      addBtn.addEventListener("click", () => {
-        if (addBtn.disabled) return;
-        openPicker(plan.accept);
-      });
-      addWrap.append(addBtn);
-      row.append(addWrap);
-    }
+    // Default placement matches ee12f45: the 44×44 + sits in #creation-media,
+    // at the top of .creation-body above the prompt — not in the toolbar.
+    const isOmni = plan.layout === VideoUploadLayout.OMNI_REFERENCE;
+    const addWrap = document.createElement("div");
+    addWrap.className = "creation-media-add-wrap";
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "creation-media-add";
+    addBtn.dataset.i18nAttrs = isOmni
+      ? "aria-label:creation.uploadMedia"
+      : "aria-label:creation.uploadImage";
+    addBtn.setAttribute(
+      "aria-label",
+      isOmni
+        ? copy("creation.uploadMedia", "Upload reference media")
+        : copy("creation.uploadImage", "Upload reference image"),
+    );
+    addBtn.innerHTML =
+      '<span class="creation-media-add-plus" aria-hidden="true">+</span>';
+    addBtn.disabled = media.items.length >= plan.maxTotal;
+    addBtn.addEventListener("click", () => {
+      if (addBtn.disabled) return;
+      openPicker(plan.accept);
+    });
+    addWrap.append(addBtn);
+    row.append(addWrap);
 
     // Canvas Omni: group image · video · audio; reorder within kind
     const order = ["image", "video", "audio"];
@@ -754,12 +753,8 @@ function syncToolbarReferenceAdd(root) {
   const picker = root.querySelector("#reference-picker");
   const media = ensureMediaState(root);
   const plan = media.plan;
-  const noPlan =
-    !plan || plan.layout === VideoUploadLayout.NONE || plan.maxTotal <= 0;
-  if (add) {
-    add.hidden = noPlan;
-    add.disabled = noPlan || media.items.length >= plan.maxTotal;
-  }
+  // Keep a leftover toolbar + hidden if an older shell still has the node.
+  if (add) add.hidden = true;
   if (picker && plan?.accept) picker.setAttribute("accept", plan.accept);
 }
 

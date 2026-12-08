@@ -94,6 +94,16 @@
     "added": "Eingefügt",
     "addedReview": "In die Agent-Eingabe eingefügt. Prüfen und dann senden.",
     "codexBrowserRequestSent": "An Agent zum Öffnen übergeben",
+    "openContext": {
+      "visitStudio": {
+        "board": "Board öffnen",
+        "canvas": "Canvas öffnen",
+        "drama": "Drama Studio öffnen",
+        "avatar": "Avatar öffnen"
+      },
+      "visitNamedProject": "Projekt {{name}} öffnen",
+      "visitUnnamedProject": "Dieses Projekt öffnen"
+    },
     "addFailed": "Nicht in die Agent-Einzufüge hinzugefügt",
     "openFromSidebar": "Öffnen Sie Topview aus der Agent-Seite oder versuchen Sie es nach dem Upgrade.",
     "connectBeforeSkill": "Klicken Sie zuerst auf Topview und wählen Sie dann die Fähigkeiten.",
@@ -115,7 +125,7 @@
       "openStudio": "{{name}} öffnen",
       "referenceLimit": "Dieses Modell akzeptiert bis zu {{max}} Referenzbilder.",
       "removeSkill": "Skill entfernen",
-    "unnamedSkill": "Unbenannter Skill",
+      "unnamedSkill": "Unbenannter Skill",
       "replace": "Ersetzen",
       "resolution": "Auflösung",
       "searchSkills": "Skills suchen",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Dieses Modell unterstützt keine {{type}}-Referenzen.",
       "failedToReadFile": "Die Datei konnte nicht gelesen werden. Bitte eine andere Datei versuchen."
     },
-
     "draftNoCharge": "Das ist eine Canvas-Generierungsschätzung. Das Einfügen in den Agent-Entwurf erzeugt nichts und zieht keine Credits ab."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "All-in-one-Panel für Modellaufrufe und Asset-Verwaltung — ideal für einfache Aufgaben und sehr lange Videos",
     "canvasHint": "Knotenbasierte Erstellung auf unendlicher Leinwand — ideal für Kurzfilme und Story-Shorts unter 10 Minuten",
     "dramaHint": "Für Short-Drama-Produktion entwickelt — ideal für mehrteilige, fortlaufende Short Dramas",

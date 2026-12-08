@@ -10,6 +10,51 @@
   'use strict';
   const t = (key, values) => globalThis.TopviewHomeLocale?.t(key, values) ?? key;
 
+  const studioListSnapshots = {
+    board: { state: 'not-loaded' },
+    canvas: { state: 'not-loaded' },
+    drama: { state: 'not-loaded' },
+  };
+  let snapshotOwner = 0;
+  const kindKey = (kind) => kind === 'Board' ? 'board' : kind === 'Canvas' ? 'canvas' : kind === 'Drama Studio' ? 'drama' : null;
+  function resetStudioListSnapshots() {
+    studioListSnapshots.board = { state: 'not-loaded' };
+    studioListSnapshots.canvas = { state: 'not-loaded' };
+    studioListSnapshots.drama = { state: 'not-loaded' };
+  }
+  function getStudioListSnapshot(kind) {
+    return studioListSnapshots[kind] ? { ...studioListSnapshots[kind] } : { state: 'not-loaded' };
+  }
+  function displayName(value) {
+    return typeof value === 'string' && value.trim() ? value.trim() : '';
+  }
+  function recentListItems(items) {
+    return sortProjects(items, 'updatedAt').slice(0, 3).map((item) => ({
+      name: item.nameMissing ? null : displayName(item.name) || null,
+      updatedAt: item.updatedAt || null,
+    }));
+  }
+  function recordStudioListSnapshot(kind, query, items, { total, hasTotal, failed, pageNo, sort } = {}) {
+    const key = kindKey(kind);
+    if (!key || (typeof query === 'string' && query.trim())) return;
+    if (failed) {
+      studioListSnapshots[key] = { state: 'unavailable' };
+      return;
+    }
+    if (!items.length && (pageNo == null || pageNo === 1)) {
+      studioListSnapshots[key] = { state: 'empty', count: 0 };
+      return;
+    }
+    const snapshot = { state: 'loaded' };
+    if (hasTotal && Number.isInteger(total) && total >= 0) snapshot.count = total;
+    else if (kind === 'Canvas') snapshot.count = items.length;
+    const canUseRecent = (pageNo == null || pageNo === 1) && (!sort || sort === 'updatedAt' || kind === 'Canvas');
+    if (canUseRecent) snapshot.recent = recentListItems(items);
+    else if (Array.isArray(studioListSnapshots[key]?.recent)) snapshot.recent = studioListSnapshots[key].recent;
+    studioListSnapshots[key] = snapshot;
+  }
+
+
   function projectTime(value) {
     if (typeof value !== 'string' || !value.trim()) return 0;
     const iso = value.trim().replace(' ', 'T');
@@ -44,7 +89,8 @@
       ];
       return {
         canvasId: item.canvasId,
-        name: typeof item.name === 'string' && item.name.trim() ? item.name : t("projects.untitled"),
+        name: displayName(item.name) || t("projects.untitled"),
+        nameMissing: !displayName(item.name),
         covers: [...new Set(candidates.map((value) => coverUrl(value, resourceOrigin)).filter(Boolean))].slice(0, 3),
         createdAt: projectTime(item.gmtCreate ?? item.createdAt),
         updatedAt: projectTime(item.gmtModify ?? item.updatedAt),
@@ -56,7 +102,8 @@
     if (!Array.isArray(items)) throw new Error('PROJECTS_INVALID_RESPONSE');
     return items.map(board => {
       if (!board || !board.boardId) throw new Error('PROJECTS_INVALID_RESPONSE');
-      return {boardId:board.boardId, name:board.name || t("projects.untitled"),
+      const given = displayName(board.name);
+      return {boardId:board.boardId, name:given || t("projects.untitled"), nameMissing: !given,
         covers:(board.recentThumbnails || []).map(url => coverUrl(url,resourceOrigin)).filter(Boolean).slice(0,3),
         createdAt:projectTime(board.gmtCreate), updatedAt:projectTime(board.gmtModify)};
     });
@@ -75,7 +122,9 @@
       seen.add(key);
       out.push({
         dramaId: item.projectId, studioVersion,
-        name: typeof item.name === 'string' && item.name.trim() ? item.name : t("projects.untitled"),
+        name: displayName(item.name) || t("projects.untitled"),
+        nameMissing: !displayName(item.name),
+        phase: typeof item.phase === 'string' && item.phase.trim() ? item.phase.trim() : undefined,
         covers: [...new Set((Array.isArray(item.coverUrls) ? item.coverUrls : []).map((value) => coverUrl(value, resourceOrigin)).filter(Boolean))].slice(0, 3),
         createdAt: projectTime(item.createdAt),
         updatedAt: projectTime(item.updatedAt),
@@ -265,6 +314,7 @@
     let dramaCanSortCreated = false;
     let nonDramaSort = 'updatedAt';
     let kind = 'Canvas', pageNo = 1, total = 0, hasTotal = false, items = [], sort = 'updatedAt', controller, request = 0, disposed = false;
+    const owner = ++snapshotOwner;
     const element = (tag, className, text) => {
       const node = doc.createElement(tag);
       node.className = className;
@@ -613,10 +663,12 @@
           items = normalizeProjects(result, resourceOrigin).filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
         }
         if (source !== globalThis.topviewHomeServices) { pageNo = 1; void load(); return; }
+        recordStudioListSnapshot(kind, query, items, { total, hasTotal, pageNo, sort });
         render();
       } catch (error) {
         if (disposed || current !== request) return;
         if (source !== globalThis.topviewHomeServices) { pageNo = 1; void load(); return; }
+        recordStudioListSnapshot(kind, search.value.trim(), [], { failed: true });
         grid.replaceChildren();
         root.classList.remove('is-empty');
         root.dataset.state = error?.code === 'AUTHORIZATION_REQUIRED' || error?.messageKey === 'host.websiteSignIn' ? 'connect' : 'error';
@@ -767,6 +819,7 @@
       reload: load,
       dispose() {
         closeMenu(); closeSortMenu(); sortMenu.remove(); disposed = true; ++request; controller?.abort(); boardSnapshot.invalidate(); dramaSnapshot.invalidate();
+        if (snapshotOwner === owner) resetStudioListSnapshots();
         doc.removeEventListener('pointerdown', outsideSort, true);
         doc.removeEventListener('focusin', leaveSort);
         doc.removeEventListener('scroll', repositionSort, true);
@@ -781,5 +834,5 @@
     };
   }
 
-  return { projectTime, normalizeBoards, normalizeDramaProjects, normalizeProjects, sortProjects, nextProjectSort, relativeTime, createBoardSnapshot, createDramaSnapshot, mount };
+  return { projectTime, normalizeBoards, normalizeDramaProjects, normalizeProjects, sortProjects, nextProjectSort, relativeTime, createBoardSnapshot, createDramaSnapshot, getStudioListSnapshot, mount };
 });

@@ -94,6 +94,16 @@
     "added": "Ditambahkan",
     "addedReview": "Ditambahkan ke input Agent. Periksa, lalu kirim.",
     "codexBrowserRequestSent": "Telah diserahkan ke Agent untuk dibuka",
+    "openContext": {
+      "visitStudio": {
+        "board": "Buka Board",
+        "canvas": "Buka Canvas",
+        "drama": "Buka Drama Studio",
+        "avatar": "Buka Avatar"
+      },
+      "visitNamedProject": "Buka proyek {{name}}",
+      "visitUnnamedProject": "Buka proyek ini"
+    },
     "addFailed": "Tidak dapat ditambahkan ke kotak input Agent",
     "openFromSidebar": "Buka Topview dari bar sisi Agent, atau coba lagi setelah memperbarui plugin.",
     "connectBeforeSkill": "Hubungi Topview terlebih dahulu, kemudian pilih skenario keterampilan.",
@@ -115,7 +125,7 @@
       "openStudio": "Buka {{name}}",
       "referenceLimit": "Model ini menerima hingga {{max}} gambar referensi.",
       "removeSkill": "Hapus skill",
-    "unnamedSkill": "Skill tanpa nama",
+      "unnamedSkill": "Skill tanpa nama",
       "replace": "Ganti",
       "resolution": "Resolusi",
       "searchSkills": "Cari skill",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Model ini tidak mendukung referensi {{type}}.",
       "failedToReadFile": "Gagal membaca file, silakan coba file lain"
     },
-
     "draftNoCharge": "Ini perkiraan pembuatan Canvas. Menambahkannya ke draf Agent tidak menghasilkan apa pun dan tidak memotong kredit."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Panel all-in-one untuk memanggil model dan mengelola aset; cocok untuk tugas sederhana dan video sangat panjang",
     "canvasHint": "Kreasi berbasis node di canvas tak terbatas; cocok untuk mikrofilm dan cerita pendek di bawah 10 menit",
     "dramaHint": "Dibangun untuk pembuatan short drama; cocok untuk short drama bersambung banyak episode",

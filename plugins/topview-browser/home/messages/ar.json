@@ -94,6 +94,16 @@
     "added": "تمت الإضافة",
     "addedReview": "أُضيف إلى حقل إدخال Agent. راجعه ثم أرسله.",
     "codexBrowserRequestSent": "تم التسليم إلى Agent للفتح",
+    "openContext": {
+      "visitStudio": {
+        "board": "فتح Board",
+        "canvas": "فتح Canvas",
+        "drama": "فتح Drama Studio",
+        "avatar": "فتح Avatar"
+      },
+      "visitNamedProject": "فتح مشروع {{name}}",
+      "visitUnnamedProject": "فتح هذا المشروع"
+    },
     "addFailed": "لم يتم إضافة مربع إدخال Agent",
     "openFromSidebar": "يرجى فتح Topview من شريط الجانب من Agent أو إعادة المحاولة بعد تحديث المكون الإضافي.",
     "connectBeforeSkill": "يرجى الاتصال بـ Topview أولاً ثم اختيار المشهد المهاري.",
@@ -115,7 +125,7 @@
       "openStudio": "فتح {{name}}",
       "referenceLimit": "يقبل هذا النموذج حتى {{max}} من الصور المرجعية.",
       "removeSkill": "إزالة المهارة",
-    "unnamedSkill": "مهارة بلا اسم",
+      "unnamedSkill": "مهارة بلا اسم",
       "replace": "استبدال",
       "resolution": "الدقة",
       "searchSkills": "البحث في المهارات",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "هذا النموذج لا يدعم مراجع من نوع {{type}}.",
       "failedToReadFile": "تعذر قراءة الملف، يُرجى تجربة ملف آخر"
     },
-
     "draftNoCharge": "هذا تقدير لتوليد Canvas. إضافته إلى مسودة Agent لا يولّد المحتوى ولا يخصم الرصيد."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "لوحة موحّدة لاستدعاء النماذج وإدارة الأصول؛ مناسبة للمهام البسيطة ومقاطع الفيديو فائقة الطول",
     "canvasHint": "إنشاء قائم على العقد على لوحة لا نهائية؛ مناسب للأفلام القصيرة والقصص أقل من 10 دقائق",
     "dramaHint": "مصمّم لإنشاء الدراما القصيرة؛ مناسب لإنتاج دراما قصيرة متصلة متعددة الحلقات",

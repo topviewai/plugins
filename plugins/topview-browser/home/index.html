@@ -41,6 +41,13 @@
             <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
           </g>
         </symbol>
+        <symbol id="hero-avatar" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="10" r="3" />
+            <path d="M7 20.5a6.2 6.2 0 0 1 10 0" />
+          </g>
+        </symbol>
         <symbol id="hero-video" viewBox="0 0 24 24">
           <g class="hero-icon-strokes" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.25V6a3 3 0 0 1 3-3h2.25M15.75 3H18a3 3 0 0 1 3 3v2.25M21 15.75V18a3 3 0 0 1-3 3h-2.25M8.25 21H6a3 3 0 0 1-3-3v-2.25" />
@@ -294,6 +301,23 @@
     </svg>
     <header class="topbar">
       <div class="top-actions">
+        <div class="topbar-language">
+          <button
+            id="language-button"
+            class="topbar-language-trigger"
+            type="button"
+            aria-label="Language"
+            data-i18n-attrs="aria-label:header.language;title:header.language"
+            title="Language"
+            aria-expanded="false"
+            aria-controls="language-options"
+            aria-haspopup="listbox"
+          >
+            <!-- Classic translate mark: Latin A + CJK 文 -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div id="language-options" class="language-options" data-language-options role="listbox" aria-label="Choose language" data-i18n-attrs="aria-label:header.chooseLanguage" hidden></div>
+        </div>
         <div class="account-menu">
           <button
             class="avatar"
@@ -320,11 +344,6 @@
                 <span class="account-chevron" aria-hidden="true">›</span>
               </span>
             </button>
-            <button id="language-button" class="language-row" type="button" aria-expanded="false" aria-controls="language-options">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" /></svg>
-              <span data-i18n="header.language">Language</span><span class="account-chevron" aria-hidden="true">›</span>
-            </button>
-            <div id="language-options" class="language-options" data-language-options role="group" aria-label="Choose language" data-i18n-attrs="aria-label:header.chooseLanguage" hidden></div>
           </section>
         </div>
       </div>
@@ -365,9 +384,7 @@
             <p class="creation-shortcut-hint sr-only" id="creation-shortcut-hint" data-i18n="creation.shortcutHint">Press Command or Control and Enter to send. Type @ to mention uploaded media.</p>
             <div class="creation-toolbar creation-controls">
               <div class="creation-params" role="group" aria-label="Generation parameters" data-i18n-attrs="aria-label:creation.params">
-                <button type="button" id="reference-add" class="creation-reference-add" aria-label="Add reference images" data-i18n-attrs="aria-label:composer.creation.addReferences"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
                 <input type="file" id="reference-picker" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple hidden>
-                <div class="creation-skill-cluster" id="creation-skill-cluster"><button type="button" id="creation-skill" aria-haspopup="dialog" aria-expanded="false" aria-controls="creation-skills"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v14c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5zM12 6v14"/></svg><span data-i18n="composer.creation.skill">Skill</span></button><button type="button" id="creation-skill-clear" class="creation-skill-clear" hidden data-i18n-attrs="aria-label:composer.creation.removeSkill;title:composer.creation.removeSkill" aria-label="Remove skill" title="Remove skill"><svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
                 <select id="creation-model" aria-label="Model" data-i18n-attrs="aria-label:composer.creation.model" hidden></select>
 
                 <div class="creation-settings-cluster" id="creation-settings-cluster">
@@ -525,10 +542,6 @@
             <div class="skill-results"></div>
           </dialog>
         <div class="entry-grid hero-cards studio-row" role="navigation" aria-label="Studios" data-i18n-attrs="aria-label:composer.creation.studios">
-          <button class="hero-card hero-board" type="button" data-board-entry="projects" aria-label="Open Board">
-            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-board" /></svg>
-            <span class="hero-card-label" data-i18n="studios.entryBoard">Board</span>
-          </button>
           <button class="hero-card hero-canvas" type="button" id="canvas-open" data-studio="canvas" aria-label="Open Canvas">
             <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-canvas" /></svg>
             <span class="hero-card-label" data-i18n="studios.entryCanvas">Canvas</span>
@@ -540,6 +553,14 @@
           <button class="hero-card hero-motion motion-entry" type="button" id="motion-open" aria-haspopup="dialog" aria-label="Open Motion Studio">
             <span class="hero-card-icon motion-ae-icon" aria-hidden="true">AE</span>
             <span class="hero-card-label" data-i18n="studios.entryMotion">Motion Studio</span>
+          </button>
+          <button class="hero-card hero-avatar" type="button" id="avatar-open" data-studio="avatar" aria-label="Open Avatar">
+            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-avatar" /></svg>
+            <span class="hero-card-label" data-i18n="studios.entryAvatar">Avatar</span>
+          </button>
+          <button class="hero-card hero-board" type="button" data-board-entry="projects" aria-label="Open Board">
+            <svg class="hero-card-icon" width="20" height="20" aria-hidden="true"><use href="#hero-board" /></svg>
+            <span class="hero-card-label" data-i18n="studios.entryBoard">Board</span>
           </button>
         </div>
         </div>

@@ -1,8 +1,10 @@
 /**
  * Creation model lists — same source family as Canvas TextToImage / AIVideo.
  *
- * Live catalog only: the homepage installs the result of the existing
- * boardCall("catalog") → guest tRPC publicModels() path. Static JSON is
+ * Live catalog only: the homepage installs the main-site Canvas dialog
+ * config from guest tRPC publicModels() (getAiImageConfig / getAiVideoConfig).
+ * Video membership follows the Canvas AIVideo dock: imageToVideo + videoEdit,
+ * deduped by exact model.id. Board catalog is not mixed in. Static JSON is
  * never used as a successful fallback.
  */
 
@@ -28,6 +30,70 @@ function prioritizeKlingGroupModels(models) {
 function parseHybridUploadsRef(value) {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
   return value;
+}
+
+function numericLimit(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+function unionExtensionList(left, right) {
+  const out = [];
+  const seen = new Set();
+  for (const item of [...(Array.isArray(left) ? left : []), ...(Array.isArray(right) ? right : [])]) {
+    const ext = String(item || "").trim();
+    if (!ext) continue;
+    const key = ext.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(ext);
+  }
+  return out.length ? out : undefined;
+}
+
+/**
+ * Union supportHybridUploadsRef from the same model.id across Canvas dock
+ * buckets. A first-seen object with maxVideos: 0 must not hide a later
+ * bucket that actually allows video references.
+ */
+function mergeHybridUploadsRef(left, right) {
+  const a = parseHybridUploadsRef(left);
+  const b = parseHybridUploadsRef(right);
+  if (!a) return b;
+  if (!b) return a;
+  const merged = { ...a, ...b };
+  const takeMax = (key) => {
+    const av = numericLimit(a[key]);
+    const bv = numericLimit(b[key]);
+    if (av == null) return bv;
+    if (bv == null) return av;
+    return Math.max(av, bv);
+  };
+  const takeMin = (key) => {
+    const av = numericLimit(a[key]);
+    const bv = numericLimit(b[key]);
+    if (av == null) return bv;
+    if (bv == null) return av;
+    return Math.min(av, bv);
+  };
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (key.startsWith("max") || key.startsWith("Max")) {
+      const value = takeMax(key);
+      if (value != null) merged[key] = value;
+    } else if (key.startsWith("min") || key.startsWith("Min")) {
+      const value = takeMin(key);
+      if (value != null) merged[key] = value;
+    } else if (key.startsWith("allowed") && key.endsWith("Extensions")) {
+      const list = unionExtensionList(a[key], b[key]);
+      if (list) merged[key] = list;
+    }
+  }
+  const maxVideos = numericLimit(merged.maxVideos);
+  const maxImages = numericLimit(merged.maxImages);
+  const maxAudios = numericLimit(merged.maxAudios);
+  merged.videos = Boolean(a.videos) || Boolean(b.videos) || (maxVideos != null && maxVideos > 0);
+  merged.images = Boolean(a.images) || Boolean(b.images) || (maxImages != null && maxImages > 0);
+  merged.audios = Boolean(a.audios) || Boolean(b.audios) || (maxAudios != null && maxAudios > 0);
+  return merged;
 }
 
 function withHeightUnit(value) {
@@ -196,8 +262,10 @@ function mergeVideoProvidersForSelector(providerGroups) {
             supportsHybridUploadsRef:
               Boolean(prev.capabilities?.supportsHybridUploadsRef) ||
               Boolean(model.capabilities?.supportsHybridUploadsRef),
-            hybridUploadsRef:
-              prev.capabilities?.hybridUploadsRef || model.capabilities?.hybridUploadsRef,
+            hybridUploadsRef: mergeHybridUploadsRef(
+              prev.capabilities?.hybridUploadsRef,
+              model.capabilities?.hybridUploadsRef,
+            ),
           },
           sourceBuckets: [...buckets],
           tags: prev.tags?.length ? prev.tags : model.tags,
@@ -483,7 +551,7 @@ function mergeFlatVideoLists(lists) {
           ratios: prev.capabilities?.ratios?.length ? prev.capabilities.ratios : model.capabilities?.ratios,
           supportsAutoDuration: Boolean(prev.capabilities?.supportsAutoDuration) || Boolean(model.capabilities?.supportsAutoDuration),
           supportsHybridUploadsRef: Boolean(prev.capabilities?.supportsHybridUploadsRef) || Boolean(model.capabilities?.supportsHybridUploadsRef),
-          hybridUploadsRef: prev.capabilities?.hybridUploadsRef || model.capabilities?.hybridUploadsRef,
+          hybridUploadsRef: mergeHybridUploadsRef(prev.capabilities?.hybridUploadsRef, model.capabilities?.hybridUploadsRef),
         },
         sourceBuckets: [...buckets],
         pricing: prev.pricing || model.pricing,
@@ -491,19 +559,50 @@ function mergeFlatVideoLists(lists) {
         tags: prev.tags?.length ? prev.tags : model.tags,
         badges: prev.badges?.length ? prev.badges : model.badges,
         logoS3Path: prev.logoS3Path || model.logoS3Path || "",
+        providerId: prev.providerId || model.providerId || "",
+        providerName: prev.providerName || model.providerName || "",
+        providerLogoS3Path: prev.providerLogoS3Path || model.providerLogoS3Path || model.logoS3Path || "",
       });
     }
   }
   return order.map((id) => byId.get(id));
 }
 
-/**
- * Install the live plugin catalog (boardCall + guest tRPC). Never treats
- * missing buckets as fatal if at least one usable image or video list exists;
- * empty lists stay empty — callers must show retry rather than a static snapshot.
- */
-export function installLiveCreationCatalog(catalog) {
-  const data = catalog && typeof catalog === "object" ? catalog : {};
+function flattenVideoCatalog(data) {
+  const dock = mergeFlatVideoLists([
+    flattenPluginBucket(data.image_to_video || data.imageToVideo, { kind: "video", sourceBucket: "imageToVideo" }),
+    flattenPluginBucket(data.video_edit || data.videoEdit, { kind: "video", sourceBucket: "videoEdit" }),
+  ]);
+  const textOnly = flattenPluginBucket(data.text_to_video || data.textToVideo, {
+    kind: "video",
+    sourceBucket: "textToVideo",
+  });
+  if (!textOnly.length) return dock;
+  const byId = new Map(textOnly.map((model) => [model.id, model]));
+  // Union textToVideo onto exact-id dock members so text-only tabs keep working.
+  // Do not append textToVideo-only rows — they are not in the Canvas dock list.
+  return dock.map((model) => {
+    const extra = byId.get(model.id);
+    if (!extra) return model;
+    const buckets = new Set([...(model.sourceBuckets || []), ...(extra.sourceBuckets || [])]);
+    return {
+      ...model,
+      sourceBuckets: [...buckets],
+      capabilities: {
+        ...(extra.capabilities || {}),
+        ...(model.capabilities || {}),
+        durations: model.capabilities?.durations?.length ? model.capabilities.durations : extra.capabilities?.durations,
+        resolutions: model.capabilities?.resolutions?.length ? model.capabilities.resolutions : extra.capabilities?.resolutions,
+        ratios: model.capabilities?.ratios?.length ? model.capabilities.ratios : extra.capabilities?.ratios,
+        supportsAutoDuration: Boolean(model.capabilities?.supportsAutoDuration) || Boolean(extra.capabilities?.supportsAutoDuration),
+        supportsHybridUploadsRef: Boolean(model.capabilities?.supportsHybridUploadsRef) || Boolean(extra.capabilities?.supportsHybridUploadsRef),
+        hybridUploadsRef: mergeHybridUploadsRef(model.capabilities?.hybridUploadsRef, extra.capabilities?.hybridUploadsRef),
+      },
+    };
+  });
+}
+
+function flattenImageCatalog(data) {
   const image = flattenPluginBucket(data.image_edit || data.imageEdit, {
     kind: "image",
     sourceBucket: "imageEdit",
@@ -512,12 +611,21 @@ export function installLiveCreationCatalog(catalog) {
     kind: "image",
     sourceBucket: "textToImage",
   });
-  cache.image = image.length ? image : textImage;
-  cache.video = mergeFlatVideoLists([
-    flattenPluginBucket(data.image_to_video || data.imageToVideo, { kind: "video", sourceBucket: "imageToVideo" }),
-    flattenPluginBucket(data.video_edit || data.videoEdit, { kind: "video", sourceBucket: "videoEdit" }),
-    flattenPluginBucket(data.text_to_video || data.textToVideo, { kind: "video", sourceBucket: "textToVideo" }),
-  ]);
+  return image.length ? image : textImage;
+}
+
+/**
+ * Install the live Canvas dialog catalog (publicModels / getAi*Config).
+ * Never treats missing buckets as fatal if at least one usable image or video
+ * list exists; empty lists stay empty — callers must show retry rather than
+ * a static snapshot. Board catalogs are not accepted as a second source.
+ */
+export function installLiveCreationCatalog(catalog) {
+  const data = catalog && typeof catalog === "object" ? catalog : {};
+  const image = flattenImageCatalog(data);
+  const video = flattenVideoCatalog(data);
+  cache.image = image;
+  cache.video = video;
   cache.catalog = data;
   return {
     image: cache.image || [],
@@ -576,38 +684,18 @@ export function getCatalogGeneration() {
  * Live catalog refresh with a generation token. A failed or in-flight refresh
  * does not clear a previously displayed catalog, but it is not "ready" for
  * submit until this generation commits success. Stale responses are ignored.
- * Guest publicModels() success and a Board catalog kept after a public merge
- * failure remain valid ready results.
+ * Only the main-site Canvas dialog catalog (fetchPublicModels / publicModels)
+ * is installed. fetchBoardCatalog is ignored when provided, so Board video
+ * members cannot split or restyle the list. Public failure is a failed
+ * refresh — there is no Board fallback.
  */
-export async function refreshLiveCatalog({ fetchBoardCatalog, fetchPublicModels } = {}) {
+export async function refreshLiveCatalog({ fetchPublicModels } = {}) {
   const version = beginCatalogLoad();
   try {
-    let result;
-    try { result = await fetchBoardCatalog?.(); } catch { /* Guest hosts have no Board grant. */ }
-    if (!result?.image_edit?.models?.length) {
-      result = await fetchPublicModels?.();
-    }
+    const published = await fetchPublicModels?.();
     if (version !== catalogGeneration) return { stale: true, ready: false, generation: version };
-    const installed = installLiveCreationCatalog(result || {});
+    const installed = installLiveCreationCatalog(published || {});
     if (!installed.image.length && !installed.video.length) throw new Error("empty catalog");
-    if (result?.image_edit?.models?.length && typeof fetchPublicModels === "function") {
-      try {
-        const published = await fetchPublicModels();
-        if (version !== catalogGeneration) return { stale: true, ready: false, generation: version };
-        const merged = {
-          ...(published || {}),
-          ...result,
-          image_edit: result.image_edit,
-          text_to_video: result.text_to_video?.models?.length ? result.text_to_video : published?.text_to_video,
-          image_to_video: result.image_to_video?.models?.length ? result.image_to_video : published?.image_to_video,
-          video_edit: result.video_edit?.models?.length ? result.video_edit : published?.video_edit,
-          text_to_image: result.text_to_image?.models?.length ? result.text_to_image : published?.text_to_image,
-        };
-        installLiveCreationCatalog(merged);
-      } catch {
-        /* Keep the authorized Board catalog even if the public video buckets fail. */
-      }
-    }
     if (!commitCatalogLoad(version, "ready")) return { stale: true, ready: false, generation: version };
     return {
       stale: false,
@@ -622,8 +710,8 @@ export async function refreshLiveCatalog({ fetchBoardCatalog, fetchPublicModels 
 }
 
 export const VIDEO_MODEL_SOURCE = {
-  buckets: [...VIDEO_DOCK_BUCKETS, "textToVideo"],
-  note: "Video selector merges imageToVideo + videoEdit and keeps textToVideo tagged for text-only use. Live catalog only; no static snapshot.",
+  buckets: [...VIDEO_DOCK_BUCKETS],
+  note: "Video selector follows the Canvas AIVideo dock: merge imageToVideo + videoEdit by exact id. textToVideo is unioned onto the same ids only and is not listed on its own. Live main-site catalog only; no Board mix-in and no static snapshot.",
 };
 
 export const IMAGE_MODEL_SOURCE = {

@@ -1,6 +1,6 @@
 import { createTaskNavigator } from "./board-navigation.mjs";
 import { t, hasMessage, localeReady, language } from "./locale.mjs";
-import { requestOpenStudioInCodexBrowser } from "./codex-browser-open.mjs";
+import { requestOpenStudioInCodexBrowser, openBoardProjectInHost } from "./codex-browser-open.mjs";
 import { mountBoardLibrary } from "./board-library.mjs";
 import {
   tools,
@@ -1668,7 +1668,9 @@ document.addEventListener("click", (event) => {
   }
 });
 function followIntent(intent, source = "replay") {
-  if (!intent?.boardId || !service()?.boardCall) return;
+  if (!intent?.boardId) return;
+  // History restore must not auto-open a browser tab or the deprecated in-widget Board.
+  if (source === "resume") return;
   const { boardId, boardTaskId, boardOutputId, navigationId } = intent;
   const target = JSON.stringify([boardId, boardTaskId, boardOutputId]);
   if (typeof navigationId === "string" && navigationId) {
@@ -1678,8 +1680,10 @@ function followIntent(intent, source = "replay") {
       seenNavigations.delete(seenNavigations.values().next().value);
   } else if (source !== "event" && target === lastIntentTarget) return;
   lastIntentTarget = target;
-  mode = "projects";
   perform(async () => {
+    if (await openBoardProjectInHost(service(), boardId)) return;
+    if (!service()?.boardCall) return;
+    mode = "projects";
     closeDetail({restoreFocus:false});
     showDialog();
     dismissPicker({focus:false});

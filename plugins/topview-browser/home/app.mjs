@@ -1,6 +1,6 @@
 import { toast } from "./toast.mjs";
 import { homeError, localizeHomeError } from "./errors.mjs";
-import { requestOpenStudioInCodexBrowser } from "./codex-browser-open.mjs";
+import { requestOpenStudioInCodexBrowser, requestOpenAvatarStudio, buildProjectOpenContext, openBoardProjectInHost } from "./codex-browser-open.mjs";
 import { language, localeReady, t, translateScene } from "./locale.mjs";
 import {
   resolveQuickStart,
@@ -206,6 +206,10 @@ $("#canvas-open").onclick = async ({ currentTarget: button }) => {
     return;
   }
   await requestOpenStudioInCodexBrowser("canvas", button);
+};
+$("#avatar-open").onclick = async ({ currentTarget: button }) => {
+  if (button.disabled) return;
+  await requestOpenAvatarStudio(button);
 };
 
 // The scene picker is a modal over the homepage (same shell as Motion Studio), so home stays mounted.
@@ -576,13 +580,28 @@ function renderExamples(recent = !SHOW_SCENE_ENTRIES) {
       },
       canOpenInAgent: () => window.topviewHomeServices?.canOpenProjectInCodexBrowser?.() === true,
       onOpenInAgent: typeof window.topviewHomeServices?.openProjectInCodexBrowser === "function"
-        ? (project) => window.topviewHomeServices.openProjectInCodexBrowser(
-          project.dramaId ? "drama" : project.boardId ? "board" : "canvas",
-          project.dramaId || project.boardId || project.canvasId,
-        )
+        ? (project) => {
+          const kind = project.dramaId ? "drama" : project.boardId ? "board" : "canvas";
+          return window.topviewHomeServices.openProjectInCodexBrowser(
+            kind,
+            project.dramaId || project.boardId || project.canvasId,
+            buildProjectOpenContext({
+              kind,
+              boardId: project.boardId,
+              canvasId: project.canvasId,
+              dramaId: project.dramaId,
+              projectId: project.dramaId || project.projectId,
+              studioVersion: project.studioVersion,
+              name: project.name,
+              nameMissing: project.nameMissing,
+              updatedAt: project.updatedAt,
+              status: project.phase,
+            }),
+          );
+        }
         : undefined,
       onOpenBoard: (boardId) =>
-        window.dispatchEvent(new CustomEvent("topview:open-board", { detail: { boardId } })),
+        openBoardProjectInHost(window.topviewHomeServices, boardId),
       openBoard: (boardId) => {
         const host = window.topviewHomeServices;
         if (typeof host?.openPluginBoard === "function") return host.openPluginBoard(boardId);

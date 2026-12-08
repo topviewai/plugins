@@ -94,6 +94,16 @@
     "added": "เพิ่มแล้ว",
     "addedReview": "เพิ่มลงในช่องป้อนของ Agent แล้ว ตรวจสอบก่อนส่ง",
     "codexBrowserRequestSent": "ส่งมอบให้ Agent เปิดแล้ว",
+    "openContext": {
+      "visitStudio": {
+        "board": "เปิด Board",
+        "canvas": "เปิด Canvas",
+        "drama": "เปิด Drama Studio",
+        "avatar": "เปิด Avatar"
+      },
+      "visitNamedProject": "เปิดโปรเจกต์ {{name}}",
+      "visitUnnamedProject": "เปิดโปรเจกต์นี้"
+    },
     "addFailed": "ไม่สามารถเพิ่มกล่องเข้า Agent",
     "openFromSidebar": "โปรดเปิด Topview จากแถบด้านข้างของ Agent หรือลองอีกครั้งหลังจากอัพเดทปลั๊กอิน",
     "connectBeforeSkill": "โปรดเชื่อมต่อ Topview ก่อนอื่นเลือกสถานการณ์ความสามารถ",
@@ -115,7 +125,7 @@
       "openStudio": "เปิด {{name}}",
       "referenceLimit": "โมเดลนี้รับรูปอ้างอิงได้สูงสุด {{max}} รูป",
       "removeSkill": "ลบสกิล",
-    "unnamedSkill": "สกิลไม่มีชื่อ",
+      "unnamedSkill": "สกิลไม่มีชื่อ",
       "replace": "แทนที่",
       "resolution": "ความละเอียด",
       "searchSkills": "ค้นหาสกิล",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "โมเดลนี้ไม่รองรับไฟล์อ้างอิงประเภท {{type}}",
       "failedToReadFile": "อ่านไฟล์ไม่สำเร็จ โปรดลองไฟล์อื่น"
     },
-
     "draftNoCharge": "นี่คือค่าประมาณการสร้างของ Canvas การใส่ลงร่าง Agent จะไม่สร้างและไม่หักเครดิต"
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "แผงรวมสำหรับเรียกโมเดลและจัดการสื่อ เหมาะกับงานง่ายและวิดีโอยาวมาก",
     "canvasHint": "สร้างแบบโหนดบนแคนวาสไร้ขีดจำกัด เหมาะกับไมโครฟิล์มและเรื่องสั้นไม่เกิน 10 นาที",
     "dramaHint": "ออกแบบมาเพื่อสร้างชอร์ตดราม่า เหมาะกับซีรีส์สั้นหลายตอนต่อเนื่อง",

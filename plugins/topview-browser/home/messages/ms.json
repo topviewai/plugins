@@ -94,6 +94,16 @@
     "added": "Ditambah",
     "addedReview": "Ditambah ke input Agent. Semak, kemudian hantar.",
     "codexBrowserRequestSent": "Telah diserahkan kepada Agent untuk dibuka",
+    "openContext": {
+      "visitStudio": {
+        "board": "Buka Board",
+        "canvas": "Buka Canvas",
+        "drama": "Buka Drama Studio",
+        "avatar": "Buka Avatar"
+      },
+      "visitNamedProject": "Buka projek {{name}}",
+      "visitUnnamedProject": "Buka projek ini"
+    },
     "addFailed": "Tidak boleh ditambah ke kotak input Agent",
     "openFromSidebar": "Buka Topview daripada bar sisi Agent atau cuba semula selepas anda memperbaharui plugin.",
     "connectBeforeSkill": "Hubungi Topview terlebih dahulu, kemudian pilih senario kemahiran",
@@ -115,7 +125,7 @@
       "openStudio": "Buka {{name}}",
       "referenceLimit": "Model ini menerima sehingga {{max}} imej rujukan.",
       "removeSkill": "Buang skill",
-    "unnamedSkill": "Skill tanpa nama",
+      "unnamedSkill": "Skill tanpa nama",
       "replace": "Ganti",
       "resolution": "Resolusi",
       "searchSkills": "Cari skill",
@@ -521,7 +531,6 @@
       "mediaTypeNotSupported": "Model ini tidak menyokong rujukan {{type}}.",
       "failedToReadFile": "Gagal membaca fail, sila cuba fail lain"
     },
-
     "draftNoCharge": "Ini adalah anggaran penjanaan Canvas. Menambahkannya ke draf Agent tidak menjana atau menolak kredit."
   },
   "studios": {
@@ -534,6 +543,11 @@
     "dramaOpen": "Open Drama Studio",
     "motion": "Motion Studio",
     "motionOpen": "Open Motion Studio",
+    "entryBoard": "Board",
+    "entryCanvas": "Canvas",
+    "entryDrama": "Drama Studio",
+    "entryMotion": "Motion Studio",
+    "entryAvatar": "Avatar",
     "boardHint": "Panel sehenti untuk memanggil model dan mengurus aset; sesuai untuk tugasan ringkas dan video sangat panjang",
     "canvasHint": "Penciptaan berasaskan nod pada kanvas tanpa had; sesuai untuk mikrofilem dan cerita pendek di bawah 10 minit",
     "dramaHint": "Dibina untuk penciptaan short drama; sesuai untuk short drama bersambung berbilang episod",
