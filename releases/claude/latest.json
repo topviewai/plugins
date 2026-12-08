@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.0",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.0/topview-plugin-1.1.0.plugin",
-  "sha256": "f27fbd595d575b396ca5be398813b930b063af2f69a848ad5b7d7a894cda0f75",
-  "sizeBytes": 193689,
-  "publishedAt": "2026-11-29T07:48:33Z",
-  "releaseNotes": "Topview Browser 1.1.0 adds Board browsing and Drama Studio workflows for Claude Desktop and Cowork. Install the .plugin and connect topview-browser."
+  "version": "1.1.4",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.4/topview-plugin-1.1.4.plugin",
+  "sha256": "56f5641258dfe779a1f63dca6781bb6a688d5bf78e5c3396db93c56a9e0d0306",
+  "sizeBytes": 233439,
+  "publishedAt": "2026-12-08T12:29:56Z",
+  "releaseNotes": "Topview Browser 1.1.4 adds Google Antigravity support and refreshes the Claude Desktop and Cowork plugin. Install the .plugin and connect topview-browser."
 }
