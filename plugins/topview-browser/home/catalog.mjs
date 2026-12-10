@@ -15,15 +15,8 @@ const aliases = {
   "immersive-handheld": "catalog.alias.immersiveHandheld",
 };
 
-// The plugin Skill that carries out a style picked from each library category.
-const librarySkills = {
-  marketing: "product-video-ads",
-  film: "script-to-video",
-  drama: "topview-drama-studio",
-};
-
 export function libraryScenes(items, category) {
-  if (!Object.hasOwn(librarySkills, category) || !Array.isArray(items)) {
+  if (!["marketing", "film", "drama"].includes(category) || !Array.isArray(items)) {
     throw homeError("catalog.invalidList");
   }
   const seen = new Set();
@@ -61,7 +54,7 @@ export function libraryScenes(items, category) {
         sourceSkillId: item.id,
         sourceSkillName: item.skillName,
         sourceSkillType: item.source,
-        skill: librarySkills[category],
+        skill: "canvas-agent-workflows",
         route: "skill-creation",
         prompt: `Use skill: ${item.skillName}`,
         reply: t("motion.selectedStyle", { style: item.name || item.skillName }),

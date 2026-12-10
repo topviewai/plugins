@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "topview-browser",
-      "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
+      "description": "Create and edit visual content in the full Topview web Canvas.",
       "author": {
         "name": "Topview"
       },

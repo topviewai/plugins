@@ -1,22 +1,19 @@
 # Topview for Google Antigravity
 
-Topview lets your agent make video ads, product photos, longer videos, and short
-dramas, and research what sells. The plugin bundles Topview Skills and one
+Topview lets your agent create, organize, and edit visual content in Topview
+Canvas, Boards, and Drama Studio. The plugin bundles Topview Skills and one
 remote Topview MCP server; it installs no local binaries and adds no hooks.
 
 ## What you can do
 
-- Turn a product photo or product page into video ads, creator-style videos,
-  several versions to test, product photos, or a set of listing images.
-- Plan different ad directions, prepare a finished ad for each platform, and
-  decide what to make next from your own ad results.
-- Turn a script into a finished video of up to about 10 minutes on an editable
-  Canvas, or remake a reference video with your own product.
-- Turn a story into a short-drama episode with Drama Studio: characters, looks,
-  locations, shots, video generation, and export.
-- Research products, shops, ads, and creators with data from TikTok Shop, Amazon,
-  Shopee, and YouTube.
-- Find earlier work on your Boards, Canvases, and dramas and continue from it.
+- List, create, and open Topview Canvas projects, place nodes, and run image,
+  video, music, whiteboard, and 3D workflows that stay editable in Canvas.
+- Browse Topview Boards, continue work on folders, documents, and assets, and
+  create or edit images and videos from selected references.
+- Turn a short-drama script into an episode with Drama Studio: characters,
+  looks, locations, shots, video generation, and export.
+- Research markets, products, and creators with Marketing Studio and carry the
+  results into Canvas.
 
 ## Install
 
@@ -33,14 +30,15 @@ Skills and tools.
 
 ## Try it
 
-- "Make a 15-second TikTok ad from my product photo. Show me the script first."
-- "Turn my script into a 2-minute video. Plan the scenes and the cost before you
-  start."
-- "Turn my story into the first episode of a vertical short drama with
-  consistent characters."
+- "Open my Topview Canvas in the browser and help me continue editing it."
+- "Use my product assets to create short-form video ad concepts and organize
+  them in Canvas."
+- "Develop my script into a short drama in Drama Studio and export the first
+  episode."
 
-Generation and data lookups use your Topview credits. The agent shows the plan
-and the cost, or an estimate, and waits for your approval before paid work.
+Generation uses your Topview credits. Before the first paid generation in a
+task, the agent asks whether you want to approve each paid step or let it
+proceed on its own.
 
 ## Data and privacy
 

@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "topview",
   "displayName": "Topview",
-  "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
+  "description": "Create, organize, and edit images, videos, and short dramas in Topview Canvas, Boards, and Drama Studio from your agent.",
   "version": "1.1.5",
   "logo": "./assets/topview-icon-padded.png",
   "suggestedPrompts": [
-    "Make a 15-second TikTok ad from my product photo. Show me the script first.",
-    "Turn my script into a 2-minute video. Plan the scenes and the cost before you start.",
-    "Turn my story into the first episode of a vertical short drama with consistent characters."
+    "Open my Topview Canvas in the browser and help me continue editing it.",
+    "Use my product assets to create short-form video ad concepts and organize them in Canvas.",
+    "Develop my script into a short drama in Drama Studio and export the first episode."
   ],
   "author": {
     "name": "Topview",
@@ -24,9 +24,6 @@
     "ecommerce",
     "video",
     "board",
-    "drama-studio",
-    "video-ads",
-    "product-photos",
-    "short-drama"
+    "drama-studio"
   ]
 }

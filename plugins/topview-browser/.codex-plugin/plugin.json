@@ -1,7 +1,7 @@
 {
   "name": "topview-browser",
   "version": "1.1.5",
-  "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
+  "description": "Create, organize, and edit visual content in Topview Canvas using a browser-native workflow.",
   "author": {
     "name": "Topview"
   },
@@ -16,16 +16,13 @@
     "browser",
     "mcp",
     "board",
-    "drama-studio",
-    "video-ads",
-    "product-photos",
-    "short-drama"
+    "drama-studio"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Topview",
-    "shortDescription": "Make video ads, product photos and short dramas.",
-    "longDescription": "Say what you want to make. Topview plans it with you, shows you the script first, then produces it. Turn a product photo or product page into video ads, creator-style videos, several versions to test, product photos or a full set of listing images. Plan different ad directions, prepare a finished ad for each platform, and decide what to make next from your own ad results. Turn a script into a finished video of up to about 10 minutes, or a story into a short drama with consistent characters. Remake a video you like with your own product, or change one thing in footage you already have. Have a presenter from a photo speak a whole script, make music, songs, voice-overs and sound effects, copy a dance onto someone in a picture, sketch a layout on a whiteboard or plan a shot in 3D. Research products, shops, ads and creators with data from TikTok Shop, Amazon, Shopee and YouTube. Images and single clips are saved to a Board, longer videos are built on a Canvas you can edit yourself, and dramas are made in Drama Studio. Generation uses Topview credits.",
+    "shortDescription": "Create and edit visual content in a browser-based Topview Canvas.",
+    "longDescription": "Topview provides a shared browser-based Canvas for you and your Agent to create, organize, and refine visual content. Keep characters, scenes, references, assets, and versions connected, generate images and videos with built-in creative Skills, and continue editing directly in the full Topview web Canvas. Use Board for image and video tasks, or develop a scripted episode in Drama Studio V2.",
     "developerName": "Topview",
     "category": "Productivity",
     "capabilities": [
@@ -33,9 +30,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Make a 15-second TikTok ad from my product photo. Show me the script first.",
-      "Turn my script into a 2-minute video. Plan the scenes and the cost before you start.",
-      "Turn my story into the first episode of a vertical short drama with consistent characters."
+      "Open my Topview Canvas in the browser and help me continue editing it.",
+      "Use my product assets to create short-form video ad concepts and organize them in Canvas.",
+      "Develop my script into a short drama in Drama Studio V2. Help me design the characters, review the first shot and export the episode."
     ],
     "brandColor": "#6366F1",
     "websiteURL": "https://www.topview.ai/home",
