@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.4",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.4/topview-plugin-1.1.4.plugin",
-  "sha256": "56f5641258dfe779a1f63dca6781bb6a688d5bf78e5c3396db93c56a9e0d0306",
-  "sizeBytes": 233439,
-  "publishedAt": "2026-12-08T12:29:56Z",
-  "releaseNotes": "Topview Browser 1.1.4 adds Google Antigravity support and refreshes the Claude Desktop and Cowork plugin. Install the .plugin and connect topview-browser."
+  "version": "1.1.5",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.5/topview-plugin-1.1.5.plugin",
+  "sha256": "0c2711a2a062a1b561a08ca5f9c131fb92a0f7c43b491227bdba8385cdb3883b",
+  "sizeBytes": 512365,
+  "publishedAt": "2026-12-10T01:31:30Z",
+  "releaseNotes": "Topview Browser 1.1.5 reorganizes the Skills around what you want to do (ads, e-commerce research, video) and follows the live server limits for video durations, up to 45 seconds. Install the .plugin and connect topview-browser."
 }
