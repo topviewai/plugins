@@ -1,0 +1,13 @@
+interface:
+  display_name: "Edit an existing video"
+  short_description: "Swap one thing and keep the rest"
+  default_prompt: "Use $edit-existing-video to replace the product in my video and keep everything else the same."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

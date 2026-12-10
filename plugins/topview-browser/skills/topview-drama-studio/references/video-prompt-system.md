@@ -50,7 +50,7 @@ Answer these six questions in the conversation or in your head before you start.
 the user or fix the shot list:
 
 1. **Function of the beat**: hook / confrontation / escalation / burst / reversal / cliffhanger.
-2. **Turning point**: at which second of the beat (12–15 s, or 25–30 s on a 30-second model, see §7) does the situation
+2. **Turning point**: at which second of the beat (12–15 s, or near the model maximum on a long-beat model, see §7) does the situation
    change? (No turn means it is not a good beat.)
 3. **First frame**: who is in frame, positions, facing, where they look. The first frame is not an empty shot (unless the
    empty shot is the hook).
@@ -186,7 +186,7 @@ CLOSING LOCK           Three fixed platform sentences; the project style line go
 A **lock** is a one-line promise about something that must not change, for example `the keycard stays matte black in every shot`.
 Spend words where control matters and stay brief elsewhere. Mention every important detail **one time**, clearly.
 Length: as long as the necessary control points need, and no longer. A 12–15 s dialogue beat usually lands at
-200–450 English words; a 25–30 s beat usually lands at 400–800.
+200–450 English words; a long beat usually lands at 400–800 for 25–30 s and scales with its length.
 
 `OPTICS` and `CAMERA` come after the location and first frame and before `ACTION`: not as the first line (they compete
 with the identity references) and not at the very end (the field of view gets ignored).
@@ -242,15 +242,16 @@ Timed multishot format:
 Omit either parenthesis if it does not apply. Write delivery as concrete action and sound (`roars, killing intent showing`
 / `grins while bowing`), not just "angry".
 
-### Long beats: 30-second models (seedance-2.5, topview-t1)
+### Long beats: models whose maximum is above 15 s
 
-Models whose maximum duration is 30 s (read it from capabilities) can carry a whole continuous scene in one beat, and
-the default is to plan toward 30 s (SKILL.md §7). The same spec applies, with these changes. If the user's own spec
+Models whose maximum duration `M` is above 15 s (read it from capabilities) can carry a whole continuous scene in one
+beat, and the default is to plan toward `M` (SKILL.md §7). The same spec applies, with these changes. If the user's own spec
 asks for shorter beats on such a model, write to their length and ignore this subsection.
 
-- **Always use timed multishot** for a 25–30 s beat, and write the whole timeline. A single continuous shot that long
+- **Always use timed multishot** for a long beat, and write the whole timeline. A single continuous shot that long
   tends to wander.
-- **Segment size and count.** 3–8 s per segment, usually 5–8 segments, no more than 8 hard cuts. Segments add up to the
+- **Segment size and count.** 3–8 s per segment, about one segment per 5 s of beat (usually 5–8 for 25–30 s, 7–10 for
+  38–45 s), no more than one hard cut per 4 s. Segments add up to the
   beat's duration exactly.
 - **Three movements inside the beat.** Roughly the first third sets up and escalates (the hook hits in the first 2
   seconds), the middle builds to the turning point, and the final third carries the turn and stops on the last frame.
@@ -392,7 +393,7 @@ project has no configured art style, drop that line entirely and leave the other
 
 ## 13. Full example (9:16, 15 s, dialogue confrontation + reversal, timed multishot)
 
-This is a 15-second-tier example. For 30-second models see the long-beat subsection in §7. The example script is a classic Western "hidden owner" reveal. The dialogue is English because the script is English;
+This is a short-beat (15 s) example. For long-beat models see the long-beat subsection in §7. The example script is a classic Western "hidden owner" reveal. The dialogue is English because the script is English;
 with a script in another language, the same lines would be written in that language.
 
 ```text
@@ -471,7 +472,7 @@ Avoid shaky footage, distorted limbs, deformed facial features, character identi
 - [ ] Frame one is populated and says who is where and looking at what; the last frame is stated
 - [ ] OPTICS and CAMERA sit before ACTION (not first, not last)
 - [ ] FOV in degrees from the lens steps; every timed segment has an FOV plus `no drift mid-segment`
-- [ ] For a 25–30 s beat: timed multishot with 5–8 segments of 3–8 s, the main turn at about 60–80%, at most 3 principal
+- [ ] For a long beat (above 15 s): timed multishot with segments of 3–8 s (about one per 5 s), the main turn at about 60–80%, at most 3 principal
       characters and one location, and no padding (skip this item if the user's spec sets other lengths)
 - [ ] If cuts are specified, "cuts only at the specified points" is present; segments add up to the target duration; dialogue fits
 - [ ] Positive wording, speeds in km/h, atmosphere in % and meters, emotion as muscle movement, left / right from the camera

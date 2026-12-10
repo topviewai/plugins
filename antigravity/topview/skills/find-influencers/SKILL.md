@@ -1,0 +1,31 @@
+---
+name: find-influencers
+description: Find and vet real creators on TikTok Shop or YouTube and prepare the outreach. Use for influencer search, TikTok affiliates, YouTube reviewers, creators who work with a competitor, creator comparison, outreach messages and briefs. For an AI presenter use ugc-video-ads.
+---
+
+# Find influencers
+
+Deliver a shortlist with reasons, risks and a message for each. What the user asks for outranks the defaults in this skill.
+
+## Send elsewhere
+
+- A generated presenter: `$ugc-video-ads`
+- What to sell: `$find-winning-products`
+- Videos to learn from, not people to contact: `$find-viral-videos`
+
+## Steps
+
+1. **Set the brief**: product, country and language of the buyers, platform, goal (sales, awareness or content), creator size, budget, and exclusions.
+2. **Choose the platform.** TikTok Shop for creators paid by commission with recorded sales. YouTube for reviews, tutorials and longer explanations. Instagram creators are not in this data: say so, and offer to vet profiles or an export the user supplies.
+3. **Use the Topview lookups directly**, without asking for approval: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
+4. **Search one platform at a time** with [creator lookups](references/creator-lookups.md). When a similar product or competitor is known, start from the creators who already sell it.
+5. **Shortlist and vet** with [creator shortlist](references/creator-shortlist.md). Default to about ten names, then three to five finalists.
+6. **Prepare the outreach**: one message per finalist, the deliverable, usage rights to agree, and a follow-up plan.
+7. **Deliver** the table with profile links, finalists, messages, and what is unknown. Email addresses and phone numbers are not provided; the user contacts creators through the platform or the contact the creator publishes.
+
+## Do not
+
+- Build the list from web directories when the Topview lookups are available.
+- Contact anyone, change a cooperation status or create a rate quote record. Messages are drafts for the user to send.
+- Collect private contact details or guess age, ethnicity, health or other personal traits from a creator's appearance.
+- Fill in missing audience figures, or treat follower count as proof of sales.

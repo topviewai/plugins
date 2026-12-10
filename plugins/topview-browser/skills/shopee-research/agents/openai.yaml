@@ -1,0 +1,13 @@
+interface:
+  display_name: "Shopee research"
+  short_description: "Products, shops, brands and search words"
+  default_prompt: "Use $shopee-research to find beauty products that are growing on Shopee Malaysia and the price range that sells."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Product listing kit"
+  short_description: "Images and video for a product page"
+  default_prompt: "Use $product-listing-kit to plan the gallery images and a listing video for my product page, with the cost of each item."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

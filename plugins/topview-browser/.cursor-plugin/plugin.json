@@ -1,8 +1,8 @@
 {
   "name": "topview-browser",
   "displayName": "Topview",
-  "version": "1.1.4",
-  "description": "Browser-native Topview Canvas for Grok Bot and other agents with an integrated browser.",
+  "version": "1.1.5",
+  "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
   "author": {
     "name": "Topview"
   },
@@ -16,7 +16,10 @@
     "ecommerce",
     "browser",
     "grok-bot",
-    "mcp"
+    "mcp",
+    "video-ads",
+    "product-photos",
+    "short-drama"
   ],
   "logo": "./assets/topview-icon.png",
   "skills": "./skills/",

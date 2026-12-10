@@ -1,0 +1,13 @@
+interface:
+  display_name: "Ad angles"
+  short_description: "Plan different directions for your ads"
+  default_prompt: "Use $ad-angles to give me three different ad directions for my product and what I want to push this month."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

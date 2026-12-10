@@ -1,0 +1,13 @@
+interface:
+  display_name: "Script to video"
+  short_description: "Finished videos from 30 sec to 10 min"
+  default_prompt: "Use $script-to-video to turn my script into a two-minute explainer video."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Find winning products"
+  short_description: "What to sell and where, with an ad brief"
+  default_prompt: "Use $find-winning-products to find a home product worth selling in the US, say where to sell it, and give the ad angle to test first."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

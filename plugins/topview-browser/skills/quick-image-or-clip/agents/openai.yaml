@@ -1,0 +1,13 @@
+interface:
+  display_name: "Quick image or clip"
+  short_description: "One image, photo edit or short clip"
+  default_prompt: "Use $quick-image-or-clip to animate my photo into a short vertical clip."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

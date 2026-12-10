@@ -1,0 +1,64 @@
+---
+name: talking-avatar-video
+description: Make a talking-avatar video, where one presenter from a photo speaks a whole script to camera, from seconds to several minutes, in a chosen or cloned voice. Use for digital humans, AI avatars, talking heads, course, explainer, news and announcement videos. For ads with scenes and product shots use ugc-video-ads.
+---
+
+# Talking avatar video
+
+Deliver one presenter who speaks the user's whole script with matching lips and one steady voice. What the user asks for outranks the defaults in this skill.
+
+## Keep the conversation short
+
+The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
+
+- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). Keep it open and load later addresses into the same tab.
+- Embed every picture the user should look at as a Markdown image in the reply, never only as a link.
+- Long text, such as a full script or a scene list, goes onto the Canvas when there is one.
+
+## Send elsewhere
+
+- An ad where a person shows the product in real places: `$ugc-video-ads`
+- New words for a person in a video that already exists: `$edit-existing-video`
+- A video with several scenes around the presenter: `$script-to-video`, and this skill for the speaking parts
+- A character speaking in a drama series: `$topview-drama-studio`
+
+An avatar video needs no Board or Canvas; [module routing](references/module-routing.md) says when it joins a Canvas.
+
+## What you need
+
+| Item | Where it comes from |
+|-|-|
+| Presenter | A sharp photo of one person facing the camera, head and shoulders, mouth visible. From the user, or designed as a picture with `portal_design_avatar` ([Board functions](references/board-functions.md)) and approved before use |
+| Script | The user's text, kept word for word. From notes or an article, write it and get it approved. About 150 English words make one minute |
+| Voice | A voice from `topview_list_voices`, narrowed by `language`, gender and accent; or the user's own recording of the whole script; or the user's voice cloned with `topview_clone_voice` from a clean recording of at least several sentences |
+| Captions | Optional. A style from `topview_list_captions` |
+
+## Steps
+
+1. **Collect** the photo, the script, its language and the voice. Ask only for what is missing. Suggest two or three voices that fit the language and the presenter, with their descriptions.
+2. **Upload the files** that the task needs, as "Files for an avatar video" below describes: the photo, and the recording if the user speaks the script themselves.
+3. **Estimate** with `topview_estimate_task_credits`: `taskType: "avatar_video"`, the `mode`, and `characterCount` of the script, or `duration` in seconds of the recording. When the user chose a Board, also pass its `boardId` for `avatar5`, which can lower the price. `offPeak` applies only to `avatar4` and `avatar4Fast`; offer it only when the user asked about cost and the estimate shows a saving.
+4. **Show one plan** ([cost and approval](references/cost-and-approval.md)): the presenter picture, the voice, the length, captions, and `avatar5` as the recommended mode. Wait for the yes.
+5. **Submit** `topview_avatar_video` with `templateImageFileId`, `mode`, and either `scriptMode: "text"` with `ttsText` and `voiceId`, or `scriptMode: "audio"` with `audioFileId`. Add `captionId` when chosen. `customMotion`, up to 600 characters, sets expression and gestures, for example "calm and friendly, small hand gestures, nods at key points".
+6. **Follow it** with `topview_query_task`, `taskType: "avatar_video"` and the `taskId`, waiting as [where things are shown](references/workspace-view.md) describes for where this conversation runs. Submitted is not finished.
+7. **Deliver** the video link and its length. A video address is not a picture: give it as a link. To join it with other scenes, bring the file into that video's Canvas as [media inputs](references/media-inputs.md) describes.
+
+## Files for an avatar video
+
+This task takes a file ID, so upload each file as "A task that asks for a file ID" in [media inputs](references/media-inputs.md) describes: `ta_upload_credential`, the PUT, then `ta_upload_check_file`. A Board item or a Canvas card cannot be passed in its place; a picture already in Topview, such as a designed presenter, is downloaded from its address first. Where an upload cannot run from this conversation, follow "If the upload fails" there.
+
+For a cloned voice, upload the recording the same way (MP3 or WAV). Cloning is a separate paid step: estimate it with `taskType: "voice_clone"` and include it in the plan. Then `topview_clone_voice` with `originVoiceFileId` and a `name`, and follow it with `topview_query_task` and `taskType: "voice_clone"`. Use the new voice's ID as `voiceId`.
+
+## Long scripts
+
+Keep the whole script. If the submission refuses its length, split it at paragraph ends into parts of similar length, make every part with the same photo, voice, mode and settings, plan all parts together, and join them on a Canvas with [Canvas production](references/canvas-production.md).
+
+## Inside a Canvas video
+
+For a speaking part inside a longer Canvas video, when the presenter picture and a finished audio card of the speech are both on that Canvas, `portal_canvas_generate_avatar_video` makes the clip there. Read its inputs and price from `get_topview_canvas_generation_capabilities` for `avatar5`, and pass both cards through `inputs`; it takes no prompt. Otherwise use the steps above and bring the result into the Canvas.
+
+## Do not
+
+- Shorten or reword a final script, or drop lines to fit a price.
+- Pass a Board or Canvas ID where a file ID is needed, or use a file ID before `ta_upload_check_file` returned `true`.
+- Submit before the user said yes to the plan.

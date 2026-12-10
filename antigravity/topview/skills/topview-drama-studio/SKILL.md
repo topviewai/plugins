@@ -90,7 +90,7 @@ Do not ask what you can infer from the script. The only things worth confirming:
 1. Aspect ratio: vertical 9:16 (default) / landscape 16:9 / ultrawide 21:9.
 2. Language: the language of the project (default: the script's language).
 3. Scope and quality: a first-episode test cut (recommended, 720p) or a final cut right away (1080p); total length; credit budget cap.
-   Also state in one line which beat length you will plan, from the model's duration tier (§7), and that the user can
+   Also state in one line which beat length you will plan, from the chosen model's live maximum (§7), and that the user can
    ask for shorter beats.
 
 If the tools expose art styles, list the options from the capabilities result and let the user choose; otherwise use

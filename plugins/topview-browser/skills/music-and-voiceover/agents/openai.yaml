@@ -1,0 +1,13 @@
+interface:
+  display_name: "Music and voice-over"
+  short_description: "Music, songs, voice-overs and sound effects"
+  default_prompt: "Use $music-and-voiceover to make 30 seconds of upbeat background music for my product video."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

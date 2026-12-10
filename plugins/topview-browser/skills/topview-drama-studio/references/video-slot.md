@@ -10,7 +10,7 @@ Each beat has one video slot:
 | Slot field | Values | How to fill |
 |-|-|-|
 | Video model | From capabilities (for example topview-t1, seedance-2.5, seedance-2.0) | Default to the project's video model version; keep one model per project where possible for a more uniform look |
-| Duration | Integer seconds within the model's range; `-1` = auto | By duration tier (SKILL.md §7): 12–15 s on 15-second models, 25–30 s for continuous scenes on 30-second models; out-of-range values are rejected with the allowed range |
+| Duration | Integer seconds within the model's range; `-1` = auto | By the model maximum `M` (SKILL.md §7): 12 s up to `M` on short-beat models, about 85–100% of `M` for continuous scenes on long-beat models; out-of-range values are rejected with the allowed range |
 | Resolution | 480p / 720p / 768p / 1080p / 2K / 4K; supported subset differs per model | Test cut 720p, final 1080p |
 | Aspect ratio | Defaults to the project value | Normally never change |
 | Generation count | 1–4; each is an independent version | Default 1; 2 for key beats |

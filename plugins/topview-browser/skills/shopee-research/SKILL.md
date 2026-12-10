@@ -1,0 +1,40 @@
+---
+name: shopee-research
+description: Research Shopee in Southeast Asia, Taiwan and Brazil. Use for best-selling Shopee products, category size and growth, competitor shops, brand analysis, hot search words, price bands and comparing Shopee countries.
+---
+
+# Shopee research
+
+Deliver a decision for a named Shopee site: which category, product, price, search words or country. What the user asks for outranks the defaults in this skill.
+
+## Send elsewhere
+
+- TikTok Shop in the same country: `$tiktok-shop-research`
+- No platform named, or several compared: `$find-winning-products`
+- Making the images or video for a product page: `$product-listing-kit`
+
+## Steps
+
+1. **Set the scope**: site, category or product, date, and the decision to be made. "Southeast Asia" is several sites; ask which one matters most, or compare two or three.
+2. **Use the Topview lookups directly**, without asking for approval: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
+3. **Find the category ID and a date with data**, then follow the route, choosing lookups from [Shopee lookups](references/shopee-lookups.md).
+4. **Answer** with the site, its currency and the date beside every figure.
+5. **Offer the next step**: product page media with `$product-listing-kit`, or an ad with `$product-video-ads` or `$ugc-video-ads` in the buyers' language, using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).
+6. **Report the charge** for the lookups only if the user asked about cost.
+
+## Routes
+
+| The user wants | Look at, in order | Deliver |
+|-|-|-|
+| A category to enter | Category ranking, size, trend, price bands | One category and a runner-up, with the price range that sells |
+| A product to sell | Product search or ranking, details and trend for three to five, search words | Scorecard, one pick, main risk |
+| To study a shop | Shop details, trend, top products, price and category mix | What it depends on, and the gap it leaves |
+| To study a brand | Brand details, trend, countries, shops and products | Where it is strong, and who sells it |
+| Search words for a title or ads | Hot words, details, trend, products behind them | Words grouped by product fit and demand |
+| To choose a country | The same category on two or three sites | Comparison with currencies kept separate, or converted at a stated rate and date |
+
+## Do not
+
+- Add different currencies together, or call one site's result "Southeast Asia".
+- Claim what buyers complain about. Shopee reviews are not in this data; ask for an export or a product link.
+- Give profit without the user's cost, fees and shipping.
