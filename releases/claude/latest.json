@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.6",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.6/topview-plugin-1.1.6.plugin",
-  "sha256": "0451b5c48882cfefbc9c788dba7662c4bd9e2bc1578db5600b8e37492e176bdc",
-  "sizeBytes": 518653,
-  "publishedAt": "2026-12-11T14:57:20Z",
-  "releaseNotes": "Topview Browser 1.1.6 reorganises the Skills around what you want to make (22 Skills), adds bulk import of local files to a Board, and clarifies Canvas edit operations. Install the .plugin and connect topview-browser."
+  "version": "1.1.7",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.7/topview-plugin-1.1.7.plugin",
+  "sha256": "fc778829c9cb8927a02aa50089764046385dbb1a88a22f1e262e85a24dfec95c",
+  "sizeBytes": 518608,
+  "publishedAt": "2026-12-11T15:51:49Z",
+  "releaseNotes": "Topview Browser 1.1.7 makes credits visible: plans come with their cost, data lookups report what they cost, and the actual charge is reported on delivery. Install the .plugin and connect topview-browser."
 }
