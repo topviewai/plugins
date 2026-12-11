@@ -1,0 +1,64 @@
+---
+name: ad-hook-variants
+description: Make several versions of one ad for testing; usually the opening changes and the body stays. Use for "give my ad three new hooks", "A/B test this ad", or other presenters, places or lengths. Not for new selling messages (use ad-angles), a single ad (use product-video-ads) or reading results (use scale-winning-ads).
+---
+
+# Ad hook variants
+
+Deliver a small test set in which one thing changes, so the result tells the user what made the difference. What the user asks for outranks the defaults in this skill.
+
+## Keep the conversation short
+
+The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
+
+- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). Keep it open and load later addresses into the same tab.
+- Embed every picture the user should look at as a Markdown image in the reply, never only as a link.
+- Long text, such as a full script or a scene list, goes onto the Canvas when there is one.
+
+## Send elsewhere
+
+- One ad only: `$product-video-ads` or `$ugc-video-ads`
+- Different reasons to buy, offers or buyers: `$ad-angles`. Those are directions, not versions.
+- Results from ads that already ran, and no decision yet: `$scale-winning-ads`
+- Other shapes for other platforms: `$adapt-ads-for-platforms`
+- Versions that keep the footage of a finished ad and replace only the product, presenter or place, one video per replacement: `$edit-existing-video`, which does this with Ad Remake
+
+## The rule that makes it a test
+
+Change one thing in a set. Everything else stays: product, offer, proof, close, shape. If the user wants more to change, explain in one sentence that the test can no longer say what caused the difference, then do as they ask.
+
+| What changes | What is reused | Paid work |
+|-|-|-|
+| Opening (default) | The same body clip in every version | One body and one opening for each version |
+| Presenter | Script, place, product, framing | A hero frame and a full video for each version |
+| Place or style | Script, presenter, product | A hero frame and a full video for each version |
+| Length | Script idea, hero frame, any whole clips that fit | Only the clips that have to be new |
+
+Recommend the opening first: it usually decides whether people stay, and it costs least to vary.
+
+## Steps
+
+1. **Start from one approved ad or direction.** Use a clip that is already in Topview, or write the script with [ad script craft](references/ad-script-craft.md). For an opening test the body must make sense after every opening, so it starts on a clean cut and does not repeat the hook.
+2. **Write the versions.** Default to three, or use the user's number. For openings use [hook set](references/hook-set.md). For anything else give each version its one change, its hero frame and its reason to exist.
+3. **Put the versions on the Canvas, then sum up in one short message.** One text card per version, next to the shared part, with its exact lines. When every version is one complete Board clip, there is no Canvas: give the versions in the reply instead. The message says what stays, how many versions and what will be generated ([cost and approval](references/cost-and-approval.md)). For openings say plainly that three versions need one body and three openings, not three full ads. Let the user drop any version.
+4. **Approve one still for each version** before paying for video. Get references from [media inputs](references/media-inputs.md).
+5. **Produce**, one version first. Show it, then ask for the rest. [Module routing](references/module-routing.md) explains the choice:
+   - Openings, or anything joined: [Canvas production](references/canvas-production.md), then assemble each version on its own timeline as in the hook set reference.
+   - Versions that are each one complete clip: [Board production](references/board-production.md).
+6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet.
+
+## First reply
+
+Always these four parts, also when the user only asks for "two more openings":
+
+1. What stays the same in every version.
+2. The test sheet below, with the original ad as the first version.
+3. What has to be made. For openings: one body, used in all versions, plus one opening each. Clips are joined whole, so do not plan a trim: give the opening a length the model can make, and shorten the body or let the total grow by a second.
+4. What to approve first.
+
+## Test sheet
+
+| Version | What changes | What it tests | Exact first line | File |
+|-|-|-|-|-|
+
+Suggest comparing three-second view rate for the opening, then click or purchase rate for the whole ad, at equal budget and audience. Do not predict a winner or promise results. When the numbers are in, `$scale-winning-ads` reads them.

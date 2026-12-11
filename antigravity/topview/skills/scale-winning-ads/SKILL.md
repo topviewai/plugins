@@ -1,0 +1,39 @@
+---
+name: scale-winning-ads
+description: Read the results of ads you have already run and decide what to make next. Needs an export, table or screenshot from your ad account. Use for "which ad is winning", "my ads are getting tired", performance reviews and new versions of a winner. Not for first versions of a new ad (use ad-hook-variants).
+---
+
+# Scale winning ads
+
+Deliver a clear reading of the numbers, a decision for each ad, and a small plan for the next round. What the user asks for outranks the defaults in this skill.
+
+## Send elsewhere
+
+- Nothing has run yet: `$ad-angles` for directions, `$ad-hook-variants` for versions
+- Other sellers' ads: `$find-viral-videos`
+- The next version is already decided: go straight to the skill that makes it
+
+## Steps
+
+1. **Get the numbers.** Topview cannot read an ad account. Ask for an export, a table or screenshots with one line for each ad: platform, dates, spend, impressions, three-second views, longer views, clicks, purchases and their value. Work with what is there and name what is missing. Keep organic posts, paid ads and live selling apart; their numbers are not comparable.
+2. **Match each line to its ad** with the [ad record](references/ad-record.md). If the names do not match, ask; never guess which video a line belongs to. Look at the ads themselves when they are available.
+3. **Check that the comparison is fair**, then read it, with [reading results](references/reading-results.md).
+4. **Decide for each ad:** grow, fix, stop or undecided, with the one number that decided it. "Undecided" is a normal answer after a week.
+5. **Plan the next round.** Default: three new versions of the winner, each changing one thing, and one new direction. If there is no winner, fix the weakest step of the most promising ad. If the user wants a schedule, add a short test calendar: ad, what changes, launch date, the date to read the results, and who does it.
+6. **Show the plan** ([cost and approval](references/cost-and-approval.md)) and hand each item to the skill that makes it:
+
+| Change | Skill |
+|-|-|
+| New openings, presenter, place or length | `$ad-hook-variants` |
+| Another product, person or background in the same video | `$edit-existing-video` |
+| Another platform or shape | `$adapt-ads-for-platforms` |
+| A new language with a presenter | `$ugc-video-ads` |
+| A new reason to buy | `$ad-angles` |
+
+7. **Update the record** with the results and the new ads, so the next review starts from it.
+
+## Do not
+
+- Change bids, budgets or campaigns, or promise a return. Budget advice stays general.
+- Explain a result with something nobody saw or measured. Write "likely" and say how to test it.
+- Change several things in a winner at once; the next result would explain nothing.

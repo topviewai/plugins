@@ -1,0 +1,13 @@
+interface:
+  display_name: "Find influencers"
+  short_description: "Creator shortlist and outreach drafts"
+  default_prompt: "Use $find-influencers to find ten US creators who suit my product and draft the outreach."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

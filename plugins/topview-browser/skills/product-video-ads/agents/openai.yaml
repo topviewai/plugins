@@ -1,0 +1,13 @@
+interface:
+  display_name: "Make a product video ad"
+  short_description: "Turn a product photo into a video ad"
+  default_prompt: "Use $product-video-ads to make a 15-second TikTok ad from my product photo. Show me the script first."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

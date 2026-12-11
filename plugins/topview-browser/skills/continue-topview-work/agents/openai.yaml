@@ -1,0 +1,13 @@
+interface:
+  display_name: "Find earlier work"
+  short_description: "Find, check and reuse past results"
+  default_prompt: "Use $continue-topview-work to find the video I made last week and tell me whether it finished."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

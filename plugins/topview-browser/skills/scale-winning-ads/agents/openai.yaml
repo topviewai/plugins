@@ -1,0 +1,13 @@
+interface:
+  display_name: "Scale winning ads"
+  short_description: "Decide what to make next from your results"
+  default_prompt: "Use $scale-winning-ads to read my ad results and plan new versions of the best one."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

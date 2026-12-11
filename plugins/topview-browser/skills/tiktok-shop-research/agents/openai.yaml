@@ -1,0 +1,13 @@
+interface:
+  display_name: "Research TikTok Shop"
+  short_description: "Products, shops and trends on TikTok Shop"
+  default_prompt: "Use $tiktok-shop-research to find a fast-growing kitchen product on TikTok Shop in the US and show how it sells."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

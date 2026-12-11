@@ -1,0 +1,58 @@
+---
+name: product-video-ads
+description: Turn a product photo or page into one finished video ad for TikTok, Reels or Shorts, led by the product. Use for "make a 15-second ad from this photo", promos, demos, launches, or only the script. Not for creator-style ads (use ugc-video-ads), several versions (use ad-hook-variants) or ad ideas (use ad-angles).
+---
+
+# Product video ads
+
+Deliver one ad in which the user's real product is recognisable and gives a buyer a reason to act. What the user asks for outranks the defaults in this skill.
+
+## Keep the conversation short
+
+The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
+
+- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). Keep it open and load later addresses into the same tab.
+- Embed every picture the user should look at as a Markdown image in the reply, never only as a link.
+- Long text, such as a full script or a scene list, goes onto the Canvas when there is one.
+
+## Send elsewhere
+
+- A person talking to camera about the product: `$ugc-video-ads`
+- Several versions of one ad: `$ad-hook-variants`
+- Not sure what the ad should say, or several directions: `$ad-angles`
+- A finished ad for other platforms or shapes: `$adapt-ads-for-platforms`
+- A video for an Amazon, Shopify or other product page: `$product-listing-kit`
+- "Make it like this video": `$remake-video`
+- No product chosen yet: `$find-winning-products`
+- Looking for ads to learn from first: `$find-viral-videos`
+
+## Steps
+
+The user may want only one part: the copy, the hero frame or the video. Do that part, and take what already exists as given. After a script on its own, offer to make it in one line, with what is still needed, such as the product photo.
+
+1. **Understand the product.** Read the page or notes the user gave. List facts and claims with their source. Find the product photo with [media inputs](references/media-inputs.md), which also covers starting from a product link. Planning continues while the photo is missing.
+2. **Choose where to make it** with [module routing](references/module-routing.md): one clip on a Board, or joined clips on a Canvas. Stay with one clip when one generation covers the length.
+3. **Write the ad** with [ad script craft](references/ad-script-craft.md): one strategy line, then the full timed script with every spoken word. If market research or a video breakdown is already in the conversation, use its brief and say which finding shaped the opening and the proof.
+4. **Show the strategy line and the script together** and get the yes, following [cost and approval](references/cost-and-approval.md). Recommend one direction and one setting. Mention at most two other directions in a line each.
+5. **Make the hero frame and get it approved** ("Hero frame" in ad script craft), with the original product photo as the reference.
+6. **Make the video from it.**
+   - Single clip: [Board production](references/board-production.md), `image_to_video` with the hero frame first.
+   - Joined clips: [Canvas production](references/canvas-production.md). The hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Attach the original product photo at every step where the product appears.
+7. **Check and deliver.** Use the checks in ad script craft. Report a visible fault such as a changed label; do not hide it. Give the result and one useful next step, such as other versions or other platforms. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
+
+## When the user continues
+
+The next message often belongs to another skill. Open that skill before answering, even if a few lines seem enough, and give everything its first reply asks for.
+
+| The user then wants | Open |
+|-|-|
+| More openings or versions | `$ad-hook-variants` |
+| Other platforms, shapes, covers or subtitles | `$adapt-ads-for-platforms` |
+| A different message or several directions | `$ad-angles` |
+
+## Do not
+
+- Generate a look-alike when the product photo is missing. Offer the script, and ask for the photo.
+- Split a short ad into several paid clips because it has a hook, body and close.
+- Promise captions, music mixing or trimming through this connection.
+- Turn a request for one ad into a campaign. For several products make one ad first and repeat the approved approach.

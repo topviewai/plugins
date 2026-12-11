@@ -1,0 +1,13 @@
+interface:
+  display_name: "Research Amazon"
+  short_description: "Niches, competitors, keywords and reviews"
+  default_prompt: "Use $amazon-research to check if yoga mats on Amazon US are worth entering and which keywords matter."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

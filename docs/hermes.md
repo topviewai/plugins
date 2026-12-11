@@ -34,9 +34,9 @@ An installation is complete only after all of these stages succeed:
 5. In the new session, perform the documented safe read-only Topview check. Do
    not submit paid generation work merely to test installation.
 6. Only after installation, OAuth, and the fresh-session check succeed,
-   introduce what Topview can do: browser-native Canvas image, video, and music
-   creation; story, product, and social workflows; whiteboards; 3D worlds and
-   the 3D director stage; and Marketing Studio research.
+   introduce what Topview can do: product ads, creator-style videos, product
+   photos, longer videos from a script, short dramas, changes to existing
+   footage, and product and creator research.
 
 ### Failure handling
 
@@ -68,7 +68,7 @@ Read the installed
 preserving every unrelated setting. The equivalent command for this release is:
 
 ```bash
-hermes config set --force mcp_servers.topview-browser '{"url":"https://mcp-browser.topview.ai","auth":"oauth","enabled":true,"headers":{"X-Topview-Plugin-Version":"1.1.5","X-Topview-Plugin-Client":"hermes"}}'
+hermes config set --force mcp_servers.topview-browser '{"url":"https://mcp-browser.topview.ai","auth":"oauth","enabled":true,"headers":{"X-Topview-Plugin-Version":"1.1.6","X-Topview-Plugin-Client":"hermes"}}'
 hermes mcp login topview-browser
 hermes mcp test topview-browser
 ```
@@ -80,9 +80,9 @@ fails, stop with the exact error rather than clearing unrelated Hermes state.
 ## Fresh-session verification
 
 After `hermes mcp test` reports a connected server and tools, start a new Hermes
-session. Explicitly load `topview-browser:operate-topview-canvas`, call
+session. Explicitly load `topview-browser:continue-topview-work`, call
 `topview_check_plugin_update` as the first safe read-only Topview request with
 `client=hermes`, and verify the result identifies Hermes and does not expose an
-iframe `ui://` resource. Only then introduce the browser-native Canvas,
-image/video/music creation, story and marketing workflows, whiteboards, and 3D
-workspaces. Paid generation is not an installation test.
+iframe `ui://` resource. Only then introduce product ads, creator-style videos,
+product photos, longer videos, short dramas, and product and creator research.
+Paid generation is not an installation test.

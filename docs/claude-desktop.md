@@ -11,7 +11,7 @@ verify the file, but the user performs every Claude UI step and approves OAuth.
    `unzip -t` successfully.
 3. In Claude, open **Customize → Plugins → Add → Upload plugin** and select the
    verified file. Confirm the plugin ID is `topview-browser` and its version matches the metadata
-   document (`1.1.5` for this release).
+   document (`1.1.6` for this release).
 4. Open **Customize → Connectors → topview-browser**, choose **Connect**, and
    complete Topview consent in the browser.
 5. Start a new conversation and ask Claude to list your Topview Canvas
@@ -32,7 +32,7 @@ a managed MCP server in that deployment's configuration:
   "url": "https://mcp-browser.topview.ai",
   "oauth": { "mode": "dcr" },
   "headers": {
-    "X-Topview-Plugin-Version": "1.1.5",
+    "X-Topview-Plugin-Version": "1.1.6",
     "X-Topview-Plugin-Client": "claude"
   }
 }
