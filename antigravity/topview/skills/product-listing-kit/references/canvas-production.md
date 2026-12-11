@@ -31,12 +31,12 @@ Let `max` and `min` be the selected model's output limits.
 
 ## 2. Plan, then one test
 
-Canvas generation has no binding quote, so check the plan against the balance quietly with an estimate, and test one paid step first:
+Canvas generation has no binding quote, so check the plan against the balance with an estimate, and test one paid step first:
 
-1. In the conversation, give the length, the number of clips, the look in one sentence, model, resolution and the number of paid generations, including keyframes and reference images. The script and the clip list are on the Canvas; say so. Estimate each kind of generation with `cost-and-approval.md`; show the sum and the balance only when that file says to.
+1. In the conversation, give the length, the number of clips, the look in one sentence, model, resolution and the number of paid generations, including keyframes and reference images. The script and the clip list are on the Canvas; say so. Estimate each kind of generation with `cost-and-approval.md` and show the sum with the plan.
 2. If the selected entry advertises `draftMode`, offer it as a quick draft for review. Send the advertised 480 resolution value with it, and do not combine it with `extend`. A draft is for review; turning it into a full-quality render is done by the user in the Canvas web page.
 3. Ask for approval of the **first paid step only**: usually one keyframe, then one test clip.
-4. After the test clip, show it and ask once for the rest. Read its actual charge quietly; if the rest would no longer fit the balance, say so.
+4. After the test clip, show it and ask once for the rest. Read its actual charge and give it with the clip; if the rest would no longer fit the balance, say so.
 
 Let the user choose between approving each paid step and letting the remaining plan run.
 

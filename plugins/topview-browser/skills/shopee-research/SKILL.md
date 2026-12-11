@@ -16,7 +16,7 @@ Deliver a decision for a named Shopee site: which category, product, price, sear
 ## Steps
 
 1. **Set the scope**: site, category or product, date, and the decision to be made. "Southeast Asia" is several sites; ask which one matters most, or compare two or three.
-2. **Use the Topview lookups directly**, without asking for approval: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
+2. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 3. **Find the category ID and a date with data**, then follow the route, choosing lookups from [Shopee lookups](references/shopee-lookups.md).
 4. **Answer** with the site, its currency and the date beside every figure.
 5. **Offer the next step**: product page media with `$product-listing-kit`, or an ad with `$product-video-ads` or `$ugc-video-ads` in the buyers' language, using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).

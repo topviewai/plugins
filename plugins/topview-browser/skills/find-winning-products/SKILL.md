@@ -26,7 +26,7 @@ Deliver a short, evidence-based decision: which product, on which marketplace, w
    | Southeast Asia, Taiwan or Brazil | [Shopee](references/shopee-lookups.md) |
    | Own store, such as Shopify | TikTok Shop for demand on video, then Amazon for reviews and price |
 
-3. **Use the Topview lookups directly**, without asking for approval: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
+3. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 4. **Search broadly once, then look closely** at three to five candidates with [scorecard and ad brief](references/scorecard-and-ad-brief.md).
 5. **Check the leader on a second marketplace** only when it would change the decision. Compare direction, price and competition, not raw sales totals.
 6. **Recommend one** and a runner-up, with the reason, the main risk and the cheapest way to test. If the evidence is weak, say that none is proven.

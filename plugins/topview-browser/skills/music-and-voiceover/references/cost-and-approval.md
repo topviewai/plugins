@@ -2,26 +2,28 @@
 
 What the user says in this conversation outranks the defaults here, including a budget they already set.
 
-## Talk about credits only when the user does
+## Credits are always visible
 
-Mention credits, prices, estimates, quotes, charges or the balance only when one of these is true:
+Generation and data lookups spend Topview credits, and the user always sees what they spend:
 
-- The user asked about cost, credits, price or their balance, or set a budget, in this conversation.
+- Before a paid image, video or audio generation, give the cost with the plan, in the same message as the request for a yes.
+- After data lookups, say what they cost when you report the results.
+- When the work is delivered, report what was actually charged (see "After").
 - The balance is too low for the work. Say so once, with the amount needed, the amount available and the gap, and offer a smaller scope. Never shrink the request silently, and never send the user to a purchase page.
 
-Otherwise leave every figure out: no cost line in a plan, no price tiers, no charge when delivering, and no "this cost nothing". Wherever a step in this skill says to show, give or report a cost, it applies only in these two cases.
+Keep it to the figures that matter: one cost line for the plan, not a price list. Price tiers and model comparisons are for when the user asks about cost, price or their balance, or set a budget.
 
-Pricing still happens quietly. Before the first paid step, estimate the work (below) and compare it with `topview_get_credit`, so the job fits the balance and nothing stops halfway.
+Before the first paid step, estimate the work (below) and compare it with `topview_get_credit`, so the job fits the balance and nothing stops halfway.
 
 ## Getting the yes
 
-- Before a paid image, video or audio generation, show the plan and wait for the yes. One yes covers the items and settings that were shown. A changed model, length, resolution or count needs a new yes.
+- Before a paid image, video or audio generation, show the plan and its cost and wait for the yes. One yes covers the items and settings that were shown. A changed model, length, resolution or count needs a new yes.
 - A request that already says what to make and to go ahead ("just make it", "make one now") is the yes.
 - With a budget ("up to 20 credits, you decide"), work inside it, keep a running total, and stop before the item that would pass it.
-- Data lookups are the exception: they cost very little and run without approval. "Do not spend anything yet" still stops them too.
+- Data lookups are the exception: they use a small number of credits and need no separate approval; report their cost with the results. "Do not spend anything yet" still stops them too.
 - Default to one output. Extra versions are the user's choice.
 
-## When the user asks about cost
+## Showing the cost
 
 - Show the plan and the cost in the same message, so the user can say yes, change one line, or ask for only one of the items.
 - Label every figure as one of three kinds:
@@ -49,4 +51,4 @@ Some accounts have free generations, such as a first set of Topview T1 clips at 
 ## After
 
 - A failed item is reported as failed.
-- When the user asked about cost or set a budget, report what was actually charged, not what was planned. When a result does not state its charge, read `topview_list_credit_logs` for the UTC time range of the work, and read the balance with `topview_get_credit`. If the charge cannot be confirmed, say it is unconfirmed; never report zero without checking. Give a failed item's refund status when the tool returns one.
+- Report what was actually charged, not what was planned. When a result does not state its charge, read `topview_list_credit_logs` for the UTC time range of the work, and read the balance with `topview_get_credit`. If the charge cannot be confirmed, say it is unconfirmed; never report zero without checking. Give a failed item's refund status when the tool returns one.

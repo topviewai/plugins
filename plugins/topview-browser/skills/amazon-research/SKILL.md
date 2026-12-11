@@ -15,7 +15,7 @@ Deliver a decision with its evidence: enter or not, which product, which keyword
 ## Steps
 
 1. **Set the scope**: marketplace, a keyword, category or ASIN, and the decision to be made. Ask only for what is missing and matters.
-2. **Use the Topview lookups directly**, without asking for approval: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
+2. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 3. **Follow the route for the question**, choosing lookups from [Amazon lookups](references/amazon-lookups.md). Stop when the question is answered; a full market report is many calls.
 4. **Answer** in the layout below.
 5. **Offer the next step**: listing media with `$product-listing-kit`, or an ad with `$product-video-ads` using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).

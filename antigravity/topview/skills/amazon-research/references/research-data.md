@@ -17,15 +17,15 @@ These lookups give sales, trends and creators for a set period. A "sold" badge o
 
 Use public web pages only for what the lookups do not cover, such as fees and rules, or when the lookups fail. Then say which part rests on public pages.
 
-## Look up without asking
+## Run lookups directly
 
-A data lookup costs very little, so run it directly. Do not ask for approval and do not offer a free version first. If the market or period is missing, choose a sensible one, say which, and go on.
+A data lookup uses a small number of credits, so run it directly; it needs no separate approval step, and there is no free version to offer first. If the market or period is missing, choose a sensible one, say which, and go on.
 
 - **Exception:** the user said not to spend anything. Then work from what they supplied and public pages, and say what the lookups would add. With a set limit, stay inside it.
 - A normal question needs fewer than about 15 calls. Say so first if the task needs many more, such as a full market report.
 - This covers data lookups only. Images, video and audio still need approval.
 
-Do not mention the charge unless the user asked about cost. If they did, note the UTC start time, afterwards read `topview_list_credit_logs` for that period, and report the actual charge.
+Say what the lookups cost when you report the results. Note the UTC start time, afterwards read `topview_list_credit_logs` for that period, and report the actual charge; if it cannot be confirmed, say so.
 
 ## Call a lookup
 
