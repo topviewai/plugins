@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.8",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.8/topview-plugin-1.1.8.plugin",
-  "sha256": "0d806b3a2f12a8a612bcc600bca4fe90b7b3df32132770fe8974eb33efa327ae",
-  "sizeBytes": 518692,
-  "publishedAt": "2026-12-12T00:55:40Z",
-  "releaseNotes": "Topview Browser 1.1.8: every research Skill reports what its data lookups cost with the results. Install the .plugin and connect topview-browser."
+  "version": "1.1.9",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.9/topview-plugin-1.1.9.plugin",
+  "sha256": "700d07ea11d945cafcec482b11bb76ea06e7ecd7a2f0912948bff0b78c58867a",
+  "sizeBytes": 518750,
+  "publishedAt": "2026-12-12T11:58:28Z",
+  "releaseNotes": "Topview Browser 1.1.9: the Antigravity plugin loads every Topview tool and ships its MIT license, and Drama Studio tells you when it leaves your script out of the Script panel. Install the .plugin and connect topview-browser."
 }
