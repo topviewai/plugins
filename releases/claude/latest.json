@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.7",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.7/topview-plugin-1.1.7.plugin",
-  "sha256": "fc778829c9cb8927a02aa50089764046385dbb1a88a22f1e262e85a24dfec95c",
-  "sizeBytes": 518608,
-  "publishedAt": "2026-12-11T15:51:49Z",
-  "releaseNotes": "Topview Browser 1.1.7 makes credits visible: plans come with their cost, data lookups report what they cost, and the actual charge is reported on delivery. Install the .plugin and connect topview-browser."
+  "version": "1.1.8",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.8/topview-plugin-1.1.8.plugin",
+  "sha256": "0d806b3a2f12a8a612bcc600bca4fe90b7b3df32132770fe8974eb33efa327ae",
+  "sizeBytes": 518692,
+  "publishedAt": "2026-12-12T00:55:40Z",
+  "releaseNotes": "Topview Browser 1.1.8: every research Skill reports what its data lookups cost with the results. Install the .plugin and connect topview-browser."
 }
