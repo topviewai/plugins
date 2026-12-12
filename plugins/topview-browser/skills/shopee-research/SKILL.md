@@ -20,7 +20,7 @@ Deliver a decision for a named Shopee site: which category, product, price, sear
 3. **Find the category ID and a date with data**, then follow the route, choosing lookups from [Shopee lookups](references/shopee-lookups.md).
 4. **Answer** with the site, its currency and the date beside every figure.
 5. **Offer the next step**: product page media with `$product-listing-kit`, or an ad with `$product-video-ads` or `$ugc-video-ads` in the buyers' language, using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).
-6. **Report the charge** for the lookups only if the user asked about cost.
+6. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 
 ## Routes
 

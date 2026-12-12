@@ -19,7 +19,7 @@ Deliver a decision with its evidence: enter or not, which product, which keyword
 3. **Follow the route for the question**, choosing lookups from [Amazon lookups](references/amazon-lookups.md). Stop when the question is answered; a full market report is many calls.
 4. **Answer** in the layout below.
 5. **Offer the next step**: listing media with `$product-listing-kit`, or an ad with `$product-video-ads` using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).
-6. **Report the charge** for the lookups only if the user asked about cost.
+6. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 
 ## Routes
 

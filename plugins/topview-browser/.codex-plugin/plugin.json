@@ -1,6 +1,6 @@
 {
   "name": "topview-browser",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
   "author": {
     "name": "Topview"
@@ -24,8 +24,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Topview",
-    "shortDescription": "Make video ads, product photos and short dramas.",
-    "longDescription": "Say what you want to make. Topview plans it with you, shows you the script first, then produces it. Turn a product photo or product page into video ads, creator-style videos, several versions to test, product photos or a full set of listing images. Plan different ad directions, prepare a finished ad for each platform, and decide what to make next from your own ad results. Turn a script into a finished video of up to about 10 minutes, or a story into a short drama with consistent characters. Remake a video you like with your own product, or change one thing in footage you already have. Have a presenter from a photo speak a whole script, make music, songs, voice-overs and sound effects, copy a dance onto someone in a picture, sketch a layout on a whiteboard or plan a shot in 3D. Research products, shops, ads and creators with data from TikTok Shop, Amazon, Shopee and YouTube. Images and single clips are saved to a Board, longer videos are built on a Canvas you can edit yourself, and dramas are made in Drama Studio. Generation uses Topview credits.",
+    "shortDescription": "Video ads, photos and dramas",
+    "longDescription": "Say what you want to make. Topview plans it with you, shows you the script first, then produces it. Turn a product photo or product page into video ads, creator-style videos, several versions to test, product photos or a full set of listing images. Plan different ad directions, prepare a finished ad for each platform, and decide what to make next from your own ad results. Turn a script into a finished video of up to about 10 minutes, or a story into a short drama with consistent characters. Remake a video you like with your own product, or change one thing in footage you already have. Have a presenter from a photo speak a whole script, make music, songs, voice-overs and sound effects, copy a dance onto someone in a picture, sketch a layout on a whiteboard or plan a shot in 3D. Research products, shops, ads and creators with data from TikTok Shop, Amazon, Shopee and YouTube. Images and single clips are saved to a Board, longer videos are built on a Canvas you can edit yourself, and dramas are made in Drama Studio.",
     "developerName": "Topview",
     "category": "Productivity",
     "capabilities": [

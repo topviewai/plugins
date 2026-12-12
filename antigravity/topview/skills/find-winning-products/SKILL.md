@@ -31,7 +31,7 @@ Deliver a short, evidence-based decision: which product, on which marketplace, w
 5. **Check the leader on a second marketplace** only when it would change the decision. Compare direction, price and competition, not raw sales totals.
 6. **Recommend one** and a runner-up, with the reason, the main risk and the cheapest way to test. If the evidence is weak, say that none is proven.
 7. **Connect it to production.** Write the ad brief from the evidence, then offer to make the ad. On a yes, pass the brief to the matching ad skill so the user does not repeat anything.
-8. **Report the charge** for the lookups only if the user asked about cost.
+8. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 
 ## Answer layout
 

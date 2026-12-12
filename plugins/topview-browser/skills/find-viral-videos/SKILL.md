@@ -22,7 +22,7 @@ Deliver a few videos worth learning from, what they have in common, and a first 
 4. **Search once, then pick five to eight**, using the video and hashtag tables in [TikTok Shop lookups](references/tiktok-shop-lookups.md). Filter by category, and drop videos whose product does not fit. Prefer several creators and products over one hit. For a named competitor, find its shop first, then its videos, with the shop table. Check trend and viewers for the best three.
 5. **Explain the numbers, then the content**, with [video breakdown](references/video-breakdown.md). Give the links and ask the user to share the two or three they like best as files or notes, so the opening and script can be studied. For competitors add the competitor summary from the same reference.
 6. **Offer the next step**: `$ad-angles` to turn the findings into directions, `$ugc-video-ads` or `$product-video-ads` for a new script built on the pattern, `$ad-hook-variants` to test openings, or `$remake-video` when the user has the reference file and the right to use it.
-7. **Report the charge** for the lookups only if the user asked about cost.
+7. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 
 ## When the user continues
 

@@ -9,7 +9,7 @@ Generation and data lookups spend Topview credits, and the user always sees what
 - Before a paid image, video or audio generation, give the cost with the plan, in the same message as the request for a yes.
 - After data lookups, say what they cost when you report the results.
 - When the work is delivered, report what was actually charged (see "After").
-- The balance is too low for the work. Say so once, with the amount needed, the amount available and the gap, and offer a smaller scope. Never shrink the request silently, and never send the user to a purchase page.
+- The balance is too low for the work. Say so once, with the amount needed, the amount available and the gap, and offer a smaller scope. Never shrink the request without saying so, and never send the user to a purchase page.
 
 Keep it to the figures that matter: one cost line for the plan, not a price list. Price tiers and model comparisons are for when the user asks about cost, price or their balance, or set a budget.
 
