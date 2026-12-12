@@ -3,7 +3,7 @@
   "name": "topview",
   "displayName": "Topview",
   "description": "Make product video ads, creator-style videos, product photos, talking avatars, music and voice-overs, longer videos and short dramas, and research TikTok Shop, Amazon and Shopee.",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "logo": "./assets/topview-icon-padded.png",
   "suggestedPrompts": [
     "Make a 15-second TikTok ad from my product photo. Show me the script first.",
@@ -14,6 +14,7 @@
     "name": "Topview",
     "url": "https://www.topview.ai"
   },
+  "license": "MIT",
   "homepage": "https://www.topview.ai",
   "repository": "https://github.com/topviewai/plugins",
   "keywords": [

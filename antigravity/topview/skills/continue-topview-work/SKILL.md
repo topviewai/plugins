@@ -64,7 +64,7 @@ Free generations left are listed by `topview_get_mcp_free_quota`. Items with the
 
 ## Plugin version
 
-When the user asks whether the Topview plugin is up to date, or how to upgrade it, call `topview_check_plugin_update`. Never make up a version, a link or an install command.
+When the user asks whether the Topview plugin is up to date, call `topview_check_plugin_update` and tell them the installed version it reports. Never make up a version.
 
-- **It returns a download link and steps,** as for a plugin installed on the user's computer: pass them on word for word. After the user upgrades, call `topview_ack_plugin_update` with `action: "upgraded"`; if they decline, with `action: "dismissed"`.
-- **It says updates are handled elsewhere,** as in a web chat or for the browser edition of the plugin: the plugin is updated where it was installed, such as the app's plugin directory, and there is nothing to download. Say so in one sentence and do not call `topview_ack_plugin_update`.
+In Antigravity, Topview is installed and updated from the Antigravity plugin Marketplace. To get a newer version, the user updates Topview there. Do not give download links or installation steps from any other source.
+

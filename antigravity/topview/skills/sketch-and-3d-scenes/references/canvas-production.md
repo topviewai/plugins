@@ -126,7 +126,7 @@ Read the options for the type first, pass the item through `inputs`, and treat e
 
 Cropping changes the picture area, not the length.
 
-These are all task types of `submit_topview_canvas_generation_task`; never tell the user one is unsupported before the live options say so. Operations on a video (`video_upscale`, `video_depth`, `video_remove_watermark`, `extract_video_clip`, `capture_video_frame`) measure the clip first. If one fails with `SOURCE_NOT_READY` or `REFERENCE_MEDIA_UNAVAILABLE`, wait 8 to 10 seconds and retry with the same `commandId`; if it fails again, upload the file to the Canvas again and use the new card. `video_depth` takes clips up to 15 seconds on the free path and up to 60 seconds on paid accounts.
+These are all task types of `submit_topview_canvas_generation_task`; call one unsupported only after the live options leave it out. Operations on a video (`video_upscale`, `video_depth`, `video_remove_watermark`, `extract_video_clip`, `capture_video_frame`) measure the clip first. If one fails with `SOURCE_NOT_READY` or `REFERENCE_MEDIA_UNAVAILABLE`, wait 8 to 10 seconds and retry with the same `commandId`; if it fails again, upload the file to the Canvas again and use the new card. `video_depth` takes clips up to 15 seconds on the free path and up to 60 seconds on paid accounts.
 
 ## 5. Sound
 
