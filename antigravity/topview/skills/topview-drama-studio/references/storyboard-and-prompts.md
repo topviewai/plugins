@@ -29,6 +29,10 @@ Present the episode as a table for the user to confirm before writing anything i
   - Always: do not cut one scene into several 3–5 s fragments, because the joins between fragments feel unnatural.
 - Merge continuous interaction in the same scene into one beat. One beat may contain several lines of dialogue,
   several actions, even cuts inside the shot.
+- **Scripts written with this skill** carry `[cut]` lines (natural cut points, about every 12-15 s) and a scene map in
+  the handoff block. With `M` = 15, split a scene at its `[cut]` lines; with a longer `M`, merge the stretches between
+  cuts up to `M`. Never split inside a line or between a line and the reaction it causes. Keep the script's lines and
+  their order; plan beats around them instead of rewriting dialogue.
 - Target length → beat count: divide the target by the default beat length and round. For reference, with `M` = 15:
   30 s = 2–3 beats, 60 s = 4–5, 90 s = 6–7, 120 s = 8–9; with `M` = 30: 30 s = 1 beat, 60 s = 2–3, 90 s = 3–4,
   120 s = 4–5; with `M` = 45: 45 s = 1 beat, 60 s = 1–2, 90 s = 2–3, 120 s = 3. Keep the sum of beat durations within
@@ -46,8 +50,9 @@ Present the episode as a table for the user to confirm before writing anything i
    skip the causes: the conflict itself goes on screen. Self-check: if you delete beat 1, can viewers still follow from
    beat 2? If yes, beat 1 was unnecessary setup.
 2. In episode 1, the first 30 seconds (about 3 beats on a short-beat model, the first beat on a long-beat model) must make
-   viewers know **who the protagonist is, what predicament they are in, and what they want**. Deliver identity through a
-   caption or one line of dialogue.
+   viewers know **who the protagonist is, what predicament they are in, and what they want**. Deliver identity through
+   one line of dialogue or a visible status cue (a uniform, who bows to whom). Never through a caption or on-screen text:
+   video generation draws no text and post-production text is not available.
 3. Every 30–45 seconds of screen time (2–3 beats on a short-beat model, every 1–2 beats on a long-beat model) include
    a visual reversal or impact image; emotion never sinks to a trough; every beat advances the
    plot, with no pure setup beats.

@@ -122,7 +122,7 @@ function updateReference(item) {
   if (item?.poster) thumbnail.src = item.poster;
   else thumbnail.removeAttribute("src");
   setRatio(item?.ratio);
-  form.elements.duration.value = item?.duration ? Math.min(60, Math.max(5, Math.round(item.duration))) : 30;
+  // Keep the duration control. A template duration must not replace the submitted control value.
   syncDuration();
   resetFeedback();
   setNotice();
