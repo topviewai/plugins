@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.10",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.10/topview-plugin-1.1.10.plugin",
-  "sha256": "8b8c2f0fe0f85bced0006192035065257bb6b41dcc26fe227343c03b7f14c02f",
-  "sizeBytes": 592080,
-  "publishedAt": "2026-12-15T09:34:29Z",
-  "releaseNotes": "Topview Browser 1.1.10: Drama Studio writes the script with you when you only have an idea or a story, before production starts. Install the .plugin and connect topview-browser."
+  "version": "1.1.11",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.11/topview-plugin-1.1.11.plugin",
+  "sha256": "b93033aff0ba5687d22c43d99f59558da5c0edf373badc71f5d8f8230332513f",
+  "sizeBytes": 690165,
+  "publishedAt": "2026-12-16T11:28:11Z",
+  "releaseNotes": "Topview Browser 1.1.11: ad Skills write full timed scripts in chosen formats for 15 to 45 seconds, and video watermark removal can target one region. Install the .plugin and connect topview-browser."
 }
