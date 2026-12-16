@@ -11,12 +11,16 @@ Change the reason to stop, not only the wording. Pick different rows.
 | Comparison | Old and new way together | States the visible difference |
 | Curiosity | An unexpected use or detail | Opens a question that the body answers |
 | Challenge | A test about to start | Says what would count as failure |
-| Confession | Face close to camera | Admits a doubt, without invented history |
+| Confession | Face close to camera | Admits a habit or a mistake the viewer shares |
 | Reaction | A face before the cause is seen | Almost no words |
 
-For each opening write: type, exact line and speaker, first frame, action, sound, last frame, and one sentence on what it tests. Keep the length equal across versions, within the selected model's minimum.
+For each opening write: type, exact line and speaker, on-screen text, first frame, action, sound, last frame, and one sentence on what it tests. The spoken line, the on-screen text and the first frame each work on their own; one does not repeat another. Keep the length equal across versions, within the selected model's minimum.
 
-Reject an opening when the body does not answer it, when it needs a claim the user cannot support, or when two openings would attract the same person for the same reason.
+Reject an opening when the body does not answer it, when it needs a claim the user did not give, when two openings would attract the same person for the same reason, or when it starts with the brand name, a greeting or an "Introducing…" line.
+
+## Keep everything else the same
+
+Write the shared part once: presenter, product, place, light, voice. Repeat it word for word in every version's prompt, so only the one change differs. Make every version with the same model and shape. When checking, compare the versions side by side: if anything besides the planned change differs, such as the face, the light or the product, report it with that version, because the test can no longer say what caused the difference.
 
 ## Joining without trimming
 

@@ -6,6 +6,8 @@ description: Change an existing video, keeping shots and motion, or join clips. 
 
 Deliver the same video with only the named change, or the user's clips joined in the order they want. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "edit-existing-video"` at the top level of the tool arguments for usage statistics.
+
 ## Original video and replacements
 
 - Find the original video first: an attachment, a link or an existing Topview item, resolved through [media inputs](references/media-inputs.md). Its verified upload ID is `sourceVideoFileId` for Ad Remake or `videoFileId` for Video Recast.
@@ -47,12 +49,14 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 | One moment only | Clip edit between two times | Not direct: edit the whole clip, or use a copy on a Board |
 | Continue after the end | Extend | `video_edit` in `extend` mode |
 | New words, or the same words in another language, same speaker | Lip sync; write the translated line yourself and confirm it | Not available |
-| Burned-in subtitles, captions or a logo removed | Remove burned-in subtitles or a mark ([Board functions](references/board-functions.md)) | `video_remove_watermark` |
+| Burned-in subtitles, captions or a logo removed | Remove burned-in subtitles or a mark ([Board functions](references/board-functions.md)). To keep other subtitles, look at one frame and submit one box with `watermarkMode` `inside_region`, or `outside_region` to protect the subtitle area | `video_remove_watermark` |
 | An object removed | Clip edit, with a prompt naming the object | `video_edit` with a prompt naming the object |
 | Only one stretch kept (trim) | Not direct: bring it into a Canvas | Cut out a time range, where [Canvas production](references/canvas-production.md) says it is offered |
 | Music out, voices kept | Remove music | Not available |
 | Music or narration added under it | Not direct: make the track with `$music-and-voiceover`, then bring the video and the track into a Canvas | A `music` card on the same Canvas, then place it under the picture as [Canvas production](references/canvas-production.md) describes |
 | Higher resolution | Upscale | Upscale |
+
+**New words with lip sync.** Before quoting, look at the source: one face per shot, facing the camera, mouth not covered, no line running across a cut, no loud music under the voice. Say in the plan which of these fails. For another language, keep each translated line close to the original's length and keep the opening line at the opening. Say that on-screen text, burned-in subtitles, the logo and the end card stay in the original language. Name each file with its language, such as `A1 9x16 TikTok ES`.
 
 Board routes are in [Board functions](references/board-functions.md), and [Board production](references/board-production.md) covers submitting and lost responses. Canvas routes follow [Canvas production](references/canvas-production.md).
 

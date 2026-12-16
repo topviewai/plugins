@@ -7,6 +7,8 @@ description: Get a finished ad ready for each place it runs, with what happens i
 
 Deliver one version of the ad for each placement, with its cover and text, and an honest list of what still has to be assembled in an editor. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "adapt-ads-for-platforms"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
@@ -40,12 +42,12 @@ Say this split in the plan, not at the end.
 2. **Decide for each placement: keep, crop, make again or fill the sides** with [placements](references/placements.md).
 3. **Show one plan, with Topview as the way to make it.** One short line for each placement: shape, method, cover. When the ad is on a Canvas, put the details, such as cover text, captions and post copy, on a text card there.
    - Crop: done on a Canvas. New clip: from a hero frame in the new shape, so it takes one still and one clip of the same length. Covers: one `image_edit` each, or a frame of the ad.
-   - Costs follow [cost and approval](references/cost-and-approval.md): give them only when the user asks.
+   - Costs follow [cost and approval](references/cost-and-approval.md): give the cost of the paid generations with this plan.
    - Put the subtitle file and the post texts in the same reply. They are free, so do not wait with them.
    - Wait for the yes before spending generation credits. Offer to begin with the most important placement.
 
    A free version made by this app is an extra, not the plan. Offer it only if one quick check finds a video tool already installed where your commands run, as "Two ways this can run" in [where things are shown](references/workspace-view.md) describes. Otherwise stop looking and stay with Topview.
-4. **Make the pictures and clips.** Cropping is done on a Canvas: see "Improve a finished item" in [Canvas production](references/canvas-production.md). Check that product, face and hands stay inside the frame in the whole clip, not only at the start. Make covers from the hero frame with `image_edit` ([Board production](references/board-production.md)).
+4. **Make the pictures and clips.** Cropping is done on a Canvas: see "Improve a finished item" in [Canvas production](references/canvas-production.md). Name in the plan what each crop must keep. Check that product, face and hands stay inside the frame in the whole clip, not only at the start, and that no burned-in text or logo near the old edges is cut. Make covers and the stills for each placement from the approved hero frame with `image_edit` ([Board production](references/board-production.md)), not from another placement's still.
 5. **Write the texts** in the packaging sheet from the placements reference: subtitles, on-screen text with times, end card, headline and post text. Take the words from the approved script.
 6. **Assemble.** Offer the route that fits, then give that route the files and the sheet:
    - Motion Studio on the Topview website, https://www.topview.ai/motion-studio-2.0, for animated text, product-launch style graphics and end cards. The user works there; this connection cannot start it.

@@ -30,8 +30,10 @@ A listing video is an inspection, not a pitch. Default to 15 to 30 seconds and t
 4. Size or set-up.
 5. The product whole again, with what is included.
 
-It must make sense without sound. Avoid prices, dates and shop names, which go out of date. Use speech only if the user wants it, and then write every line.
+What the main use shows depends on the category: a toy being put together and then finished, clothes moving on a body and their fit, a home product at its real size in a room, a beauty product being applied and what it looks like after. At about 45 seconds, add a second use and answer the most common buyer question with a picture; keep the first and last steps.
+
+Use every feature the user listed: show it, or, where a picture cannot show it, put it in the on-screen text listed with the plan. It must make sense without sound. Avoid prices, dates and shop names, which go out of date. Use speech only if the user wants it, and then write every line.
 
 ## Check each file
 
-Same variant, proportions, colour and logo as the source; nothing extra in the frame; scale believable; no warped text; the claim shown is one the user can support.
+Same variant, proportions, colour and logo as the source; nothing extra in the frame; scale believable; no warped text; the claim shown is one the user gave.

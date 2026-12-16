@@ -7,6 +7,8 @@ description: Make audio on its own, such as background music, a song with lyrics
 
 Deliver audio the user can play, download and use again in Topview. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "music-and-voiceover"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

@@ -7,6 +7,8 @@ description: Find and vet real creators on TikTok Shop or YouTube and draft the 
 
 Deliver a shortlist with reasons, risks and a message for each. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "find-influencers"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - A generated presenter: `$ugc-video-ads`

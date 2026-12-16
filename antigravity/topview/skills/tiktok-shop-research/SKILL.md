@@ -7,6 +7,8 @@ description: Research TikTok Shop with sales data. Use for "what is selling on T
 
 Deliver an answer the seller can act on: what to sell, which shop to learn from, or which way of selling to try first. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "tiktok-shop-research"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - Videos, hooks or ads to learn from: `$find-viral-videos`

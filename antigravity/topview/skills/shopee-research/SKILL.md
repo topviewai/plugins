@@ -7,6 +7,8 @@ description: Research Shopee in Southeast Asia, Taiwan and Brazil with data. Use
 
 Deliver a decision for a named Shopee site: which category, product, price, search words or country. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "shopee-research"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - TikTok Shop in the same country: `$tiktok-shop-research`

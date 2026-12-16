@@ -7,6 +7,8 @@ description: Make a new video modelled on one you have, shot fresh with your own
 
 Deliver a newly generated video that follows what made the reference work. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "remake-video"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
@@ -32,7 +34,7 @@ Several openings on one ad belong to `$ad-hook-variants`. No reference chosen ye
 4. **Write the new version** in full, with every spoken line, and beside it what is kept and what is replaced.
 5. **Put the shot plan on the Canvas, and give the outline in the reply** ([cost and approval](references/cost-and-approval.md)): length and number of shots. Include the reference video in the estimate, because it can change the price.
 6. **Produce on a Canvas** with [Canvas production](references/canvas-production.md); see [module routing](references/module-routing.md). Closeness and breakdown covers which reference each clip uses.
-7. **Check** against the kept and replaced lists, then deliver.
+7. **Check** against the kept and replaced lists, then deliver. Look for anything left over from the source: its brand, logo or packaging, and platform elements such as a username or a progress bar. Check that the number of people is as planned.
 
 ## Do not
 

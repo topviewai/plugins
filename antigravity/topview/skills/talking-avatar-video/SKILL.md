@@ -7,6 +7,8 @@ description: Make a talking-avatar video, where one presenter from a photo speak
 
 Deliver one presenter who speaks the user's whole script with matching lips and one steady voice. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "talking-avatar-video"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
@@ -29,19 +31,19 @@ An avatar video needs no Board or Canvas; [module routing](references/module-rou
 | Item | Where it comes from |
 |-|-|
 | Presenter | A sharp photo of one person facing the camera, head and shoulders, mouth visible. From the user, or designed as a picture with `portal_design_avatar` ([Board functions](references/board-functions.md)) and approved before use |
-| Script | The user's text, kept word for word. From notes or an article, write it and get it approved. About 150 English words make one minute |
+| Script | The user's text, kept word for word. From notes or an article, write it and get it approved: for the ear, in short sentences with one idea each and the main point early. About 150 English words make one minute |
 | Voice | A voice from `topview_list_voices`, narrowed by `language`, gender and accent; or the user's own recording of the whole script; or the user's voice cloned with `topview_clone_voice` from a clean recording of at least several sentences |
 | Captions | Optional. A style from `topview_list_captions` |
 
 ## Steps
 
-1. **Collect** the photo, the script, its language and the voice. Ask only for what is missing. Suggest two or three voices that fit the language and the presenter, with their descriptions.
+1. **Collect** the photo, the script, its language and the voice. Ask only for what is missing. Look at the photo: it carries the whole video. It works best with the face sharp and evenly lit, nothing in front of it, the mouth closed and the shoulders in frame. A small face in a wide shot, sunglasses, a hand near the mouth, a strong filter or hard light from behind will show in the result; say so in one line of the plan, and go on unless the user offers a better photo. Suggest two or three voices that fit the language and the presenter, with their descriptions.
 2. **Upload the files** that the task needs, as "Files for an avatar video" below describes: the photo, and the recording if the user speaks the script themselves.
 3. **Estimate** with `topview_estimate_task_credits`: `taskType: "avatar_video"`, the `mode`, and `characterCount` of the script, or `duration` in seconds of the recording. When the user chose a Board, also pass its `boardId` for `avatar5`, which can lower the price. `offPeak` applies only to `avatar4` and `avatar4Fast`; offer it only when the user asked about cost and the estimate shows a saving.
 4. **Show one plan** ([cost and approval](references/cost-and-approval.md)): the presenter picture, the voice, the length, captions, and `avatar5` as the recommended mode. Wait for the yes.
-5. **Submit** `topview_avatar_video` with `templateImageFileId`, `mode`, and either `scriptMode: "text"` with `ttsText` and `voiceId`, or `scriptMode: "audio"` with `audioFileId`. Add `captionId` when chosen. `customMotion`, up to 600 characters, sets expression and gestures, for example "calm and friendly, small hand gestures, nods at key points".
+5. **Submit** `topview_avatar_video` with `templateImageFileId`, `mode`, and either `scriptMode: "text"` with `ttsText` and `voiceId`, or `scriptMode: "audio"` with `audioFileId`. Add `captionId` when chosen. `customMotion`, up to 600 characters, sets expression and gestures. Say what the presenter does and keep it small, for example "calm and friendly, looks into the camera, small hand gestures, nods at key points".
 6. **Follow it** with `topview_query_task`, `taskType: "avatar_video"` and the `taskId`, waiting as [where things are shown](references/workspace-view.md) describes for where this conversation runs. Submitted is not finished.
-7. **Deliver** the video link and its length. A video address is not a picture: give it as a link. To join it with other scenes, bring the file into that video's Canvas as [media inputs](references/media-inputs.md) describes.
+7. **Check and deliver.** Where this app can play the video, listen first to the brand name, other names, numbers and units, and watch the mouth at the start and at the end. Say what you checked and what you could not. Then give the video link and its length. A video address is not a picture: give it as a link. To join it with other scenes, bring the file into that video's Canvas as [media inputs](references/media-inputs.md) describes.
 
 ## Files for an avatar video
 

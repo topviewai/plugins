@@ -9,7 +9,7 @@ Use this for still images, image edits and any video that one generation can cov
 ## Steps
 
 1. **Read the live options.** `topview_get_generation_config` with the media `type` and exact `taskType`. Use `submitModel` exactly as returned, fill every field in `requiredSubmitFields`, and choose only from `submitParameterOptions`. With no user preference, take `modelSelectionPolicy.preferredSubmitModel`. If the model the user named is not offered, say so and propose the nearest; never switch silently.
-2. **Resolve references** with `media-inputs.md`. A product video starts from the real product photo, so it is an `image_to_video` or `image_edit` job, never a text-only one.
+2. **Resolve references** with `media-inputs.md`. A product video starts from the real product photo, so it is an `image_to_video` or `image_edit` job, never a text-only one. Write a video prompt for the selected model with `video-prompt-notes.md`.
 3. **Show the plan and get the yes** (`cost-and-approval.md`). Once the user agrees and the references are in Topview, call `topview_quote_creation` once for that choice. While a reference is missing, keep planning and ask for the file; a quote without it is refused.
    - If the user named a Board, find it with `topview_list_boards` and say its name in the plan. Only its owner and editors can generate there.
    - Pass images in order as `inputImages: [{ boardOutputId }]`. For a start-and-end-frame model set `imageMode` to `startEndFrame`, first frame first.

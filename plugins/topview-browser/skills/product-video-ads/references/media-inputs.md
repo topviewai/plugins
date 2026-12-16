@@ -69,3 +69,6 @@ Upload the result with the sequence above; a local path is never a reference. Sa
 ## Reference duties
 
 Give each reference one job: product identity, face, outfit, place, or motion. Keep the original product photo attached to every step where the product is visible, not only the first. If a needed reference fails to load, stop and say so; do not continue from text alone.
+
+- With several products or variants, one generation shows one of them, with only that one's photos attached.
+- If a product or person photo is smaller than the output, or carries a heavy filter, say in one line of the plan that the result will show it too. Go on with it unless the user offers a better one.

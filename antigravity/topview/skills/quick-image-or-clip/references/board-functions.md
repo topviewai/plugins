@@ -50,7 +50,7 @@ Pass media as `inputImages`, `inputVideos` or `inputAudios` entries with `boardO
 | New speech with matching lips | `video_lip_sync` | `portal_lip_sync_video` | `ttsText` and a `voiceId` from `topview_list_voices`, or one Board audio |
 | Higher resolution or frame rate | `video_upscale` | `portal_upscale_video` | `model`, `resolution`, optional `frameRate` |
 | Remove the music, keep the voices | `video_remove_bgm` | `portal_remove_video_bgm` | The video |
-| Remove burned-in subtitles or a mark | `video_remove_watermark` | `portal_remove_video_watermark` | The video |
+| Remove burned-in subtitles or a mark | `video_remove_watermark` | `portal_remove_video_watermark` | The video. Optional `region` (one 0-1 box) and `watermarkMode`: omit both for a full-frame clear that can remove subtitles too; `inside_region` clears only that box; `outside_region` keeps that box |
 | Its voice, its background track or its whole sound as audio | `video_separate_audio` | `portal_separate_video_audio` | The video, `separationMode` of `vocals`, `background` or `audio_track` |
 | A depth-map video, for compositing or 3D work | `video_depth` | `portal_extract_video_depth` | The video, optional `keepAudio` |
 

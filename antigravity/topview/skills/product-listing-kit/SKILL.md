@@ -7,6 +7,8 @@ description: Build the images and video for a product page on Amazon, Shopify, T
 
 Deliver media that helps a shopper judge the exact item: what it is, how big it is, how it works, what is included. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "product-listing-kit"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

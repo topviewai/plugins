@@ -7,6 +7,8 @@ description: Turn a plain product photo into studio, lifestyle or on-model shots
 
 Deliver new photos of the user's real product in better or different settings. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "product-photos"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

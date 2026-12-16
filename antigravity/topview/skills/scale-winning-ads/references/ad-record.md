@@ -4,7 +4,7 @@ Ads are planned, made, run and judged on different days, often in different conv
 
 ## Names
 
-A letter for the direction, a number for the version, then what differs: `A1 - problem opening`, `A2 - result first`, `B1 - comparison`. Add the placement to a packaged file: `A1 9x16 TikTok`. Use the same name for the file or timeline, and suggest it as the ad name in the ad account, so that the numbers can be matched later.
+A letter for the direction, a number for the version, then what differs: `A1 - problem opening`, `A2 - result first`, `B1 - comparison`. Add the placement to a packaged file: `A1 9x16 TikTok`, and the language when there are several: `A1 9x16 TikTok ES`. Use the same name for the file or timeline, and suggest it as the ad name in the ad account, so that the numbers can be matched later.
 
 If the user already has a naming system, use theirs.
 

@@ -7,6 +7,8 @@ description: Research Amazon markets, products, keywords and reviews with data. 
 
 Deliver a decision with its evidence: enter or not, which product, which keywords, or what to fix in the listing. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "amazon-research"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - Making listing images or video: `$product-listing-kit`

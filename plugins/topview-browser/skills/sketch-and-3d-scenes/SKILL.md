@@ -7,6 +7,8 @@ description: Plan pictures and shots visually on a Topview Canvas. Draw notes, b
 
 Help the user plan a picture or a shot with the Canvas whiteboard and 3D tools, then use what comes out as a reference for images and video. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "sketch-and-3d-scenes"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

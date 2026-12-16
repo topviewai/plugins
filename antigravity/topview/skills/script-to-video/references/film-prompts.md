@@ -33,7 +33,32 @@ Visual style direction: the parts of the style line that can be seen in this sce
 ```
 
 - Name every returning person, place and object in each scene where it is visible, with the code the tools returned. A name in the text is not enough: attach the same item as an input.
+- Write what the camera would record. A feeling becomes what the body does and where the light sits: "she reads the message twice, then turns the phone face down on the table", not "she is heartbroken". Words that only praise the picture, such as "epic" or "stunning", give the model nothing to draw.
+- Say where each person stands or sits, what the hands do and what lies between the people. Give a speaker something to do while talking, and write the delivery next to the line, not inside it.
+- Start a scene in the middle of the action, not on someone arriving or getting ready.
 - Give one scene two to five real changes if the length allows. More changes are not a reason for more scenes.
-- Describe the camera by its effect, such as "closer as she decides". Use shot lists, lenses and timings only when the user asks for them or the script already has them, and then keep their order.
+- Describe the camera by its effect, such as "closer as she decides". Use shot lists, lenses and timings only when the user asks for them or the script already has them, and then keep their order. When a scene has several shots, give each its own block with its framing, one camera move and one event, and name the cut between them. Seedance 2.0 follows numbered shots but not written seconds: on that model, number the blocks and leave the seconds out. A scene longer than about 15 seconds in one generation always gets a full timeline with seconds, as `long-clips.md` describes.
+- In 9:16, place two people one behind the other, over the shoulder, with the faces in the upper third. Show a large place by height, such as a low angle or a doorway, not by width.
+- Name the sounds of the place and of the action, and for a quiet moment one close sound, such as a breath or a pen click.
 - Leave music out of the clips, so that one track can be added to the whole video later.
 - If the model accepts fewer references than the scene needs, split at a real change in the story, or ask which element matters most. Do not drop one silently.
+
+## From a feeling to a picture
+
+Use a row when the script names the feeling of a scene and neither the script nor the user has set the look. Write the choices into the scene text; do not write the feeling.
+
+| The scene should feel | Framing | Camera | Light | Sound |
+|-|-|-|-|-|
+| Tense | Closer with each beat | A slow move in, or still and waiting | One hard light from the side, deep shadow | A quiet room and one small repeating sound |
+| Joyful | Medium, people together in the frame | Moves with them | Soft, bright, warm | A lively room |
+| Sad or alone | Wide, the person small, empty space around | Still, or a slow move away | Soft, low contrast, cool | Thin and distant |
+| Close, tender | Faces close, background soft | A slow drift | Window or evening light from behind | Breath and small sounds |
+| Funny | Wide enough to see the whole body | Still | Bright and even | Silence after the line |
+| Awe | Very wide, the person small against the place | A slow rise or move in | From behind, through haze | The place, then quiet |
+| Triumph | From below, medium to close | A move in or a rise | Strong, from behind | Quiet, then one clear sound |
+
+Across a scene, keep one long hold for its key moment, and cut the rest as soon as the action or the line has landed.
+
+## Read it once more before a paid step
+
+Read the scene text as someone who has seen nothing else. Who is where in the first picture, and looking at what? Where does the light come from? What is the last picture? Can any sentence be read two ways? The model fills every gap itself, and seldom the way the user pictured it.

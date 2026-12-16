@@ -1,6 +1,6 @@
 # Making multi-clip videos on a Canvas
 
-Use this for videos of about 30 seconds to 10 minutes, for joined clips, and for work that starts from a reference video. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
+Use this for videos longer than one generation, up to 10 minutes, for joined clips, and for work that starts from a reference video. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
 
 ## 1. Plan first, free of charge
 
@@ -24,9 +24,11 @@ The call needs a Canvas. For an existing project find it with `list_topview_canv
 
 Let `max` and `min` be the selected model's output limits.
 
-- Within `max` and one continuous place: one clip. Several beats or camera angles are not a reason to split.
+- Within `max` and one continuous place: one clip. Several beats or camera angles are not a reason to split. `max` differs by model: 15 seconds on some, 30 or 45 on others.
+- A clip longer than about 15 seconds follows `long-clips.md`: what one long generation can hold, how to write its timeline, and how to check it.
 - Longer: use the fewest clips, balanced, with no short tail. With a 15-second limit, 16 seconds is 8 + 8, not 15 + 1.
 - Also split at a real change of place or time, or where a part must be swappable.
+- Split spoken words only between whole sentences. Read the clip cards in order before the first paid step: their lines together must match the Script card word for word, with nothing missing or said twice.
 - The limit for a reference video going in is not the limit for footage coming out.
 
 ## 2. Plan, then one test
@@ -70,11 +72,18 @@ If a reference the work depends on cannot be attached, because it is not stored 
 ## 4. Approve the look, then generate
 
 1. Make one main keyframe. Check it against the brief and show the picture itself. If no card appeared, embed it in the reply as a Markdown image, not a text link.
-2. Derive the other keyframes from the approved one, with the original product or character reference attached as well.
+2. Derive the other keyframes from the approved one, with the original product or character reference attached as well. Describe what has to look the same in every clip, such as the outfit, the place and the direction of the light, in the same words each time. Before a derived keyframe is used, put it next to the approved one: the same face, the same label, light from the same side. If one has drifted, make it again from the approved frame, not from the drifted one.
 3. For repeated cast, places or objects, create one `create_topview_canvas_asset_node` each and generate its image into the card with `parentId`. Then create `create_topview_canvas_scene_node` cards that refer to them (a planned scene `duration` must be whole seconds within `sceneDuration.min`…`sceneDuration.max` from `get_topview_canvas_generation_capabilities`), and generate each clip with that scene's `sceneNodeId`.
    - A storyboard picture is made only when the user asks for one. Once the people and places of a scene have pictures, generate it from the scene card with `portal_canvas_generate_scene_storyboard`; with the single submit tool that is `taskType` `storyboard_to_video`, `generationKind` `scene_storyboard` and the `sceneNodeId`, without a prompt or inputs. It can then be the start frame of that scene's clip.
-4. Submit with the tool from the table above: `canvasId`, `capabilityVersion`, `model`, `prompt`, `parameters`, `inputs` and a new `commandId`. Place top-level results with `layout` at free coordinates read from `get_topview_canvas_state`; leave `layout` out when using `parentId` or `sceneNodeId`.
+4. Write each prompt for the selected model with `video-prompt-notes.md`, then submit with the tool from the table above: `canvasId`, `capabilityVersion`, `model`, `prompt`, `parameters`, `inputs` and a new `commandId`. Place top-level results with `layout` at free coordinates read from `get_topview_canvas_state`; leave `layout` out when using `parentId` or `sceneNodeId`.
 5. Follow progress with `get_topview_canvas_node_details` for the new cards until each reports success or failure. It only reads, so the user is not asked to confirm each check. Wait as `workspace-view.md` describes for where this conversation runs. Follow several clips together. Use `refresh_topview_canvas_generation_task` only if the card has shown no change for several minutes. Submitted is not finished.
+
+### Clips that join
+
+- Every prompt stands alone. The model has not seen the clip before, so "same as before" or "continues from the last shot" means nothing to it: name the person, the place and the light again.
+- Carry the state across the join: what is in which hand, what is open or closed, wet or dry, and the side the light comes from.
+- Two clips of the same subject in a row differ clearly in shot size or angle, so the join reads as a cut and not as a jump. A person who leaves the frame on the right enters the next clip from the left.
+- Start each clip in the middle of the action, and name the picture it ends on.
 
 If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once, after changing the cause and with approval. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
 
@@ -90,12 +99,7 @@ Use these only when the selected model is Seedance 2.5.
 
 The mode stays the same for every retry and every part of a split. "The next part" or "continue with part 2" is not `extend` when that part has its own footage to change. If the entry does not advertise the setting, leave it out: a new clip can go ahead, but an edit or an extension cannot. Offer a model that has the setting and switch only with the user's agreement; otherwise say which part cannot be made. Never send a paid task to find out what is accepted.
 
-**Prompts.** Never apply these to a prompt the user called final.
-
-- Write each spoken line in braces, `{Throw it in your bag.}`, music cues in parentheses, `(soft piano)`, and on-screen subtitle text in 【corner brackets】. Describe ambience and sound effects in plain words.
-- Describe the action in stages. Use seconds only when the user gave timings.
-- Add no quality phrases, negative prompts, or "no subtitles" or "no watermark" lines the user did not ask for.
-- For `extend`, describe the last moment of the source, what happens next and the closing picture. Every person and object appears once across the join. The length is the new footage only.
+**Prompts.** Write them with `video-prompt-notes.md`. For `extend`, also describe the last moment of the source, what happens next and the closing picture. Every person and object appears once across the join. The length is the new footage only.
 
 ### Notes for Topview T1
 
@@ -119,7 +123,7 @@ Read the options for the type first, pass the item through `inputs`, and treat e
 | Another facial expression, same person | `expression_adjust` | `portal_canvas_adjust_expression` |
 | A still split into a background and separate layers, each its own card | `layer_separation` | `portal_canvas_separate_image_layers` |
 | Another frame shape for a clip | `crop_video` | `portal_canvas_crop_video` |
-| Burned-in subtitles, captions or a logo removed from a clip | `video_remove_watermark` | Only where this connection lists one, or the live options return the type |
+| Burned-in subtitles, captions or a logo removed from a clip | `video_remove_watermark` | `portal_canvas_remove_video_watermark`. `parameters.mode` is `auto`, `inside_region` or `outside_region`; the last two also need `regionX`, `regionY`, `regionWidth` and `regionHeight` (0-1 of the frame). `auto` clears the whole frame and can remove subtitles. Use `inside_region` around a mark to keep other subtitles, or `outside_region` to keep the boxed area |
 | A time range of a clip, or one frame as a still | `extract_video_clip`, `capture_video_frame` | Only where this connection lists one, or the live options return the type |
 | A depth-map video, for compositing or 3D work | `video_depth` | Only where this connection lists one, or the live options return the type |
 | Vocals and background sound of a clip as separate tracks | `audio_separation` | Only where this connection lists one, or the live options return the type |
@@ -131,8 +135,9 @@ These are all task types of `submit_topview_canvas_generation_task`; call one un
 ## 5. Sound
 
 - **Speech and sound inside a shot** come from the video model. Where `nativeAudio` is offered, turn it on for speaking shots, put the exact line in that clip's prompt, and say who speaks.
-- **A speaker across several clips** can drift. Keep one voice description word for word in every clip. If a clean voice sample is already on the Canvas and the model accepts `reference_audio`, attach it to each speaking clip. Without one, take 2 to 5 seconds of the first approved speaking clip in which only that person talks, as `media-inputs.md` describes under "Preparing a file"; if the voices overlap, do not cut a sample.
-- **One narrator across the whole video** is a separate track. `topview_list_voices` and `topview_generate_voice` make it as one file; `topview_query_task` with `shortenUrls: false` returns the address that `create_topview_canvas_media_node` can add to the Canvas. Offer this, or voice-over written into each clip, and state the trade-off.
+- **Music inside clips.** Music made by the video model changes at every cut. For clips that will be joined, describe each clip's sound (the voice, the room, the action) and end that line with "no music"; one track goes over the whole video.
+- **A speaker across several clips** can drift. Keep one voice description word for word in every clip, naming age, gender, accent, pace and energy. If a clean voice sample is already on the Canvas and the model accepts `reference_audio`, attach it to each speaking clip. Without one, take 2 to 5 seconds of the first approved speaking clip in which only that person talks, as `media-inputs.md` describes under "Preparing a file"; if the voices overlap, do not cut a sample.
+- **One narrator across the whole video** is a separate track. `topview_list_voices` and `topview_generate_voice` make it as one file; `topview_query_task` with `shortenUrls: false` returns the address that `create_topview_canvas_media_node` can add to the Canvas. Offer this, or voice-over written into each clip, and state the trade-off. With a separate narration, the picture follows the voice: once the narration exists, read its real length and set the clip lengths from it, rather than fitting the narration to clips already made.
 - **Music or narration under the picture:** plan for the user to place it in the Canvas web editor, where the level can be set too. After the clips are on the timeline you may try one `append_clip` with an `audioTrackId`; it is free. Keep it only if the timeline read back shows it. Do not promise it beforehand.
 - `voice_design` creates a sample of a new voice. It does not read a script.
 

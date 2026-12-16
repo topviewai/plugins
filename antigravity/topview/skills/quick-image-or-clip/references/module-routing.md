@@ -6,10 +6,10 @@ Pick the module from the deliverable, then tell the user in one plain sentence (
 
 1. **The user named a module.** Use it. Only if it cannot produce the deliverable, say why in one sentence and offer the nearest module that can.
 2. **It is drama → Drama Studio, at any length.** Drama means scripted fiction carried by recurring characters: a short drama, micro-drama, vertical drama, web series, an episode, or a novel or script adapted into episodes. A 20-second teaser for that series is still drama.
-3. **It is simple → Board.** Still images, image edits, one video clip that a single generation can cover, or one change to one finished video that is on a Board, such as new speech, a changed moment, a longer ending or a higher resolution. Read the longest clip from the selected model's live options; do not assume it.
+3. **It is simple → Board.** Still images, image edits, one video clip that a single generation can cover, or one change to one finished video that is on a Board, such as new speech, a changed moment, a longer ending or a higher resolution. Read the longest clip from the selected model's live options; do not assume it. It is 15 seconds on some models and 30 or 45 on others. When the video is one continuous scene that the selected model cannot cover and another offered model can, offer that model in the plan: one generation has nothing to join.
 4. **It needs production → Canvas.** Any of:
-   - a finished length of about 30 seconds to 10 minutes;
-   - several clips joined into one video, even when the total is under 30 seconds;
+   - a finished length that no single generation covers, up to 10 minutes;
+   - several clips joined into one video, however short the total;
    - a new video that follows a reference video;
    - a change to footage that is already on a Canvas;
    - the same people, places or products reused across several scenes.
@@ -21,7 +21,7 @@ Pick the module from the deliverable, then tell the user in one plain sentence (
 |-|-|-|
 | One ad for one product | Board if one generation covers it, otherwise Canvas | An ad follows the same rules as any other video |
 | A short ad, and the only product source is a web page | Canvas | A product card can bring the page's details and photos into the Canvas |
-| A clip of about 30 seconds | Board if one selected model covers it in one generation, otherwise Canvas | One generation is simpler and has nothing to join |
+| A clip of 30 to 45 seconds in one place | Board if one selected model covers it in one generation, otherwise Canvas | One generation is simpler and has nothing to join |
 | 20 seconds, but the chosen model stops at 15 | Canvas | Two clips must be joined |
 | Four ad openings on one shared body | Canvas | Clips are joined and the body is reused |
 | Several ad directions | Each ad by its own length: Board or Canvas | Directions share no clips |

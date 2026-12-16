@@ -20,9 +20,10 @@ Read the script aloud in your head: about 130 to 150 English words per minute of
 | # | Seconds | Place | Who and what | Action and camera | Exact words, speaker, tone | Sound | Must match |
 |-|-|-|-|-|-|-|-|
 
-- Keep one continuous moment as one scene, even with several camera angles.
+- Keep one continuous moment as one scene, even with several camera angles. One scene is one generation up to the selected model's longest clip, which is 15 seconds on some models and 30 or 45 on others; `long-clips.md` says what such a scene can hold. Do not cut a continuous scene into short pieces, and do not stretch a short one.
 - Start a new scene when the place or time changes.
 - "Must match" carries clothes, props, weather, light and position to the next scene.
+- Open in the middle of something: a line from a conversation already under way, a close detail not yet explained, a face reacting to something outside the frame, or the end first. A title, an empty landscape or a flat medium shot of someone standing is a weak first picture.
 - Every paragraph of a final script appears in at least one row. Check this before showing the plan.
 
 ## Recurring elements

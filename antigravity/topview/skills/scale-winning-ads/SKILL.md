@@ -7,6 +7,8 @@ description: Read the results of ads you have already run and decide what to mak
 
 Deliver a clear reading of the numbers, a decision for each ad, and a small plan for the next round. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "scale-winning-ads"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - Nothing has run yet: `$ad-angles` for directions, `$ad-hook-variants` for versions
@@ -15,11 +17,11 @@ Deliver a clear reading of the numbers, a decision for each ad, and a small plan
 
 ## Steps
 
-1. **Get the numbers.** Topview cannot read an ad account. Ask for an export, a table or screenshots with one line for each ad: platform, dates, spend, impressions, three-second views, longer views, clicks, purchases and their value. Work with what is there and name what is missing. Keep organic posts, paid ads and live selling apart; their numbers are not comparable.
-2. **Match each line to its ad** with the [ad record](references/ad-record.md). If the names do not match, ask; never guess which video a line belongs to. Look at the ads themselves when they are available.
+1. **Get the numbers.** Topview cannot read an ad account. Ask for an export, a table or screenshots with one line for each ad: platform, dates, spend, impressions, three-second views, longer views, clicks, purchases and their value. In the same request, ask for these too if the export has them: frequency or reach, cost per thousand impressions, launch date, rows per day or week, and views at 25, 50, 75 and 100%. Work with what is there and name what is missing. Keep organic posts, paid ads and live selling apart; their numbers are not comparable.
+2. **Match each line to its ad** with the [ad record](references/ad-record.md). If the names do not match, ask; never guess which video a line belongs to. Look at the ads themselves when they are available. Describe an ad's opening, proof and offer only from the video, the record or the script; without them, write "not seen". If the record holds an earlier round, mark each of its versions first: won, lost, too early or unclear, by the figure that was to decide it, with one line on what it taught, losers included.
 3. **Check that the comparison is fair**, then read it, with [reading results](references/reading-results.md).
 4. **Decide for each ad:** grow, fix, stop or undecided, with the one number that decided it. "Undecided" is a normal answer after a week.
-5. **Plan the next round.** Default: three new versions of the winner, each changing one thing, and one new direction. If there is no winner, fix the weakest step of the most promising ad. If the user wants a schedule, add a short test calendar: ad, what changes, launch date, the date to read the results, and who does it.
+5. **Plan the next round.** Default: three new versions of the winner, each changing one thing, and one new direction. If nothing can be read yet, the next step is to keep the ads running and come back with a new export on a named date; say how much more data is needed, and do not make new versions only to have a plan. If the numbers are enough and every ad is weak, fix the weakest step of the most promising ad. If the user wants a schedule, add a short test calendar: ad, what changes, launch date, the date to read the results, and who does it.
 6. **Show the plan** ([cost and approval](references/cost-and-approval.md)) and hand each item to the skill that makes it:
 
 | Change | Skill |

@@ -22,6 +22,8 @@ writing (with your own ability, no tool needed). **Drama Studio tools** do image
 storage and export, and they spend the user's credits. The user can edit the same project in the web app at any
 time; the web app and your tools read and write the same data.
 
+When calling any Topview tool during this skill, include `topviewSkill: "topview-drama-studio"` at the top level of the tool arguments for usage statistics.
+
 ## Open an existing Drama Studio workspace
 
 Start with `list_topview_drama_workspace_projects`. The list supports pagination, title search and an optional studio version. Use the exact project ID when the user supplies a project link. For ambiguous titles, show the matching projects and ask which one to open. Preserve the selected project and episode across follow-ups.

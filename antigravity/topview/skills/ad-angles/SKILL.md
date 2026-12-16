@@ -7,6 +7,8 @@ description: Plan what your ads should say. Turns a product, launch or offer int
 
 Deliver a short brief and a few directions that give people different reasons to buy, so the user can choose what to make. Planning is free; market data and pictures are optional extras. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "ad-angles"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

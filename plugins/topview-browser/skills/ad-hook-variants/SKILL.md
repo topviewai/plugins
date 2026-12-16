@@ -7,6 +7,8 @@ description: Make several versions of one ad for testing; usually the opening ch
 
 Deliver a small test set in which one thing changes, so the result tells the user what made the difference. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "ad-hook-variants"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
@@ -45,7 +47,7 @@ Recommend the opening first: it usually decides whether people stay, and it cost
 5. **Produce**, one version first. Show it, then ask for the rest. [Module routing](references/module-routing.md) explains the choice:
    - Openings, or anything joined: [Canvas production](references/canvas-production.md), then assemble each version on its own timeline as in the hook set reference.
    - Versions that are each one complete clip: [Board production](references/board-production.md).
-6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet.
+6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet with one line on what a win by each version would tell the user.
 
 ## First reply
 
@@ -58,7 +60,7 @@ Always these four parts, also when the user only asks for "two more openings":
 
 ## Test sheet
 
-| Version | What changes | What it tests | Exact first line | File |
-|-|-|-|-|-|
+| Version | What changes | What it tests | Exact first line | Decided by | File |
+|-|-|-|-|-|-|
 
-Suggest comparing three-second view rate for the opening, then click or purchase rate for the whole ad, at equal budget and audience. Do not predict a winner or promise results. When the numbers are in, `$scale-winning-ads` reads them.
+Fill "Decided by" before the ads run: three-second view rate for an opening, hold rate for a new middle, click rate for a new close, then purchase rate for the whole ad. Compare at equal budget and audience. Versions placed in one ad set do not get equal spend; for a fair comparison give each version its own ad set with the same budget, or use the platform's own A/B test. Do not predict a winner or promise results. When the numbers are in, `$scale-winning-ads` reads them.

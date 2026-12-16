@@ -45,7 +45,11 @@ and the cost, or an estimate, and waits for your approval before paid work.
 ## Data and privacy
 
 The plugin sends only the requests you make through Topview tools to
-`https://mcp-browser.topview.ai` over OAuth. Canvas links open the normal
-Topview website and never carry OAuth tokens or cookies.
+`https://mcp-browser.topview.ai` over OAuth. When a Topview Skill invokes a
+Topview tool, the tool call may include the optional `topviewSkill` name so
+Topview can record skill and feature usage statistics for your Topview account
+(skill name, tool operation, outcome, client, and plugin version; never prompts,
+tool inputs, or outputs). Canvas links open the normal Topview website and never
+carry OAuth tokens or cookies.
 
 Product home and support: https://www.topview.ai/home

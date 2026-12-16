@@ -7,6 +7,8 @@ description: Find earlier Topview images, videos and projects, check whether the
 
 Deliver the exact item the user means and the next action on it, without paying for it again. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "continue-topview-work"` at the top level of the tool arguments for usage statistics.
+
 ## Keep the conversation short
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):

@@ -7,6 +7,8 @@ description: Find products worth selling when no marketplace is chosen, or compa
 
 Deliver a short, evidence-based decision: which product, on which marketplace, what could go wrong, and the first ad to make. What the user asks for outranks the defaults in this skill.
 
+When calling any Topview tool during this skill, include `topviewSkill: "find-winning-products"` at the top level of the tool arguments for usage statistics.
+
 ## Send elsewhere
 
 - One marketplace named: `$tiktok-shop-research`, `$amazon-research` or `$shopee-research`
