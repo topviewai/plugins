@@ -40,10 +40,12 @@ The length decides how many beats the ad has. It does not change how fast people
 
 | Length | Beats | Proof | A usual timing, in seconds |
 |-|-|-|-|
+| 10 seconds or less | The proof is the opening; a closing picture of the product | One | 0–6, 6–8 |
 | About 15 seconds | Opening; one reason, shown with its proof; close | One | 0–3, 3–12, 12–15 |
 | About 30 seconds | Opening; the problem or the usual way; the product doing its one thing; the proof; close | One, shown fully. A second kind of proof or the answered doubt may follow it | 0–3, 3–8, 8–20, 20–26, 26–30 |
 | About 45 seconds | As at 30 seconds, with a second proof or the answered doubt as a beat of its own | Two | 0–3, 3–10, 10–25, 25–38, 38–45 |
 
+- A clip of 5 to 10 seconds still needs both ends planned: something is already happening in the first frame, and it ends on a picture chosen beforehand. Do not add a spoken set-up.
 - One message at 15 seconds. A longer ad goes deeper into the same message: more of the demonstration, a second proof, the doubt answered. It does not add selling points.
 - The opening stays within 3 seconds and the close within about 5 at every length. A 45-second ad with an offer may close in 7.
 - The product is seen within the first 3 seconds at every length, unless the format or the user brings it in later.
@@ -62,10 +64,10 @@ Write it so the user can approve it line by line. Every spoken word is written o
 | Time | Picture and action | Exact spoken line (speaker, tone) | On-screen text | Sound |
 |-|-|-|-|-|
 
-- Spoken English runs at about 2.5 words a second, and the last half second of a speaking clip stays free of words, so that the last word is not cut off: a 4-second clip holds about 9 words, a 15-second ad about 35, a 30-second ad about 70 and a 45-second ad about 110. Calm, slow reads and shots with action hold fewer. For another language, read the lines aloud and time them; do not apply the English figure. Count before showing the script. If the lines do not fit, cut lines; do not speed up the speaker.
+- Spoken English runs at about 2.5 words a second, and the last half second of a speaking clip stays free of words, so that the last word is not cut off: a 4-second clip holds about 9 words, a 15-second ad about 35, a 30-second ad about 70 and a 45-second ad about 110. Calm, slow reads and shots with action hold fewer. A remake follows the pace of its source instead (`long-clips.md`). For another language, read the lines aloud and time them; do not apply the English figure. Count before showing the script. If the lines do not fit, cut lines; do not speed up the speaker.
 - Mark silent shots "No dialogue".
 - A spoken line holds only the words to be said. Tone, gestures and pauses go next to the line, never in brackets inside it, where a model may speak them or draw them.
-- On-screen text: a few words, exact spelling. Text drawn by a video model is often wrong, so suggest adding important text in an editor, and never rely on it for legal or price information.
+- On-screen text: a few words, exact spelling. A headline, a short line for each selling point, the price and the close can go into the clip prompt, word for word, with their position and seconds. Read every letter and number in the result, because a video model sometimes misspells. Words that must be exact, such as an address, a web link or legal text, go on a still that has been read first, or are added in an editor.
   - A fact the ad uses is shown or spoken. Text added in an editor repeats it; it does not carry it alone. In an ad with no speech, list that text with the script.
   - Defaults for English: a headline of 2 to 6 words, one call to action of 1 to 3 words, and on a still ad about 8 to 12 words in all, never more than about 20. Numbers as digits.
   - Prices exactly as the user gave them, such as "$29 (was $39)". Do not work out a percentage yourself.
@@ -100,7 +102,8 @@ Subject and product reference, place and light, action in time order, exact line
 - A clip longer than about 15 seconds follows `long-clips.md`: when one long generation is better than joined clips, how to write its timeline, and how to check it.
 - In 9:16, place two people one behind the other, over the shoulder, not side by side.
 - Sound: name what is heard, such as the voice, the room and the sound of the action. In a video of several clips, end that line with "no music", so that the music does not change at every cut; one track goes over the whole video later.
-- Give the product's size in words, such as "fits in one hand", taken from the product page or the user.
+- Give the product's size in words, such as "fits in one hand", taken from the product page or the user, and its state when the shot starts, such as "closed" or "already folded".
+- Name the spoken language and its regional variety, such as Mexican Spanish, next to the line when the prompt is written in another one, or the speaker may use the language of the prompt.
 - Animating an approved frame: the frame already carries the look, so describe only what moves, the camera, the line and the closing picture, and say what stays still. Use an end frame only when both frames are the same shot a few seconds apart; between different places or angles, cut instead.
 
 **Moving the product.** Unless the user asked for another move, use one of these:
@@ -115,11 +118,20 @@ Subject and product reference, place and light, action in time order, exact line
 
 Near the product, avoid whip pans, full orbits, passing behind it, and pushing, zooming or rotating into the label. When the label carries a lot of text, keep the product still and move the surroundings.
 
+**Hands on the product.** Say which hand, where it comes in, what it holds and where it stops: "a right hand comes in from the lower right, holds the lower half, lifts it 10 cm and stops, label to the lens".
+
+- Describe the hand once, such as nails and sleeve, and repeat the same words in every shot it is in.
+- Show a zip, a clasp, a seal or a pump as already done, or cut across it. If the press itself is the proof, start with the finger already on the pump and press once.
+- Cut while the hand is still. Film it letting go only when that is the proof, as with a stand or a hook, and cut as soon as the product stands.
+- Have the product in a hand or on a body in at least one shot, because that is what shows its size.
+
+**Read the prompt against the settings before the quote.** The time ranges add up to the clip's length. The shape named in the prompt, if any, is the one in the settings. Every picture the prompt mentions is attached. The lines fit their shots. Fix what differs, and tell the user only if it changes what they approved.
+
 ## Check before showing
 
 Look at the first, middle and last frame of every clip next to the original product photo, or at one frame from every shot when the clip is longer than about 15 seconds, and watch the whole ad with sound when this app can play it.
 
-- **Product:** the same object in every shot. A second product, or a logo, label or text that is not on the original, is a mismatch.
+- **Product:** the same object in every shot, with the right parts, state, size and count. A second product, or a logo, label or text that is not on the original, is a mismatch.
 - **People:** natural hands, no extra people, the same face throughout; each line said completely and by the right person. Listen first to the brand name, the price and the numbers.
 - **Motion:** nothing moves on its own, and everything that should move does. Planned cuts are real cuts, not one picture melting into the next.
 - **At phone size, without sound:** the main point and the next step are clear within three seconds. If not, remove the weaker elements; do not shrink the text.

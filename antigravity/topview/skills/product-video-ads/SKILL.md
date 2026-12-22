@@ -5,9 +5,11 @@ description: Turn a product photo or page into one finished video ad for TikTok,
 
 # Product video ads
 
+Follow [interactive cards](references/interactive-cards.md) before writing the script. Offer templates only for an open direction. Keep a supplied script or treatment. For a direct clip with ready inputs skip the brief and hero-frame creation and go to step 6 after checking facts and references.
+
 Deliver one ad in which the user's real product is recognisable and gives a buyer a reason to act. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "product-video-ads"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "product-video-ads"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 
@@ -32,16 +34,16 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 The user may want only one part: the copy, the hero frame or the video. Do that part, and take what already exists as given. After a script on its own, offer to make it in one line, with what is still needed, such as the product photo.
 
-1. **Understand the product.** Read the page or notes the user gave. List facts and claims with their source. Find the product photo with [media inputs](references/media-inputs.md), which also covers starting from a product link. Planning continues while the photo is missing.
-2. **Choose where to make it** with [module routing](references/module-routing.md): one clip on a Board, or joined clips on a Canvas. Stay with one clip when one generation covers the length.
-3. **Write the ad** with [ad script craft](references/ad-script-craft.md): one strategy line, then the full timed script with every spoken word. Unless the user named a format, pick one from [ad formats](references/ad-formats.md), such as a demonstration, a before and after, or sound and texture without words, and follow its beats for the length. If market research or a video breakdown is already in the conversation, use its brief and say which finding shaped the opening and the proof.
+1. **Understand the product.** Read the page or notes the user gave. List facts and claims with their source. Find the product photo with [media inputs](references/media-inputs.md), which also covers starting from a product link. Settle the [product facts](references/product-facts.md) that the shots will show, such as state, size, count and how it is used, and put them into every prompt with the product in it. Planning continues while the photo is missing.
+2. **Choose where to make it** with [module routing](references/module-routing.md): use Board for one generation from ready inputs and Canvas for linked work such as making a new keyframe and then animating it.
+3. **Write the ad** with [ad script craft](references/ad-script-craft.md): one strategy line, then the full timed script with every spoken word. Follow the selected format or user instructions. If neither applies after the optional choice, use [ad formats](references/ad-formats.md), such as a demonstration, a before and after, or sound and texture without words, and follow its beats for the length. If market research or a video breakdown is already in the conversation, use its brief and say which finding shaped the opening and the proof.
    - Unless the script needs a second place, keep a short product-led ad in one place, with one light and one colour mood. Only the subject of each shot changes: the product, a detail, the texture, the use.
    - Without a speaker, alternate shots of the product with short shots of texture, ingredients or use, and end on the product.
-4. **Show the strategy line and the script together** and get the yes, following [cost and approval](references/cost-and-approval.md). Recommend one direction and one setting. Mention at most two other directions in a line each.
+4. **Review a multi-part production once** in a concise creative brief with the timed script. Wait for creative approval. Keep [generation approval](references/cost-and-approval.md) separate.
 5. **Make the hero frame and get it approved** ("Hero frame" in ad script craft), with the original product photo as the reference.
 6. **Make the video from it.**
-   - Single clip: [Board production](references/board-production.md), `image_to_video` with the hero frame first. For a clip longer than about 15 seconds, write the timeline with [long clips](references/long-clips.md).
-   - Joined clips: [Canvas production](references/canvas-production.md). The hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Attach the original product photo at every step where the product appears.
+   - Single clip from an existing approved frame: [Board production](references/board-production.md), `image_to_video` with the hero frame first. For a clip longer than about 15 seconds, write the timeline with [long clips](references/long-clips.md).
+   - New keyframe then video, or joined clips: [Canvas production](references/canvas-production.md). The hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Attach the original product photo at every step where the product appears.
 7. **Check and deliver.** Use the checks in ad script craft. Report a visible fault such as a changed label; do not hide it. Give the result, the one figure that will judge it once it runs (three-second rate for the opening, hold rate for the middle, click rate for the close), and one useful next step, such as other versions or other platforms. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
 
 ## When the user continues

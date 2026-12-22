@@ -5,9 +5,11 @@ description: Plan what your ads should say. Turns a product, launch or offer int
 
 # Ad angles
 
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
+
 Deliver a short brief and a few directions that give people different reasons to buy, so the user can choose what to make. Planning is free; market data and pictures are optional extras. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "ad-angles"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "ad-angles"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 

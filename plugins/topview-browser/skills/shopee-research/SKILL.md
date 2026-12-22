@@ -5,9 +5,11 @@ description: Research Shopee in Southeast Asia, Taiwan and Brazil with data. Use
 
 # Shopee research
 
+**Report in chat.** Use `queryshopeeitemdata` for Shopee product lists with the supplied site, category ID, level and date. Omit optional sort fields for default sales order. Report the actual data date returned. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+
 Deliver a decision for a named Shopee site: which category, product, price, search words or country. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "shopee-research"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "shopee-research"` at the top level of the tool arguments for usage statistics.
 
 ## Send elsewhere
 
@@ -20,7 +22,7 @@ When calling any Topview tool during this skill, include `topviewSkill: "shopee-
 1. **Set the scope**: site, category or product, date, and the decision to be made. "Southeast Asia" is several sites; ask which one matters most, or compare two or three.
 2. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 3. **Find the category ID and a date with data**, then follow the route, choosing lookups from [Shopee lookups](references/shopee-lookups.md).
-4. **Answer** with the site, its currency and the date beside every figure.
+4. **Answer** in the user's language. Give the site, currency, reporting period and observation date for each figure. Use **Topview Research Data** as the source label for Shopee metrics retrieved through Topview. Mark estimates and reporting delays.
 5. **Offer the next step**: product page media with `$product-listing-kit`, or an ad with `$product-video-ads` or `$ugc-video-ads` in the buyers' language, using the brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md).
 6. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 

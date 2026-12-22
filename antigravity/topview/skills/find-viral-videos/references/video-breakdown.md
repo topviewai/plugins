@@ -23,7 +23,7 @@ Fill this in only from a video that was watched, or from its transcript.
 | Offer and close | What is the viewer asked to do? |
 | Style | Person talking, hands only, demo, story, skit, text on screen |
 
-Without either, stop at the numbers and ask the user to share one or two of the videos.
+Without either, download one or two as step 5 of the skill describes. If that fails, stop at the numbers and ask the user to share one.
 
 ## Competitor summary
 

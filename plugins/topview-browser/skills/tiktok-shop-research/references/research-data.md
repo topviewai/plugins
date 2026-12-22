@@ -4,7 +4,7 @@
 
 | Platform | Covers | Does not cover |
 |-|-|-|
-| TikTok Shop | Categories, products, shops, shoppable videos, live rooms, hashtags, creators | Buyer reviews, TikTok videos with no shop link, the user's own shop or ad account |
+| TikTok Shop | Categories, products, shops, shoppable videos, live rooms, hashtags, creators | Buyer reviews, the user's own shop or ad account, and for a business people visit or book: visits, bookings and sales |
 | Amazon | Categories, products, competitors, keywords, traffic, reviews, trademarks | Seller Central orders, stock, ads or profit |
 | Shopee | Categories, products, shops, brands, search words | Reviews, videos, creators, the user's own shop account |
 | YouTube | Creator channels by topic, or by country and size | Audience age or country, sales, contact details |
@@ -29,10 +29,14 @@ Say what the lookups cost when you report the results. Note the UTC start time, 
 
 ## Call a lookup
 
+For TikTok Shop, use the installed research Skill when it covers the question. For a single fact, go straight to the lookup. Otherwise call `search_skills` by `req.skillName` and `read_skill` with the returned ID and version. Use `find-tiktok-shop-winners` for videos that sell and `dig-into-tiktok-shop-data` for product, shop or category sales. If the method is missing or the tools are unavailable, continue with the lookups. This step needs no template choice.
+
 The lookup tables in this skill give base names. The tool list in the conversation shows them in one of two ways:
 
 - **Each lookup is its own tool**, with the platform in front: `portal_tiktok_`, `portal_amazon_`, `portal_shopee_` or `portal_youtube_kol_` plus the base name. Call it directly with the input it shows.
 - **One entry tool per platform**: `use_tiktok_data`, `use_amazon_data`, `use_shopee_data` or `use_youtube_kol`. Read its list, read the exact input with `get_tool_schema`, then run the lookup with `call_tool`, giving `name`, `domain` (`tiktok`, `amazon`, `shopee`, `youtube_kol`) and `arguments`.
+
+For `call_tool`, follow the exact schema. TikTok Shop videos (`td_item_video_v2_search`), TikTok Shop products (`td_item_v2_search`) and YouTube topic discovery (`youtube_kol_discover`) use `arguments.req`. Amazon (`asin_list`) and Shopee (`queryshopeeitemdata`) take fields directly in `arguments`. Query each page once. After a timeout check for existing results before retrying.
 
 Only use a lookup the current list contains. When one is missing, use the nearest one that answers the same question, or report that part as not available. Take country codes, category IDs, dates and sort options from the input description or an earlier result; never guess an ID.
 
@@ -45,6 +49,8 @@ If the source is unavailable, say so and use an export, product link or shop rep
 If the Topview tools are missing from this conversation, say that Topview is not connected here: the user turns the Topview plugin on or reconnects it, then starts a new conversation. Do not stand in with web pages or invented figures.
 
 ## Report
+
+Reply in chat with a short answer or a comparison table. Include available source links, relevant gaps and the verified lookup cost. For a list request, give the requested number of matches when available and stop. A reference choice alone never authorizes generation or outreach.
 
 - Separate **what the data shows**, **what it suggests** and **what to do**.
 - Give source, market, currency, period and date for every figure. Estimates from third-party data are labelled estimates.

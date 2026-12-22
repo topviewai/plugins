@@ -5,9 +5,11 @@ description: Make audio on its own, such as background music, a song with lyrics
 
 # Music, voice-over and sound
 
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
+
 Deliver audio the user can play, download and use again in Topview. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "music-and-voiceover"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "music-and-voiceover"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 
@@ -45,7 +47,7 @@ Audio is saved to the user's Board unless they name another one. When the sound 
    - A copied voice: `topview_get_generation_config` with `type: "audio"` for the one-off reading.
 3. **Bring in the files** the job needs, uploaded as file IDs ([media inputs](references/media-inputs.md)): a recording to copy a voice from, as MP3 or WAV, clean and with one speaker; or a track for the music to follow, passed as `referenceAudio` with its `fileId` and optional `clipStart` and `clipEnd`. Functions in [Board functions](references/board-functions.md) take Board items instead.
 4. **Estimate** with `topview_estimate_task_credits` and the `taskType` from the table: the music `model`, adding `duration` only when the music configuration prices by length, or the script's `characterCount` for speech. It is for the balance check; give figures only as [cost and approval](references/cost-and-approval.md) says.
-5. **Show one plan** with the voice or style, the expected length (for music, what the model usually makes and any trim), and the number of versions, and wait for the yes. One version is the default.
+5. **Confirm settings and cost** for the chosen voice or style, expected length, any trim and number of versions. Default to one. Skip a separate creative brief for a single track, clone or voiceover.
 6. **Submit after the yes.**
    - Music: `topview_generate_music` with `model`, `lyrics`, `styles`, `instrumental` and `referenceAudio` as chosen.
    - Library voice: `topview_generate_voice` with `voiceId` and the script as `voiceText`. Optional: `voiceSpeed` from 0.8 to 1.2, `emotionName`, and `pronRules` for names or brand words that are read wrongly.

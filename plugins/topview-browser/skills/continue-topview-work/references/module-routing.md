@@ -1,13 +1,15 @@
 # Where to make it: Board, Canvas or Drama Studio
 
-Pick the module from the deliverable, then tell the user in one plain sentence ("This is a single 12-second clip, so I'll make it directly and save it to your Board"). Do not ask the user to choose a module they have not heard of.
+Route by deliverable. Explain a workspace choice when asked or when a limitation affects the result.
 
 ## Decide in this order
 
 1. **The user named a module.** Use it. Only if it cannot produce the deliverable, say why in one sentence and offer the nearest module that can.
-2. **It is drama → Drama Studio, at any length.** Drama means scripted fiction carried by recurring characters: a short drama, micro-drama, vertical drama, web series, an episode, or a novel or script adapted into episodes. A 20-second teaser for that series is still drama.
-3. **It is simple → Board.** Still images, image edits, one video clip that a single generation can cover, or one change to one finished video that is on a Board, such as new speech, a changed moment, a longer ending or a higher resolution. Read the longest clip from the selected model's live options; do not assume it. It is 15 seconds on some models and 30 or 45 on others. When the video is one continuous scene that the selected model cannot cover and another offered model can, offer that model in the plan: one generation has nothing to join.
+   Otherwise continue in the existing project when relevant. For writing or research alone use no workspace. Count dependent operations regardless of input file count.
+2. **Series and episodes: Drama Studio.** Prefer this for recurring cast and episode continuity, including a teaser tied to an existing series.
+3. **It is simple → Board.** One independent image generation or edit, one video clip that a single generation can cover, or one change to one finished video that is on a Board, such as new speech, a changed moment, a longer ending or a higher resolution. Read the longest clip from the selected model's live options; do not assume it. It is 15 seconds on some models and 30 or 45 on others. When the video is one continuous scene that the selected model cannot cover and another offered model can, offer that model in the plan: one generation has nothing to join.
 4. **It needs production → Canvas.** Any of:
+   - a coordinated product listing set, or a standalone two-minute short film including scripted fiction,
    - a finished length that no single generation covers, up to 10 minutes;
    - several clips joined into one video, however short the total;
    - a new video that follows a reference video;
@@ -19,7 +21,7 @@ Pick the module from the deliverable, then tell the user in one plain sentence (
 
 | Request | Module | Why |
 |-|-|-|
-| One ad for one product | Board if one generation covers it, otherwise Canvas | An ad follows the same rules as any other video |
+| One ad for one product | Board for a single generation from ready inputs, Canvas for linked frame and video work | An ad follows the same rules as any other video |
 | A short ad, and the only product source is a web page | Canvas | A product card can bring the page's details and photos into the Canvas |
 | A clip of 30 to 45 seconds in one place | Board if one selected model covers it in one generation, otherwise Canvas | One generation is simpler and has nothing to join |
 | 20 seconds, but the chosen model stops at 15 | Canvas | Two clips must be joined |
@@ -27,7 +29,7 @@ Pick the module from the deliverable, then tell the user in one plain sentence (
 | Several ad directions | Each ad by its own length: Board or Canvas | Directions share no clips |
 | A finished ad in another frame shape | Canvas | Cropping a video is a Canvas function |
 | A standalone short film, no episodes | Canvas | One finished story within 10 minutes |
-| A short film the user calls a drama, or plans to continue | Drama Studio | Cast and episodes stay reusable |
+| An episode of a continuing story | Drama Studio | Cast and episodes stay reusable |
 | "Make it cinematic" for a single product shot | Board | Style is not a reason to change module |
 | A person from a picture copying the moves of a video | Canvas | Motion transfer is a Canvas function |
 | One presenter from a photo speaking a script | Neither: a talking-avatar task | It needs no Board or Canvas; bring it into a Canvas only to join it with other scenes |

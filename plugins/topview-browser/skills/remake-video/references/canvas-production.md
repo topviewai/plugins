@@ -6,7 +6,7 @@ Use this for videos longer than one generation, up to 10 minutes, for joined cli
 
 Work out the script and the clip list before any paid step. Then read the live options with `get_topview_canvas_generation_capabilities`, using the `taskType` you need and `include: []`.
 
-- A model the user named wins when it is available. If it is not offered, say so and propose the nearest one; never switch silently. Otherwise take the entry marked `preferred` under `defaultSelectionPolicy` and copy its `defaults`. If the options report a preferred setting they cannot provide, tell the user before asking for approval.
+- A model the user named wins when it is available. If it is not offered, say so and propose the nearest one; never switch silently. Otherwise take the entry marked `preferred` under `defaultSelectionPolicy` and copy its `defaults`, except the length and the frame shape: those come from the plan. Always send `duration` yourself, because the default can be the longest length the model makes, and the price follows it. If the options report a preferred setting they cannot provide, tell the user before asking for approval.
 - Use `requiredParameters`, `parameterEnums` and `inputRoles` from that entry. Ask for the full schema with `include: ["schema"]` only when the summary is not enough. Send no parameter the entry does not advertise, and no value it does not list.
 - Keep the shape, length, resolution and any task mode in `parameters`, never in the prompt. When the entry takes no `aspectRatio`, as `image_to_video` often does, the start frame sets the shape: make that keyframe in the shape the video needs.
 - The model notes at the end of section 4 apply once the model is chosen. Settle the model before you decide the split, the references or the prompt.
@@ -85,7 +85,7 @@ If a reference the work depends on cannot be attached, because it is not stored 
 - Two clips of the same subject in a row differ clearly in shot size or angle, so the join reads as a cut and not as a jump. A person who leaves the frame on the right enters the next clip from the left.
 - Start each clip in the middle of the action, and name the picture it ends on.
 
-If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once, after changing the cause and with approval. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
+If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. `REFERENCE_SIZE_LIMIT` means that the reference video has too few or too many pixels for this model, and nothing was charged: see "Preparing a file" in `media-inputs.md`. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once, after changing the cause and with approval. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
 
 ### Notes for Seedance 2.5
 

@@ -17,6 +17,9 @@ import {
   buildAssetNavContext,
   mergeLoadedTaskStatuses,
   hasRunningTasks,
+  statusPollPageCount,
+  maxTaskCreatedAtMs,
+  selectNewExternalRows,
 } from "./board-scroll.mjs";
 import {
   closeBoardCardActionMenu,
@@ -168,7 +171,18 @@ let models = [],
   unavailableOutput,
   lastIntentTarget = "",
   pollTimer,
+  externalPollTimer,
+  externalResumeTimer,
+  externalProbeEpoch = null,
+  externalPollErrors = 0,
+  externalProbeWatermarkMs = null,
+  inFlightFirstPage = null,
   permissionTimer;
+const EXTERNAL_POLL_INTERVAL_MS = 3000;
+const EXTERNAL_POLL_MAX_INTERVAL_MS = 60000;
+const EXTERNAL_RESUME_COALESCE_MS = 200;
+const EXTERNAL_PROBE_PAGE_NO = 1;
+const EXTERNAL_PROBE_MAX_CATCHUP_PAGES = 3;
 // Current detail request intent, including failed loads; never an authorization or cached output.
 let detailTarget = null,
   detailRequest = 0,
@@ -224,7 +238,10 @@ const library = mountBoardLibrary({
   writable,
   showAssets(visible) {
     closeDetail({restoreFocus:false});
-    clearTimeout(pollTimer);
+    stopStatusPoll();
+    stopExternalPoll();
+    externalProbeWatermarkMs = null;
+    inFlightFirstPage = null;
     ++assetRequest;
     ++detailRequest;
     currentTask = null;
@@ -253,7 +270,12 @@ function clearBoard(forget = false) {
   closeDetail({restoreFocus:false});
   assetContext = null;
   library.leave();
-  clearTimeout(pollTimer);
+  stopStatusPoll();
+  stopExternalPoll();
+  externalProbeEpoch = null;
+  externalPollErrors = 0;
+  externalProbeWatermarkMs = null;
+  inFlightFirstPage = null;
   clearTimeout(receiptTimer);
   clearInterval(permissionTimer);
   assetObserver?.disconnect();
@@ -371,7 +393,12 @@ function showView(form) {
   library.leave();
   get("assets").hidden = form;
   get("create").hidden = !form;
-  if (form) get("prompt").focus();
+  if (form) {
+    stopExternalPoll();
+    get("prompt").focus();
+  } else {
+    scheduleExternalPoll();
+  }
 }
 function setScrollStatus(id, text, {retry, busy} = {}) {
   const node = get(id);
@@ -568,7 +595,17 @@ async function checkAccess() {
       );
   } else get("create-tab").hidden = false;
 }
-window.addEventListener("focus", () => perform(checkAccess));
+window.addEventListener("focus", () => {
+  perform(checkAccess);
+  scheduleExternalResumeProbe();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    stopExternalPoll();
+    return;
+  }
+  scheduleExternalResumeProbe();
+});
 function assetActions(task) {
   const refs = outputs(task);
   const ref = refs[0];
@@ -703,6 +740,42 @@ function filtersChanged(search, mediaType, folderKey, generation) {
     JSON.stringify(currentKey) !== JSON.stringify(folderKey)
   );
 }
+function applyLoadedTaskStatusUpdates(updates) {
+  if (!updates || updates.size === 0 || !assetPager.items.length) return;
+  const previous = new Map();
+  for (const item of assetPager.items) {
+    const id = assetTaskId(item);
+    if (id != null && id !== "") {
+      previous.set(String(id), {
+        status: item.status,
+        outputCount: outputs(item).length,
+      });
+    }
+  }
+  const merged = mergeLoadedTaskStatuses(assetPager.items, updates, assetTaskId);
+  let index = 0;
+  assetPager.patchItems(() => merged[index++]);
+  for (const task of assetPager.items) {
+    const id = assetTaskId(task);
+    if (id == null || id === "") continue;
+    const card = get("tasks").querySelector(`[data-board-task-id="${CSS.escape(String(id))}"]`);
+    if (!card) continue;
+    const prev = previous.get(String(id));
+    const nextOutputCount = outputs(task).length;
+    const needsCardRepaint = Boolean(
+      prev && (
+        (prev.outputCount === 0 && nextOutputCount > 0) ||
+        (prev.status !== task.status && !hasRunningTasks([task]))
+      ),
+    );
+    if (needsCardRepaint) {
+      card.replaceWith(paintAssetCard(task));
+    } else {
+      const meta = card.querySelector(".board-asset-meta");
+      if (meta) meta.textContent = [grant.board.name, task.status, task.mediaType].filter(Boolean).join(" · ");
+    }
+  }
+}
 async function refreshAssetStatuses() {
   if (!grant || get("assets").hidden) return;
   const folder = library.folderInput();
@@ -712,6 +785,11 @@ async function refreshAssetStatuses() {
   const generation = assetPager.snapshot().generation;
   const loaded = assetPager.loadedPageNo;
   if (!loaded || !hasRunningTasks(assetPager.items)) return;
+  const pagesToPoll = statusPollPageCount(
+    loaded,
+    assetPager.items.length,
+    assetContext?.page?.pageSize || 24,
+  );
   const updates = new Map();
   try {
     if (folderKey) {
@@ -736,9 +814,11 @@ async function refreshAssetStatuses() {
         if (!cursor || !rows.length) break;
       }
     } else {
-      for (let n = 1; n <= loaded; n += 1) {
+      for (let n = 1; n <= pagesToPoll; n += 1) {
         if (filtersChanged(search, mediaType, folderKey, generation)) return;
-        const page = await call("tasks", { pageNo: n, name: search, mediaType });
+        const page = n === EXTERNAL_PROBE_PAGE_NO && !search
+          ? await fetchFirstAssetPage(epoch, mediaType, generation)
+          : await call("tasks", { pageNo: n, name: search, mediaType });
         for (const task of pageItems(page)) {
           const id = assetTaskId(task);
           if (id != null && id !== "") updates.set(String(id), task);
@@ -749,18 +829,134 @@ async function refreshAssetStatuses() {
     // Keep the loaded window; retry later if tasks are still running.
   }
   if (filtersChanged(search, mediaType, folderKey, generation)) return;
-  const merged = mergeLoadedTaskStatuses(assetPager.items, updates, assetTaskId);
-  let index = 0;
-  assetPager.patchItems(() => merged[index++]);
-  for (const task of assetPager.items) {
-    const id = assetTaskId(task);
-    const card = get("tasks").querySelector(`[data-board-task-id="${CSS.escape(String(id))}"]`);
-    const meta = card?.querySelector(".board-asset-meta");
-    if (meta) meta.textContent = [grant.board.name, task.status, task.mediaType].filter(Boolean).join(" · ");
-  }
+  applyLoadedTaskStatusUpdates(updates);
+  stopStatusPoll();
+  if (hasRunningTasks(assetPager.items)) ensureStatusPoll();
+}
+function stopStatusPoll() {
   clearTimeout(pollTimer);
-  if (hasRunningTasks(assetPager.items))
-    pollTimer = setTimeout(() => perform(refreshAssetStatuses), 7000);
+  pollTimer = undefined;
+}
+function ensureStatusPoll() {
+  if (pollTimer) return;
+  pollTimer = setTimeout(() => {
+    pollTimer = undefined;
+    perform(refreshAssetStatuses);
+  }, 7000);
+}
+function fetchFirstAssetPage(probeEpoch, mediaType, generation) {
+  const key = `${probeEpoch}:${mediaType}:${generation}`;
+  if (inFlightFirstPage && inFlightFirstPage.key === key) {
+    return inFlightFirstPage.promise;
+  }
+  const promise = call("tasks", { pageNo: EXTERNAL_PROBE_PAGE_NO, name: "", mediaType });
+  const entry = { key, promise };
+  inFlightFirstPage = entry;
+  const clear = () => {
+    if (inFlightFirstPage === entry) inFlightFirstPage = null;
+  };
+  promise.then(clear, clear);
+  return promise;
+}
+function externalPollDelayMs() {
+  if (externalPollErrors <= 0) return EXTERNAL_POLL_INTERVAL_MS;
+  return Math.min(
+    EXTERNAL_POLL_INTERVAL_MS * (2 ** Math.min(externalPollErrors, 5)),
+    EXTERNAL_POLL_MAX_INTERVAL_MS,
+  );
+}
+function stopExternalPoll() {
+  clearTimeout(externalPollTimer);
+  externalPollTimer = undefined;
+  clearTimeout(externalResumeTimer);
+  externalResumeTimer = undefined;
+}
+function canProbeExternalAssets() {
+  if (!grant || dialog.hidden || get("assets").hidden) return false;
+  if (typeof document !== "undefined" && document.visibilityState === "hidden") return false;
+  if (library.folderInput() || get("task-query").value.trim()) return false;
+  return true;
+}
+function scheduleExternalPoll() {
+  clearTimeout(externalPollTimer);
+  externalPollTimer = undefined;
+  if (!canProbeExternalAssets()) return;
+  externalPollTimer = setTimeout(() => perform(probeExternalAssets), externalPollDelayMs());
+}
+function scheduleExternalResumeProbe() {
+  if (!canProbeExternalAssets()) {
+    stopExternalPoll();
+    return;
+  }
+  if (externalResumeTimer) return;
+  externalResumeTimer = setTimeout(() => {
+    externalResumeTimer = undefined;
+    if (!canProbeExternalAssets()) return;
+    perform(probeExternalAssets);
+  }, EXTERNAL_RESUME_COALESCE_MS);
+}
+async function probeExternalAssets() {
+  clearTimeout(externalPollTimer);
+  externalPollTimer = undefined;
+  if (!canProbeExternalAssets() || externalProbeEpoch === epoch) return;
+  if (assetPager.status === "loading") {
+    scheduleExternalPoll();
+    return;
+  }
+  const probeEpoch = epoch;
+  const mediaType = get("media").value;
+  const generation = assetPager.snapshot().generation;
+  externalProbeEpoch = probeEpoch;
+  try {
+    const page = await fetchFirstAssetPage(probeEpoch, mediaType, generation);
+    if (probeEpoch !== epoch || !canProbeExternalAssets() || filtersChanged("", mediaType, null, generation)) {
+      return;
+    }
+    externalPollErrors = 0;
+    const firstRows = pageItems(page);
+    if (hasRunningTasks(assetPager.items)) {
+      const updates = new Map();
+      for (const task of firstRows) {
+        const id = assetTaskId(task);
+        if (id != null && id !== "") updates.set(String(id), task);
+      }
+      applyLoadedTaskStatusUpdates(updates);
+      if (!hasRunningTasks(assetPager.items)) stopStatusPoll();
+    }
+    const existingIds = new Set(assetPager.items.map(assetTaskId).filter((id) => id != null && id !== ""));
+    const firstPick = selectNewExternalRows(firstRows, existingIds, externalProbeWatermarkMs, assetTaskId);
+    const incoming = [...firstPick.fresh];
+    const pageSize = page?.pageSize || 24;
+    if (!firstPick.reachedBoundary && firstRows.length >= pageSize) {
+      for (let extraPageNo = EXTERNAL_PROBE_PAGE_NO + 1; extraPageNo <= EXTERNAL_PROBE_MAX_CATCHUP_PAGES; extraPageNo += 1) {
+        const extraPage = await call("tasks", { pageNo: extraPageNo, name: "", mediaType });
+        if (probeEpoch !== epoch || !canProbeExternalAssets() || filtersChanged("", mediaType, null, generation)) {
+          return;
+        }
+        const extraRows = pageItems(extraPage);
+        const extraPick = selectNewExternalRows(extraRows, existingIds, externalProbeWatermarkMs, assetTaskId);
+        incoming.push(...extraPick.fresh);
+        if (extraPick.reachedBoundary || extraRows.length < pageSize) break;
+      }
+    }
+    const hadItems = assetPager.items.length > 0;
+    const prepended = assetPager.prependItems(incoming);
+    if (prepended.unique.length > 0) {
+      externalProbeWatermarkMs = maxTaskCreatedAtMs(prepended.unique, externalProbeWatermarkMs);
+      const cards = prepended.unique.map(paintAssetCard);
+      if (!hadItems) get("tasks").replaceChildren(...cards);
+      else get("tasks").prepend(...cards);
+      if (Number.isFinite(page?.total)) get("total").textContent = String(page.total);
+      updateAssetContext(page, "", mediaType, null);
+      if (hasRunningTasks(assetPager.items)) ensureStatusPoll();
+    }
+  } catch {
+    if (probeEpoch === epoch) externalPollErrors += 1;
+    // Keep the loaded window; retry on the next interval.
+  } finally {
+    if (externalProbeEpoch === probeEpoch) externalProbeEpoch = null;
+    if (probeEpoch === epoch) scheduleExternalPoll();
+  }
 }
 async function loadAssets({append = false} = {}) {
   const folder = library.folderInput();
@@ -768,6 +964,7 @@ async function loadAssets({append = false} = {}) {
   const mediaType = get("media").value;
   const folderKey = folder ? { groupId: folder.groupId, includeDescendants: folder.includeDescendants } : null;
   if (!append) {
+    stopExternalPoll();
     library.resetPage();
     taskPage = 1;
     assetObserver?.disconnect();
@@ -811,10 +1008,17 @@ async function loadAssets({append = false} = {}) {
       get("task-scroll"),
       () => { if (assetPager.hasMore && assetPager.status === "idle") perform(() => loadAssets({append: true})); },
     );
-    clearTimeout(pollTimer);
+    stopStatusPoll();
+    if (!append && !folderKey && !search) {
+      externalProbeWatermarkMs = maxTaskCreatedAtMs(
+        assetPager.items,
+        assetPager.items.length === 0 ? Math.floor(Date.now() / 1000) * 1000 : null,
+      );
+    }
     const running = ["init", "running", "pending", "processing"];
     if (assetPager.items.some((task) => running.includes(task.status)))
-      pollTimer = setTimeout(() => perform(refreshAssetStatuses), 7000);
+      ensureStatusPoll();
+    scheduleExternalPoll();
   } catch (error) {
     if (error?.message === "Board changed.") return;
     setScrollStatus("task-status", copy("board.loadFailed", "Could not load this asset. Retry."), {retry: () => loadAssets({append})});

@@ -7,7 +7,7 @@ Use these when the request matches a row. They work on images, videos and audio 
 1. **Find the source on the Board** and note its `boardId` and exact `boardOutputId`.
 2. **Read what the function accepts** with `topview_get_creation_options`: its `taskType` and the `boardId`. It returns the inputs, settings and models offered now, including any length limit. It is free.
 3. **Get the quote.** Some connections list one fixed tool for each function; others list only `topview_quote_creation`, which takes the `taskType`. Use what this connection lists, and do not send `taskType` to a fixed tool. If it lists neither, say the function is not available here.
-4. **After the yes** ([cost and approval](cost-and-approval.md)), `topview_submit_creation` with the `quoteId` and one stable `idempotencyKey`, and `topview_show_creation` until it finishes. Wait as `workspace-view.md` describes for where this conversation runs. The quote alone starts nothing.
+4. If the confirmation card has submitted, follow the existing creation. Otherwise **after the yes** ([cost and approval](cost-and-approval.md)), `topview_submit_creation` with the `quoteId` and one stable `idempotencyKey`. When this app can show web pages beside the conversation, open the returned `boardUrl` as `workspace-view.md` describes (reusing the Topview tab without reloading if it already shows that Board). Use the returned progress card or, if needed, check `topview_show_creation` with the existing creation ID, waiting as `workspace-view.md` describes for where this conversation runs. The quote alone starts nothing.
 
 Pass media as `inputImages`, `inputVideos` or `inputAudios` entries with `boardOutputId`, in the order shown.
 
@@ -16,7 +16,7 @@ Pass media as `inputImages`, `inputVideos` or `inputAudios` entries with `boardO
 | Job | `taskType` | Fixed tool | Give it |
 |-|-|-|-|
 | Product in a styled scene | `image_product_photo` | `portal_create_product_photo` | A cut-out product image, plus a scene `prompt` or a `templateId` |
-| Clothes or accessory on a model | `image_try_on` | `portal_try_on_product` | Product image, then an optional model photo, or a `templateId` |
+| Clothes or accessory on a model | `image_try_on` | `portal_try_on_product` | Product image, then an optional model photo, or a `templateId`. It takes no prompt; for a certain pose, place or detail use `image_edit` |
 | A presenter as a picture | `avatar_design` | `portal_design_avatar` | `prompt`; optional `style` of `ugc`, `ins` or `pro` |
 | Replace the whole person in a photo | `image_character_swap` | `portal_swap_image_character` | The photo, then the new person |
 | Replace only the face, keeping hair, clothes and scene | `image_face_swap` | `portal_swap_image_face` | The photo, then the face |
@@ -30,13 +30,13 @@ Pass media as `inputImages`, `inputVideos` or `inputAudios` entries with `boardO
 | Job | `taskType` | Fixed tool | Give it |
 |-|-|-|-|
 | Replace words in the picture | `image_text_edit` | `portal_edit_image_text` | `textEdits` with each `originalText` and `newText` |
-| Repaint or erase one area | `image_inpaint` | `portal_inpaint_image` | The area in `region.boxes` (0 to 1 from the top left), `prompt`, `model` |
+| Repaint or erase one area | `image_inpaint` | `portal_inpaint_image` | The picture, then an optional reference picture; the area in `region.boxes` (0 to 1 from the top left), `prompt`, `model` |
 | Change spots the user points at | `image_click_edit` | `portal_click_edit_image` | `region.points`, each with `x` and `y` (0 to 1 from the top left) and `text` saying what changes there |
 | Another camera angle | `image_change_angle` | `portal_change_image_angle` | `horizontalAngle`, `verticalAngle`, `distance` |
 | New light | `image_relight` | `portal_relight_image` | `prompt` or a second picture for the light, `model`, `resolution` |
 | Higher resolution | `image_upscale` | `portal_upscale_image` | `model`, `resolution` |
-| Cut out one part, without charge | `image_crop` | `portal_crop_image` | One box in `region.boxes` |
-| Turn it by 90, 180 or 270 degrees, without charge | `image_rotate` | `portal_rotate_image` | `angle` |
+| Cut out one part, without charge | `image_crop` | `portal_crop_image` | One box in `region.boxes`: `x` and `y` of its top left corner, `width` and `height`, each 0 to 1 |
+| Turn it by 90, 180 or 270 degrees, without charge | `image_rotate` | `portal_rotate_image` | `angle`, counted clockwise |
 | Cut one picture, such as a storyboard sheet, into tiles, without charge | `image_grid_split` | `portal_split_image_grid` | `rows` and `cols`, at least 2 |
 | Join 2 to 8 pictures into one grid, without charge | `image_collage` | `portal_create_image_collage` | The pictures, `rows` and `cols`, optional `backgroundColor` |
 | Its main colors, without charge | `extract_palette` | `portal_extract_image_palette` | Optional `colorCount`; `topview_show_creation` returns each color's hex value and share |

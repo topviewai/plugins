@@ -5,9 +5,11 @@ description: Make or edit one image, animate a photo, turn text into one short c
 
 # Quick image or clip
 
+For a direct image or clip request follow [interactive cards](references/interactive-cards.md). Keep the supplied instructions and skip creative review.
+
 Deliver one good result quickly, saved to the user's Board, or to a Canvas for copied moves. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "quick-image-or-clip"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "quick-image-or-clip"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 
@@ -33,7 +35,7 @@ Check [module routing](references/module-routing.md) when the size of the job is
 
 1. **Settle the deliverable**: image or clip, ratio, length, and any picture to start from ([media inputs](references/media-inputs.md)). Do not interview the user for a simple request; choose sensible values and state them.
 2. **Write the prompt.** If the user supplied a final prompt, use it unchanged. Otherwise describe the subject, setting, light, framing and style; for a clip add one clear action and one camera move, and the sound. Write what the camera would record: what the body does and where the light comes from, not a mood word, and leave out words that only praise the picture, such as "stunning" or "4K". For speech, write the exact line, and the delivery next to it. A clip with several shots gets one block per shot, with its framing, one camera move and one event, and the cut named; on Seedance 2.0 number the shots and leave out the seconds, which it does not follow. A clip longer than about 15 seconds needs a timeline of shots: follow [long clips](references/long-clips.md).
-3. **Show one plan** with the recommended setting, and wait for the yes ([cost and approval](references/cost-and-approval.md)). If the user asked for "the cheapest", compare estimates, name one, and quote only that one.
+3. **Confirm the settings and price.** A single operation only needs [generation approval](references/cost-and-approval.md). If the user asked for "the cheapest", compare estimates, name one, and quote only that one.
 4. **Make and show it** with [Board production](references/board-production.md).
 5. **Offer one next step**, such as animating the finished image. It can be used directly, without an upload.
 

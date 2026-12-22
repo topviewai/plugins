@@ -6,7 +6,7 @@ What the user says in this conversation outranks the defaults here, including a 
 
 Generation and data lookups spend Topview credits, and the user always sees what they spend:
 
-- Before a paid image, video or audio generation, give the cost with the plan, in the same message as the request for a yes.
+- Show the price with the generation settings before asking for spending approval. Keep creative review cards free of pricing.
 - After data lookups, say what they cost when you report the results.
 - When the work is delivered, report what was actually charged (see "After").
 - The balance is too low for the work. Say so once, with the amount needed, the amount available and the gap, and offer a smaller scope. Never shrink the request without saying so, and never send the user to a purchase page.
@@ -17,15 +17,20 @@ Before the first paid step, estimate the work (below) and compare it with `topvi
 
 ## Getting the yes
 
-- Before a paid image, video or audio generation, show the plan and its cost and wait for the yes. One yes covers the items and settings that were shown. A changed model, length, resolution or count needs a new yes.
-- A request that already says what to make and to go ahead ("just make it", "make one now") is the yes.
+Confirm the price once per request. A template choice or creative review without a price never authorizes spending.
+
+- For a single generation with a confirmation card, let that card collect approval. For a task without a card, show the plan and total once in chat.
+- For a set, versions or a multi-step video, give one short list in chat with item counts and the estimated total. Ask once for the whole request. Mark any unpriced item and ask about just that item when priced. Keep content reviews separate from payment.
+- Recheck the price after changes. Within the approved scope, ask again only if the total would exceed the agreed amount. A confirmed failure with no charge can be retried within that amount. Check uncertain outcomes before retrying.
+- At the active task limit, queue the remaining approved work. Start the next ready item as each slot opens without another price confirmation. Respect dependencies and requested review stops.
+- A request that already says what to make and to go ahead ("just make it", "make one now") counts as approval only for the stated scope within an explicitly accepted price or budget.
 - With a budget ("up to 20 credits, you decide"), work inside it, keep a running total, and stop before the item that would pass it.
 - Data lookups are the exception: they use a small number of credits and need no separate approval; report their cost with the results. "Do not spend anything yet" still stops them too.
 - Default to one output. Extra versions are the user's choice.
 
 ## Showing the cost
 
-- Show the plan and the cost in the same message, so the user can say yes, change one line, or ask for only one of the items.
+- For text approval, show the settings and price together. When a confirmation card already shows both, wait for its decision without repeating them.
 - Label every figure as one of three kinds:
   - **Quote**: returned by a quote tool for exactly these settings.
   - **Estimate**: returned by `topview_estimate_task_credits`, or worked out from prices the live configuration returned. Say so.
@@ -42,7 +47,7 @@ Before the first paid step, estimate the work (below) and compare it with `topvi
 - For a Canvas clip use the matching type: `video_edit` is `omni_reference`, `music` is `ai_music`, the others keep their name. If the Canvas model is missing from the configuration, the item is "not priced yet".
 - Multiply by the number of clips yourself. It is still an estimate: a Board job gets its quote before it starts, and a Canvas job is compared with the first actual charge.
 
-Functions such as product photo, try-on, lip sync and clip edit have no estimate. Their own quote is the first price. Data lookups are not covered either.
+Functions such as product photo, try-on, lip sync and clip edit have no estimate. Their own quote is the first price, and it starts nothing: get it before you ask for the yes, once the photo is in Topview. Until then the item is "not priced yet". Data lookups are not covered either.
 
 ## Free generations
 

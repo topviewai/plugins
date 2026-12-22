@@ -5,9 +5,11 @@ description: Make several versions of one ad for testing; usually the opening ch
 
 # Ad hook variants
 
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
+
 Deliver a small test set in which one thing changes, so the result tells the user what made the difference. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "ad-hook-variants"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "ad-hook-variants"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 
@@ -42,16 +44,16 @@ Recommend the opening first: it usually decides whether people stay, and it cost
 
 1. **Start from one approved ad or direction.** Use a clip that is already in Topview, or write the script with [ad script craft](references/ad-script-craft.md). For an opening test the body must make sense after every opening, so it starts on a clean cut and does not repeat the hook.
 2. **Write the versions.** Default to three, or use the user's number. For openings use [hook set](references/hook-set.md). For anything else give each version its one change, its hero frame and its reason to exist.
-3. **Put the versions on the Canvas, then sum up in one short message.** One text card per version, next to the shared part, with its exact lines. When every version is one complete Board clip, there is no Canvas: give the versions in the reply instead. The message says what stays, how many versions and what will be generated ([cost and approval](references/cost-and-approval.md)). For openings say plainly that three versions need one body and three openings, not three full ads. Let the user drop any version.
+3. **Review the versions together.** On Canvas keep the detailed lines with the project. One text card per version, next to the shared part, with its exact lines. Use one brief for a production set or a short reply for writing alone. Include what stays, how many versions and what will be generated ([cost and approval](references/cost-and-approval.md)). For openings say plainly that three versions need one body and three openings, not three full ads. Let the user drop any version.
 4. **Approve one still for each version** before paying for video. Get references from [media inputs](references/media-inputs.md).
-5. **Produce**, one version first. Show it, then ask for the rest. [Module routing](references/module-routing.md) explains the choice:
+5. **Produce** one version first. Show it for creative review, then continue within the approved total. [Module routing](references/module-routing.md) explains the choice:
    - Openings, or anything joined: [Canvas production](references/canvas-production.md), then assemble each version on its own timeline as in the hook set reference.
    - Versions that are each one complete clip: [Board production](references/board-production.md).
 6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet with one line on what a win by each version would tell the user.
 
 ## First reply
 
-Always these four parts, also when the user only asks for "two more openings":
+Cover these points in the brief or the reply without duplicating them.
 
 1. What stays the same in every version.
 2. The test sheet below, with the original ad as the first version.

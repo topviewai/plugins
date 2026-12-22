@@ -5,9 +5,11 @@ description: Get a finished ad ready for each place it runs, with what happens i
 
 # Adapt ads for platforms
 
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
+
 Deliver one version of the ad for each placement, with its cover and text, and an honest list of what still has to be assembled in an editor. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "adapt-ads-for-platforms"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "adapt-ads-for-platforms"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 
@@ -40,9 +42,9 @@ Say this split in the plan, not at the end.
 
 1. **Settle the placements and the source.** Which platforms, which language, and which file is the approved one. Read its shape and length; do not guess them. Bring it in with [media inputs](references/media-inputs.md).
 2. **Decide for each placement: keep, crop, make again or fill the sides** with [placements](references/placements.md).
-3. **Show one plan, with Topview as the way to make it.** One short line for each placement: shape, method, cover. When the ad is on a Canvas, put the details, such as cover text, captions and post copy, on a text card there.
+3. **Review multiple placements once in a brief.** For one precise change proceed to settings and price. One short line for each placement: shape, method, cover. When the ad is on a Canvas, put the details, such as cover text, captions and post copy, on a text card there.
    - Crop: done on a Canvas. New clip: from a hero frame in the new shape, so it takes one still and one clip of the same length. Covers: one `image_edit` each, or a frame of the ad.
-   - Costs follow [cost and approval](references/cost-and-approval.md): give the cost of the paid generations with this plan.
+   - Costs follow [cost and approval](references/cost-and-approval.md): confirm the generation costs separately after creative review.
    - Put the subtitle file and the post texts in the same reply. They are free, so do not wait with them.
    - Wait for the yes before spending generation credits. Offer to begin with the most important placement.
 

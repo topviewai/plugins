@@ -41,11 +41,14 @@ When sorting by growth, also set a minimum for sales. A product that sold almost
 | Question | Lookup |
 |-|-|
 | Which shop videos get views or sales, with estimated ad spend, ad days and return? | `td_item_video_v2_search` |
+| Which videos from restaurants, salons, cleaners and other local businesses get views? | `td_item_video_v2_search` with `itemVideoFlag: 0`, 90 days, sorted by views |
 | How did one video do, and is it fading? | `td_item_video_statistics`, `td_item_video_video_trend` |
 | What does it sell? | `td_item_video_v3_items` |
 | Who watched it, and how much of it? | `td_item_video_aiinsight` |
 | Which hashtags sell? | `td_hashtag_rank`, `td_hashtag_v2_search` |
 | Is a hashtag rising, and which videos use it? | `td_hashtag_trend`, `td_hashtag_v2_video_list` |
+
+Without `itemVideoFlag: 0` the search returns only videos that link to a shop product: "nail salon" then gives press-on nails, not salons. Try two or three wordings, such as "hotpot" and "hot pot", because the search matches the caption. Leave out videos that only share the word.
 
 No lookup returns a video's script, spoken words or scenes. `td_item_video_aiinsight` gives viewer age, gender, country, completion and repeat viewing only.
 

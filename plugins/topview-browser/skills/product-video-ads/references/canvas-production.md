@@ -6,16 +6,16 @@ Use this for videos longer than one generation, up to 10 minutes, for joined cli
 
 Work out the script and the clip list before any paid step. Then read the live options with `get_topview_canvas_generation_capabilities`, using the `taskType` you need and `include: []`.
 
-- A model the user named wins when it is available. If it is not offered, say so and propose the nearest one; never switch silently. Otherwise take the entry marked `preferred` under `defaultSelectionPolicy` and copy its `defaults`. If the options report a preferred setting they cannot provide, tell the user before asking for approval.
+- A model the user named wins when it is available. If it is not offered, say so and propose the nearest one; never switch silently. Otherwise take the entry marked `preferred` under `defaultSelectionPolicy` and copy its `defaults`, except the length and the frame shape: those come from the plan. Always send `duration` yourself, because the default can be the longest length the model makes, and the price follows it. If the options report a preferred setting they cannot provide, tell the user before asking for approval.
 - Use `requiredParameters`, `parameterEnums` and `inputRoles` from that entry. Ask for the full schema with `include: ["schema"]` only when the summary is not enough. Send no parameter the entry does not advertise, and no value it does not list.
 - Keep the shape, length, resolution and any task mode in `parameters`, never in the prompt. When the entry takes no `aspectRatio`, as `image_to_video` often does, the start frame sets the shape: make that keyframe in the shape the video needs.
 - The model notes at the end of section 4 apply once the model is chosen. Settle the model before you decide the split, the references or the prompt.
 
-The call needs a Canvas. For an existing project find it with `list_topview_canvases`, or take the one open beside the conversation. For new work that clearly needs a Canvas, call `create_topview_canvas` right away and say so; creating it is free. Ask first only when a Board would also do.
+The call needs a Canvas. For an existing project find it with `list_topview_canvases`, or take the one open beside the conversation. For new work that needs a Canvas, call `create_topview_canvas` after routing. Creation is free. Respect the selected workspace without a separate picker.
 
 **Show the Canvas as soon as it exists**, so the user can follow and change things while you work. Call `open_topview_canvas`: it either displays the Canvas in the app or returns a `webLink`. Open that link beside the conversation before you reply, as `workspace-view.md` describes, for example `cua.createBrowserTab("iab", webLink, { visible: true })` when your tools offer an in-app browser. Only when this app cannot show web pages, give the link instead. Do not call it again while that view is open. `get_topview_canvas_web_link` returns the website link whenever you need one. Never build a Canvas address yourself.
 
-**Put the plan on the Canvas.** Write the script and the clip list as text cards with `create_topview_canvas_text_node`: one card titled "Script" with every spoken word, and one card per clip with its time, picture, spoken line and sound, placed in a row from left to right where the clips will go. Read free positions from `get_topview_canvas_state`. Each card holds at most 4,000 characters. Change a card with `update_topview_canvas_node` when the user asks for changes; do not add a second version. This is free.
+**For multi-clip video, put the plan on the Canvas.** Write the script and the clip list as text cards with `create_topview_canvas_text_node`: one card titled "Script" with every spoken word, and one card per clip with its time, picture, spoken line and sound, placed in a row from left to right where the clips will go. Read free positions from `get_topview_canvas_state`. Each card holds at most 4,000 characters. Change a card with `update_topview_canvas_node` when the user asks for changes; do not add a second version. This is free.
 
 - **Make the cards readable.** The card shows `content`; `title` is only its label. Start `content` with the heading as well and never leave it empty. Set `backgroundColor: "#1A1A1A"`, `backgroundOpacity: 1` and `color: "#FFFFFF"`, so the text stands out on the dark Canvas.
 - **Place cards from the current state.** Read `get_topview_canvas_state` again before each batch of new cards: the user may have moved things, and positions you remember can be stale. Keep one row for each kind of card (text, reference pictures, clips), extend an existing row to the right, and leave about 32 pixels between cards and about 150 between rows. Never stack cards on one spot.
@@ -35,12 +35,10 @@ Let `max` and `min` be the selected model's output limits.
 
 Canvas generation has no binding quote, so check the plan against the balance with an estimate, and test one paid step first:
 
-1. In the conversation, give the length, the number of clips, the look in one sentence, model, resolution and the number of paid generations, including keyframes and reference images. The script and the clip list are on the Canvas; say so. Estimate each kind of generation with `cost-and-approval.md` and show the sum with the plan.
+1. After creative approval, list the model, resolution, counts and estimated total for the whole request in chat using `cost-and-approval.md`. Include keyframes and reference images. Do not repeat a reviewed storyboard.
 2. If the selected entry advertises `draftMode`, offer it as a quick draft for review. Send the advertised 480 resolution value with it, and do not combine it with `extend`. A draft is for review; turning it into a full-quality render is done by the user in the Canvas web page.
-3. Ask for approval of the **first paid step only**: usually one keyframe, then one test clip.
-4. After the test clip, show it and ask once for the rest. Read its actual charge and give it with the clip; if the rest would no longer fit the balance, say so.
-
-Let the user choose between approving each paid step and letting the remaining plan run.
+3. Confirm the total once before starting unless already covered by the user's budget. Review the first keyframe and test clip for content. Keep any review stops the user requested.
+4. Show the test clip with the actual charge. Check the remaining balance. Continue within the agreed total, pausing for a price decision only for an unpriced item or an increase above that total. At the active task limit, queue the remaining work and start each ready item as a slot opens.
 
 ## 3. Bring in references
 
@@ -85,7 +83,7 @@ If a reference the work depends on cannot be attached, because it is not stored 
 - Two clips of the same subject in a row differ clearly in shot size or angle, so the join reads as a cut and not as a jump. A person who leaves the frame on the right enters the next clip from the left.
 - Start each clip in the middle of the action, and name the picture it ends on.
 
-If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once, after changing the cause and with approval. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
+If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. `REFERENCE_SIZE_LIMIT` means that the reference video has too few or too many pixels for this model, and nothing was charged: see "Preparing a file" in `media-inputs.md`. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once after correcting the cause and checking the charge against the approved total. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
 
 ### Notes for Seedance 2.5
 
@@ -145,7 +143,7 @@ These are all task types of `submit_topview_canvas_generation_task`; call one un
 
 1. Read `get_topview_canvas_timeline`. If it is empty, use it. If it already holds exactly these clips in this order, export it as it is. If it holds anything else, leave it alone and make a new one with `change_topview_canvas_timeline` (`action: "create"` and a clear `name`); pass its `timelineId` in every later call. `list_topview_canvas_timelines` shows what exists.
 2. Read each clip's real length from `get_topview_canvas_node_details`. Add the finished clips in order with `edit_topview_canvas_timeline`: `append_clip` operations with a `startMs` worked out from the real lengths, the exact `expectedTimelineEtag`, one `commandId` and 1 to 50 operations. If media details are still being read, wait the stated time and repeat the identical call. If the timeline changed in the meantime, read it again and repeat the check in step 1 before adding anything.
-3. Read the timeline back, then `submit_topview_canvas_timeline_export` with `exportType: "full_video"`, or `"all_segments"` for separate files, and the required `removeWatermark` choice. Follow `get_topview_canvas_timeline_export` until it finishes, waiting the same way. `list_topview_canvas_exports` finds earlier exports.
+3. Read the timeline back. Before exporting, ask whether to remove the watermark unless the user already chose. Set `removeWatermark` to their choice. For `full_video`, `false` stamps PREVIEW ONLY across the whole picture, suitable for review only. Use `true` for clean output. Report any plan restriction or charge the export returns. Call `submit_topview_canvas_timeline_export` with `exportType: "full_video"` or `"all_segments"` for separate files. Follow `get_topview_canvas_timeline_export` until it finishes, waiting the same way. `list_topview_canvas_exports` finds earlier exports.
 4. Compare the length of the export with the plan before calling it finished.
 
 Clips can only be added whole and in order. To use part of a clip, save that time range as its own clip first, where section 4 says it is offered. Captions, transitions, volume and mixing are not available through these tools, and neither is trimming on the timeline. Say so early and point to the Canvas web editor; never promise a captioned or mixed master.

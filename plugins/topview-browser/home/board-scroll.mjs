@@ -132,11 +132,28 @@ export function createScrollPager({ getId, pageSize = 24 } = {}) {
     return snapshot();
   }
 
+  function prependItems(rows) {
+    const list = Array.isArray(rows) ? rows : [];
+    const unique = [];
+    for (const row of list) {
+      const id = getId(row);
+      if (id == null || id === "" || seen.has(id)) continue;
+      seen.add(id);
+      unique.push(row);
+    }
+    if (unique.length > 0) {
+      items = unique.concat(items);
+      if (status === "empty") status = hasMore ? "idle" : "done";
+    }
+    return { unique, ...snapshot() };
+  }
+
   return {
     reset,
     load,
     snapshot,
     patchItems,
+    prependItems,
     get items() { return items; },
     get status() { return status; },
     get hasMore() { return hasMore; },
@@ -169,8 +186,56 @@ export function mergeLoadedTaskStatuses(items, updates, getId) {
       ...item,
       status: fresh.status ?? item.status,
       mediaType: fresh.mediaType ?? item.mediaType,
+      ...(fresh.result !== undefined ? { result: fresh.result } : {}),
+      ...(fresh.customName !== undefined ? { customName: fresh.customName } : {}),
     };
   });
+}
+
+export function statusPollPageCount(loadedPageNo, itemCount, pageSize = 24) {
+  const size = Math.max(1, Number(pageSize) || 24);
+  const loaded = Math.max(0, Number(loadedPageNo) || 0);
+  const byCount = itemCount > 0 ? Math.ceil(itemCount / size) : 0;
+  return Math.max(loaded, byCount);
+}
+
+export function parseTaskCreatedAtMs(task) {
+  const raw = task?.gmtCreate ?? task?.createTime ?? task?.createdAt;
+  if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+  if (typeof raw === "string" && raw) {
+    const parsed = Date.parse(raw);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return Number.NaN;
+}
+
+export function maxTaskCreatedAtMs(items, floorMs = null) {
+  let max = Number.isFinite(floorMs) ? floorMs : null;
+  for (const item of items || []) {
+    const ts = parseTaskCreatedAtMs(item);
+    if (Number.isFinite(ts) && (max === null || ts > max)) max = ts;
+  }
+  return max;
+}
+
+export function selectNewExternalRows(rows, seenIds, minCreatedAtMs = null, getId = (t) => t?.boardTaskId || t?.taskId) {
+  const fresh = [];
+  let reachedBoundary = false;
+  for (const row of rows || []) {
+    const id = getId(row);
+    if (id == null || id === "") continue;
+    if (seenIds.has(id)) {
+      reachedBoundary = true;
+      continue;
+    }
+    const ts = parseTaskCreatedAtMs(row);
+    if (Number.isFinite(minCreatedAtMs) && Number.isFinite(ts) && ts < minCreatedAtMs) {
+      reachedBoundary = true;
+      continue;
+    }
+    fresh.push(row);
+  }
+  return { fresh, reachedBoundary };
 }
 
 /**

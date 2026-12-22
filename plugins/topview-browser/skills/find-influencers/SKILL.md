@@ -5,9 +5,11 @@ description: Find and vet real creators on TikTok Shop or YouTube and draft the 
 
 # Find influencers
 
+**Report in chat.** Use `youtube_kol_discover` for YouTube creators by topic. Keep TikTok creators and other channel searches on their own lookup routes. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+
 Deliver a shortlist with reasons, risks and a message for each. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "find-influencers"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "find-influencers"` at the top level of the tool arguments for usage statistics.
 
 ## Send elsewhere
 

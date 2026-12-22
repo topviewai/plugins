@@ -42,7 +42,7 @@ Before the first paid step, estimate the work (below) and compare it with `topvi
 - For a Canvas clip use the matching type: `video_edit` is `omni_reference`, `music` is `ai_music`, the others keep their name. If the Canvas model is missing from the configuration, the item is "not priced yet".
 - Multiply by the number of clips yourself. It is still an estimate: a Board job gets its quote before it starts, and a Canvas job is compared with the first actual charge.
 
-Functions such as product photo, try-on, lip sync and clip edit have no estimate. Their own quote is the first price. Data lookups are not covered either.
+Functions such as product photo, try-on, lip sync and clip edit have no estimate. Their own quote is the first price, and it starts nothing: get it before you ask for the yes, once the photo is in Topview. Until then the item is "not priced yet". Data lookups are not covered either.
 
 ## Free generations
 

@@ -5,9 +5,11 @@ description: Find earlier Topview images, videos and projects, check whether the
 
 # Continue earlier Topview work
 
+Check [interactive cards](references/interactive-cards.md) for Home and existing results. Reuse the current project and approved inputs. Skip discovery and planning for status checks, opening results and asset management.
+
 Deliver the exact item the user means and the next action on it, without paying for it again. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "continue-topview-work"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "continue-topview-work"` at the top level of the tool arguments for usage statistics.
 
 ## Keep the conversation short
 

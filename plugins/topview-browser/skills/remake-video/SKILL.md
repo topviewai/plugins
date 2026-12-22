@@ -28,13 +28,16 @@ Several openings on one ad belong to `$ad-hook-variants`. No reference chosen ye
 
 ## Steps
 
-1. **Get the source.** The footage itself must be in Topview; follow [media inputs](references/media-inputs.md). A link is not enough. Without the file, offer to build the plan from their description, and say it is based on the description.
+1. **Get the source.** The footage itself must be in Topview; follow [media inputs](references/media-inputs.md). A link is not enough: for a TikTok link, or a video just found with `$find-viral-videos`, download the file and upload it yourself, as "Links" there describes, and do not ask the user to save it. When no file can be had, offer to build the plan from their description, and say it is based on the description. Ask in the same message for what the new version cannot do without, and only for what is missing:
+   - a product: clear photos, and one of every state the video shows, such as open, folded or poured;
+   - a place people visit or a service they book: the name, the area, the offer, how to book, and a photo of the inside or of the work;
+   - an app: one screenshot for each feature the source shows.
 2. **Choose how close** with [closeness and breakdown](references/closeness-and-breakdown.md): same style with new content, or same structure and shots with declared replacements.
 3. **Break it down**: length, shots, opening, speech, pace, style. Mark what you observed and what you infer. If the user swaps the source video later, break down the new one and plan again; nothing from the old one carries over. If you cannot view or hear the video here, say so and ask for the transcript and shot notes.
-4. **Write the new version** in full, with every spoken line, and beside it what is kept and what is replaced.
+4. **Write the new version** in full, with every spoken line and, for an ad, the words on screen, and beside it what is kept and what is replaced. For an ad, follow [ad script craft](references/ad-script-craft.md), and mark each selling point the user gave as shown, only said, or left out; the most important one is shown. Match the source's words a second ([long clips](references/long-clips.md)). For a visit or a booking, the close says where and how. Keep the length of the source unless the user names one; if you suggest a shorter cut, say what it leaves out and give the price of both.
 5. **Put the shot plan on the Canvas, and give the outline in the reply** ([cost and approval](references/cost-and-approval.md)): length and number of shots. Include the reference video in the estimate, because it can change the price.
 6. **Produce on a Canvas** with [Canvas production](references/canvas-production.md); see [module routing](references/module-routing.md). Closeness and breakdown covers which reference each clip uses.
-7. **Check** against the kept and replaced lists, then deliver. Look for anything left over from the source: its brand, logo or packaging, and platform elements such as a username or a progress bar. Check that the number of people is as planned.
+7. **Check** against the kept and replaced lists, then deliver. Look for anything left over from the source: its brand, logo or packaging, and platform elements such as a username or a progress bar. Put each new shot beside the same shot of the source. Check that the number of people is as planned, and read every word and number on screen and on the product, zoomed in. When a shot that was made as its own clip is wrong, make only that clip again, not the whole video. Usually leave the reference video out of it, so that nothing from the source comes over.
 
 ## Do not
 

@@ -7,8 +7,11 @@
       "scopes": [
         "mcp:tools"
       ],
+      "disabled_tools": [
+        "topview_show_research"
+      ],
       "http_headers": {
-        "X-Topview-Plugin-Version": "1.1.11",
+        "X-Topview-Plugin-Version": "1.1.12",
         "X-Topview-Plugin-Client": "codex"
       }
     }

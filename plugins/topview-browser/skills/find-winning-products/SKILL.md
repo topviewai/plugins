@@ -5,9 +5,11 @@ description: Find products worth selling when no marketplace is chosen, or compa
 
 # Find winning products
 
+**Report in chat.** Compare only the requested markets. Use `td_item_v2_search` for TikTok Shop, `asin_list` for Amazon and `queryshopeeitemdata` for Shopee. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+
 Deliver a short, evidence-based decision: which product, on which marketplace, what could go wrong, and the first ad to make. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "find-winning-products"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "find-winning-products"` at the top level of the tool arguments for usage statistics.
 
 ## Send elsewhere
 

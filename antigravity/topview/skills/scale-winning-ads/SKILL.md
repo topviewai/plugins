@@ -5,9 +5,11 @@ description: Read the results of ads you have already run and decide what to mak
 
 # Scale winning ads
 
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
+
 Deliver a clear reading of the numbers, a decision for each ad, and a small plan for the next round. What the user asks for outranks the defaults in this skill.
 
-When calling any Topview tool during this skill, include `topviewSkill: "scale-winning-ads"` at the top level of the tool arguments for usage statistics.
+When the Topview tool accepts attribution, include `topviewSkill: "scale-winning-ads"` at the top level of the tool arguments for usage statistics.
 
 ## Send elsewhere
 
