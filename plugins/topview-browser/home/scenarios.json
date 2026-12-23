@@ -17,7 +17,7 @@
     "name": "scenes.replicate.name",
     "desc": "scenes.replicate.desc",
     "type": "replicate",
-    "skill": "remake-video",
+    "skill": "video-remake",
     "route": "video-replication",
     "prompt": "scenes.replicate.prompt",
     "reply": "scenes.replicate.reply",
@@ -111,7 +111,7 @@
       14,
       90
     ],
-    "skill": "edit-existing-video",
+    "skill": "video-remake",
     "route": "video-element-editing",
     "prompt": "scenes.film-recast.prompt",
     "reply": "scenes.film-recast.reply",

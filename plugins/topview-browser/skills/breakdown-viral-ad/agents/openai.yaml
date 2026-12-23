@@ -1,0 +1,13 @@
+interface:
+  display_name: "Break down a winning ad"
+  short_description: "Shot-by-shot breakdown of one winning ad"
+  default_prompt: "Use $breakdown-viral-ad to break down this TikTok ad shot by shot: [link]"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

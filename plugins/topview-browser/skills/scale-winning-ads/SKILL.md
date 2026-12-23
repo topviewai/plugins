@@ -29,7 +29,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "scale-winning
 | Change | Skill |
 |-|-|
 | New openings, presenter, place or length | `$ad-hook-variants` |
-| Another product, person or background in the same video | `$edit-existing-video` |
+| Another product, person or background in the same video | `$video-remake` |
 | Another platform or shape | `$adapt-ads-for-platforms` |
 | A new language with a presenter | `$ugc-video-ads` |
 | A new reason to buy | `$ad-angles` |

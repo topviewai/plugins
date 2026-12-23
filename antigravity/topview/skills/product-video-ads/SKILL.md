@@ -26,7 +26,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - Not sure what the ad should say, or several directions: `$ad-angles`
 - A finished ad for other platforms or shapes: `$adapt-ads-for-platforms`
 - A video for an Amazon, Shopify or other product page: `$product-listing-kit`
-- "Make it like this video": `$remake-video`
+- Make an ad like a specific video or replace a product in existing footage: `$video-remake` before offering ad templates.
 - No product chosen yet: `$find-winning-products`
 - Looking for ads to learn from first: `$find-viral-videos`
 

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Ads data sync"
+  short_description: "Daily read-only ad data sync into Ads Studio"
+  default_prompt: "Use $ads-data-sync to connect my ad accounts to my Ads Studio project"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

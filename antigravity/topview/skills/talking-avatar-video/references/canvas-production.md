@@ -1,6 +1,6 @@
 # Making multi-clip videos on a Canvas
 
-Use this for videos longer than one generation, up to 10 minutes, for joined clips, and for work that starts from a reference video. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
+Use this for videos longer than one generation, up to 10 minutes, and for joined clips. For a reference remake or motion transfer, use these steps when the MCP Skill `video-remake` selects Canvas. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
 
 ## 1. Plan first, free of charge
 
@@ -119,7 +119,7 @@ Read the options for the type first, pass the item through `inputs`, and treat e
 | New light on a still | `relight` | `portal_canvas_relight_image` |
 | Clearer, better-looking faces in a portrait | `enhance_portrait` | `portal_canvas_enhance_portrait` |
 | Another facial expression, same person | `expression_adjust` | `portal_canvas_adjust_expression` |
-| A still split into a background and separate layers, each its own card | `layer_separation` | `portal_canvas_separate_image_layers` |
+| A still split into a background and separate layers that stay editable in one card | `layer_separation` | `portal_canvas_separate_image_layers`. See "Change one part of a still with layers" |
 | Another frame shape for a clip | `crop_video` | `portal_canvas_crop_video` |
 | Burned-in subtitles, captions or a logo removed from a clip | `video_remove_watermark` | `portal_canvas_remove_video_watermark`. `parameters.mode` is `auto`, `inside_region` or `outside_region`; the last two also need `regionX`, `regionY`, `regionWidth` and `regionHeight` (0-1 of the frame). `auto` clears the whole frame and can remove subtitles. Use `inside_region` around a mark to keep other subtitles, or `outside_region` to keep the boxed area |
 | A time range of a clip, or one frame as a still | `extract_video_clip`, `capture_video_frame` | Only where this connection lists one, or the live options return the type |
@@ -127,6 +127,18 @@ Read the options for the type first, pass the item through `inputs`, and treat e
 | Vocals and background sound of a clip as separate tracks | `audio_separation` | Only where this connection lists one, or the live options return the type |
 
 Cropping changes the picture area, not the length.
+
+#### Change one part of a still with layers
+
+Use this to move, resize, hide, swap or redraw one element, such as a logo or a product, while the rest stays as it is. It needs the image layer tools: when `get_topview_canvas_image_layers` is not listed, make the change with `image_edit` instead, or split the still and let the user edit the card on the website.
+
+1. **Split.** Name the elements to separate in `prompt`. The price is per returned picture, background included: 0.2 credits each at 1K, 0.3 at 2K. 4 credits (1K) or 6 (2K) are held at the start and the rest comes back, so the balance must cover that. The result is one image layer card.
+2. **Read** the card with `get_topview_canvas_image_layers` until `status` is `ready`. Look at the previews before choosing a layer; names can be wrong. If only a background came back, say so and split again only with a clearer prompt and the user's yes.
+3. **Edit** with `edit_topview_canvas_image_layers`: put all changes in one call with the latest `layersUpdatedAt`. If the card changed meanwhile, nothing was written; read it again and repeat what is still wanted. To swap in another picture, it must be an image card on this Canvas with a transparent background. For a white-background picture: upload it for a file ID (`media-inputs.md`), run `topview_remove_background`, call `topview_query_task` with `needCloudFrontUrl: false` and `shortenUrls: false`, then pass `bgRemovedImagePath` to `create_topview_canvas_media_node`. The default link expires and cannot be used as a layer. Hide a layer rather than delete it; `delete_topview_canvas_image_layers` cannot be undone and is only for when the user asks to delete.
+4. **Redraw** a layer only when moving or swapping cannot do it. `inpaint_topview_canvas_image_layer` is a new paid step (it uses a free GPT Image 2.5 generation from `topview_get_mcp_free_quota` while any are left, then 0.3 credits each time), so it needs the user's yes. The new version sits above the original, which is hidden and can be shown again.
+5. **Merge** with `merge_topview_canvas_image_layers`, free of charge. Open the merged picture and check edges, position and text before showing it. After more edits, pass the earlier merged card as `mergedNodeId` so the same card is updated.
+
+A layer card made from a video frame can be read and edited, but not redrawn or merged here; the user finishes it on the website.
 
 These are all task types of `submit_topview_canvas_generation_task`; call one unsupported only after the live options leave it out. Operations on a video (`video_upscale`, `video_depth`, `video_remove_watermark`, `extract_video_clip`, `capture_video_frame`) measure the clip first. If one fails with `SOURCE_NOT_READY` or `REFERENCE_MEDIA_UNAVAILABLE`, wait 8 to 10 seconds and retry with the same `commandId`; if it fails again, upload the file to the Canvas again and use the new card. `video_depth` takes clips up to 15 seconds on the free path and up to 60 seconds on paid accounts.
 

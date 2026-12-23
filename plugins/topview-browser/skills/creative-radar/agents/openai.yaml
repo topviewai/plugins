@@ -1,0 +1,13 @@
+interface:
+  display_name: "Creative radar"
+  short_description: "Daily trend and competitor-ad radar for Ads Studio"
+  default_prompt: "Use $creative-radar to set up a daily creative radar for my Ads Studio project"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

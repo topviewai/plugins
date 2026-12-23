@@ -21,7 +21,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Send elsewhere
 
-- Change the product, person, background or speech in the video: `$edit-existing-video`
+- Swap a product, person or background in footage: `$video-remake`. Change speech alone: `$edit-existing-video`.
 - Different openings or presenters to test: `$ad-hook-variants`
 - Pictures and video for a product page: `$product-listing-kit`
 - There is no finished ad yet: `$product-video-ads` or `$ugc-video-ads`

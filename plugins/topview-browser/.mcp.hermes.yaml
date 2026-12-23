@@ -5,7 +5,7 @@
       "auth": "oauth",
       "enabled": true,
       "headers": {
-        "X-Topview-Plugin-Version": "1.1.13",
+        "X-Topview-Plugin-Version": "1.1.14",
         "X-Topview-Plugin-Client": "hermes"
       }
     }

@@ -59,7 +59,7 @@ The timings are a starting point; a format in `ad-formats.md` may set its own.
 
 ## Write the whole script
 
-Write it so the user can approve it line by line. Every spoken word is written out, never "she talks about the benefits". On a Canvas, put the table on a text card (`workspace-view.md`) and give only the opening line and the length in the conversation. For a Board job, give it in the conversation as one short line per beat: time, picture, exact spoken line.
+Write it so the user can approve it line by line. Every spoken word is written out, never "she talks about the benefits". On a Canvas, put the table on a text card (`workspace-view.md`) and give only the opening line and the length in the conversation. In an Ads Studio project, the strategy and the table go into the ad's plan card on the Concepts board instead: the strategy as `brief`, opening variants as `hooks`, each row as one of `shots` (`time`, `visual`, `voice`, `text`, `sound`). For a Board job, give it in the conversation as one short line per beat: time, picture, exact spoken line.
 
 | Time | Picture and action | Exact spoken line (speaker, tone) | On-screen text | Sound |
 |-|-|-|-|-|

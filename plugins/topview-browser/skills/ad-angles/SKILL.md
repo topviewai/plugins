@@ -23,7 +23,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 - The direction is clear and one ad is wanted: `$product-video-ads`, or `$ugc-video-ads` with a presenter
 - One direction, several versions: `$ad-hook-variants`
-- What competitors are running: `$find-viral-videos`
+- What competitors are running: library skill `spy-on-competitors`, or `$find-viral-videos` when the library does not have it
 - Numbers from ads that already ran: `$scale-winning-ads`
 - No product chosen yet: `$find-winning-products`
 

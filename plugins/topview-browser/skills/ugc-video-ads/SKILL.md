@@ -25,7 +25,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - Several versions of one ad: `$ad-hook-variants`
 - Not sure what the ad should say, or several directions: `$ad-angles`
 - Finding real people to work with: `$find-influencers`
-- Copying the structure of an existing ad: `$remake-video`
+- Copying a reference ad or swapping the presenter in existing footage: `$video-remake` before choosing a template.
 - One presenter reading a long script to camera from a photo, without scenes: `$talking-avatar-video`
 
 ## Pick the format

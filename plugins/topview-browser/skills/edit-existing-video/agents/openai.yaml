@@ -1,7 +1,7 @@
 interface:
-  display_name: "Recast or edit a video"
-  short_description: "Swap one thing and keep the rest"
-  default_prompt: "Use $edit-existing-video to replace the product in my video and keep everything else the same."
+  display_name: "Edit an existing video"
+  short_description: "Trim, join, extend or clean up a clip"
+  default_prompt: "Use $edit-existing-video to trim the first two seconds of my video and keep the sound in sync."
 dependencies:
   tools:
     - type: "mcp"

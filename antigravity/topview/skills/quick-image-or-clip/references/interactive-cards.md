@@ -4,6 +4,8 @@ Use tools offered in this session. Use cards when the conversation can display t
 
 ## Before choosing a tool
 
+For a reference remake, video swap or motion transfer, use `$video-remake`. It loads the MCP Skill `video-remake` before planning. For each new remake call `search_skills` with `req.skillName=video-remake`, then `read_skill` with the returned `req.skillId` and `req.version`. Reuse the loaded method for revisions. Skip the optional template choice below, even for an ad or a precise swap. Keep the normal cost and confirmation steps.
+
 - Honor a supported workspace the user specifies, then the existing project. For new work, choose the workspace that fits the deliverable. One independent operation fits Board even with several inputs. Linked work such as a coordinated product set, a keyframe followed by a clip or a two-minute film fits Canvas. Prefer Drama Studio for recurring episodes. Keep specialist tools available. Research and writing alone need no workspace.
 - Inspect the actual source before describing its contents. If missing, ask in chat and wait. A product concept can use supplied facts before a photo arrives.
 

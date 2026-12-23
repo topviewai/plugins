@@ -1,0 +1,13 @@
+interface:
+  display_name: "Ads Studio"
+  short_description: "Keep a product's ads in one shared project"
+  default_prompt: "Use $operate-topview-ad-studio to set up an ad project for my product and show me a sample first."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

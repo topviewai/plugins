@@ -1,0 +1,13 @@
+interface:
+  display_name: "Ads publish"
+  short_description: "Publish Ads Studio finals with your own agent"
+  default_prompt: "Use $ads-publish to publish my confirmed Ads Studio finals"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

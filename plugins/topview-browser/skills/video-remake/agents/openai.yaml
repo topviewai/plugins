@@ -1,0 +1,13 @@
+interface:
+  display_name: "Remake a video"
+  short_description: "Match a reference, swap elements or copy motion"
+  default_prompt: "Use $video-remake to remake this video with my product, keeping the original pacing."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

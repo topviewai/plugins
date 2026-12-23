@@ -8,8 +8,15 @@
 | Amazon | Categories, products, competitors, keywords, traffic, reviews, trademarks | Seller Central orders, stock, ads or profit |
 | Shopee | Categories, products, shops, brands, search words | Reviews, videos, creators, the user's own shop account |
 | YouTube | Creator channels by topic, or by country and size | Audience age or country, sales, contact details |
+| Social (`use_social_data`) | Public posts on TikTok, YouTube, Instagram, Reddit, Threads and Pinterest; the Meta and Google ad libraries | X, TikTok Creative Center, pages behind a login, ad spend or results |
 
-There is no lookup for Instagram, Facebook, Shopify, Etsy, eBay, Lazada or Walmart. Say so, then work from links, exports or public pages the user gives.
+There is no lookup for X, Facebook posts other than ads, Shopify, Etsy, eBay, Lazada or Walmart. Say so, then work from links, exports or public pages the user gives.
+
+## Social data
+
+Which `social_*` or `pinterest_*` lookup to call, its limits, when to browse and how to fetch a video file: library skill `choose-data-tools` (`search_skills` with that `skillName`, then `read_skill` with every section in `items`). TikTok Shop products, sales and shop videos stay on `use_tiktok_data`.
+
+When the library has no skill of that name, or of another name a skill here points to (`catch-trends-early`, `spy-on-competitors`), do the step yourself: use the `social_*` and `pinterest_*` lookups the current list contains, by their own input descriptions, then the platforms' public pages, and ask for the file when a video cannot be opened. When those lookups are not listed either, say which platforms are not covered here and answer from the rest.
 
 ## Topview data first, web pages second
 
@@ -33,8 +40,8 @@ For TikTok Shop, use the installed research Skill when it covers the question. F
 
 The lookup tables in this skill give base names. The tool list in the conversation shows them in one of two ways:
 
-- **Each lookup is its own tool**, with the platform in front: `portal_tiktok_`, `portal_amazon_`, `portal_shopee_` or `portal_youtube_kol_` plus the base name. Call it directly with the input it shows.
-- **One entry tool per platform**: `use_tiktok_data`, `use_amazon_data`, `use_shopee_data` or `use_youtube_kol`. Read its list, read the exact input with `get_tool_schema`, then run the lookup with `call_tool`, giving `name`, `domain` (`tiktok`, `amazon`, `shopee`, `youtube_kol`) and `arguments`.
+- **Each lookup is its own tool**, with the platform in front: `portal_tiktok_`, `portal_amazon_`, `portal_shopee_` or `portal_youtube_kol_` plus the base name (social tools: `portal_` plus the full name). Call it directly with the input it shows.
+- **One entry tool per platform**: `use_tiktok_data`, `use_amazon_data`, `use_shopee_data`, `use_youtube_kol` or `use_social_data`. Read its list, read the exact input with `get_tool_schema`, then run the lookup with `call_tool`, giving `name`, `domain` (`tiktok`, `amazon`, `shopee`, `youtube_kol`, `social`) and `arguments`.
 
 For `call_tool`, follow the exact schema. TikTok Shop videos (`td_item_video_v2_search`), TikTok Shop products (`td_item_v2_search`) and YouTube topic discovery (`youtube_kol_discover`) use `arguments.req`. Amazon (`asin_list`) and Shopee (`queryshopeeitemdata`) take fields directly in `arguments`. Query each page once. After a timeout check for existing results before retrying.
 

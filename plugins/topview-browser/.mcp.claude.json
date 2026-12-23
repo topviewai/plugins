@@ -3,7 +3,7 @@
     "type": "http",
     "url": "https://mcp-browser.topview.ai",
     "headers": {
-      "X-Topview-Plugin-Version": "1.1.13",
+      "X-Topview-Plugin-Version": "1.1.14",
       "X-Topview-Plugin-Client": "claude"
     }
   }

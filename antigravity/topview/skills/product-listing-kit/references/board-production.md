@@ -4,7 +4,7 @@ Use this for still images, image edits and any video that one generation can cov
 
 ## What can be made
 
-`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`. A new video that follows a reference video, several joined clips or a separate audio track belong on a Canvas. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
+`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`. For a reference remake follow the MCP Skill `video-remake` first. Use Canvas for joined clips or a separate audio track. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
 
 ## Steps
 

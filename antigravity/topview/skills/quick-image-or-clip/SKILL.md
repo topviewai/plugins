@@ -1,6 +1,6 @@
 ---
 name: quick-image-or-clip
-description: Make or edit one image, animate a photo, turn text into one short clip, or have a person in a picture copy a video's dance. Use for "animate this photo", posters, photo edits and photo face swaps. Not for product photos (use product-photos), several clips (use script-to-video) or video edits (use edit-existing-video).
+description: Make or edit one image, animate a photo or turn text into a short clip. Use for posters, photo edits and face swaps in stills. For motion copied from a video or a video swap use video-remake. For ordinary video edits use edit-existing-video.
 ---
 
 # Quick image or clip
@@ -22,7 +22,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - A real product must stay accurate: `$product-photos` for stills, `$product-video-ads` for ads
-- Changing, extending or adding speech to a finished video: `$edit-existing-video`
+- A reference remake, video swap or copying moves from a video onto a photo: `$video-remake` reads the MCP Skill `video-remake` first.
+- Trimming, extending or adding speech to a finished video: `$edit-existing-video`
 - Several scenes, or longer than one generation: `$script-to-video`
 - A scene from a drama series: `$topview-drama-studio`
 - A presenter speaking a whole script to camera: `$talking-avatar-video`
@@ -45,7 +46,7 @@ When the user wants a template or a proven look, list them with `topview_list_bo
 
 ## Editing a picture
 
-Most edits are an `image_edit` with a sentence that says what stays and what changes. Use [Board functions](references/board-functions.md) when the request is exactly one of its jobs: replace words in the picture, repaint one area, swap only a face, another camera angle, new light, crop, or a higher resolution. They change less of the rest. Turning a picture, cutting it into tiles, joining pictures into a grid and reading its main colors are free there. A cut-out with a transparent background is a separate task, described there with the product functions. On a Canvas, [Canvas production](references/canvas-production.md) also offers clearer faces, another facial expression and splitting a still into layers.
+Most edits are an `image_edit` with a sentence that says what stays and what changes. Use [Board functions](references/board-functions.md) when the request is exactly one of its jobs: replace words in the picture, repaint one area, swap only a face, another camera angle, new light, crop, or a higher resolution. They change less of the rest. Turning a picture, cutting it into tiles, joining pictures into a grid and reading its main colors are free there. A cut-out with a transparent background is a separate task, described there with the product functions. On a Canvas, [Canvas production](references/canvas-production.md) also offers clearer faces, another facial expression, and layers: split a still, then move, swap or redraw one element such as a logo and merge it back.
 
 ## Animating a photo
 
@@ -56,14 +57,6 @@ Most edits are an `image_edit` with a sentence that says what stays and what cha
 - For a loop, ask for motion that repeats, such as water, steam or a sway, and use the photo as the last frame too when the model accepts one.
 - Use a second picture as the last frame only when the chosen model's options accept it.
 - A very short request may be below the model's minimum length. Say so, use the minimum, and place the action in the seconds the user asked for.
-
-## Copying moves from a video
-
-When a person or character from a picture should do the moves of a video, such as a dance, a gesture or a walk:
-
-1. Make it on a Canvas with motion control ([Canvas production](references/canvas-production.md)): the picture as the only `reference_image`, the video as the only `reference_video`. Read the longest source video and the price from the live options for `motion_control`.
-2. Frame the picture like the video: the whole body for a dance, the upper body for a gesture. The prompt describes the setting and style; the moves come from the video.
-3. Show one plan, and submit with `portal_canvas_generate_motion_control_video` after the yes.
 
 ## Several at once
 

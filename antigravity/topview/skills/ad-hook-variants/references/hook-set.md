@@ -2,7 +2,7 @@
 
 ## Make the openings really different
 
-Change the reason to stop, not only the wording. Pick different rows.
+Change the reason to stop, not only the wording: the picture, the on-screen text and the spoken line change together. Swapping the caption over the same shot is not a new opening. Pick different rows.
 
 | Type | First frame | Line pattern |
 |-|-|-|
