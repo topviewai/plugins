@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.13",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.13/topview-plugin-1.1.13.plugin",
-  "sha256": "bb363875850ccbebd1e4f6e75011df8ff0fa8e6e79486dfb0fb28f4c9a487416",
-  "sizeBytes": 814756,
-  "publishedAt": "2026-12-22T14:04:31Z",
-  "releaseNotes": "Topview Browser 1.1.13: clearer wording for how find-viral-videos gets the TikTok videos it watches; the features are the same as in 1.1.12. Install the .plugin and connect topview-browser."
+  "version": "1.1.14",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.14/topview-plugin-1.1.14.plugin",
+  "sha256": "4a6116c39d79a731ea1efeba2f4cadf0bc3432a7d5e276cca7938731b1d023a1",
+  "sizeBytes": 954358,
+  "publishedAt": "2026-12-23T10:34:45Z",
+  "releaseNotes": "Topview Browser 1.1.14: Ads Studio Skills for running a product's ads in one project, viral ad breakdowns and competitor research; remake-video is now video-remake. Install the .plugin and connect topview-browser."
 }
