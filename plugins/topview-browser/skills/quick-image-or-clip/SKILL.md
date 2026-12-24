@@ -24,7 +24,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - A real product must stay accurate: `$product-photos` for stills, `$product-video-ads` for ads
 - A reference remake, video swap or copying moves from a video onto a photo: `$video-remake` reads the MCP Skill `video-remake` first.
 - Trimming, extending or adding speech to a finished video: `$edit-existing-video`
-- Several scenes, or longer than one generation: `$script-to-video`
+- Several clips of one story, such as a shot list or the next scene, or longer than one generation: `$script-to-video`
 - A scene from a drama series: `$topview-drama-studio`
 - A presenter speaking a whole script to camera: `$talking-avatar-video`
 - A whiteboard sketch, a 3D world or a 3D stage: `$sketch-and-3d-scenes`
@@ -60,4 +60,4 @@ Most edits are an `image_edit` with a sentence that says what stays and what cha
 
 ## Several at once
 
-Different pictures or clips can be made together after the user approved the list. Variations of one prompt are an output count. Neither is a way to compare model prices.
+Pictures or clips that have nothing to do with each other can be made together on the Board after the user approved the list. When they belong together, such as a matching set or the same character again, it is a project: use a Canvas with [Canvas production](references/canvas-production.md), as [module routing](references/module-routing.md) explains. Variations of one prompt are an output count. Neither is a way to compare model prices.

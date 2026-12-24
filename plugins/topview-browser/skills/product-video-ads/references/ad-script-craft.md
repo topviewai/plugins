@@ -139,7 +139,7 @@ Look at the first, middle and last frame of every clip next to the original prod
 
 Report the result as "matches", "differs: …" or "could not check: …", and say what you looked at.
 
-Suggest a redo only for an accuracy fault: a wrong product or label, extra text, a wrong speaker or a missing line, a frozen picture. For a matter of taste, show the result with a short note and let the user decide. A redo follows the retry rule of the production reference, and starts from the approved hero frame or the original photo, never from the faulty result. Simplify first: a shorter line, fewer beats, one cause changed at a time.
+Suggest a redo only for an accuracy fault: a wrong product or label, extra text, a wrong speaker or a missing line, a frozen picture. For a matter of taste, show the result with a short note and let the user decide. A redo follows "Another try" in the production reference, and starts from the approved hero frame or the original photo, never from the faulty result. Simplify first: a shorter line, fewer beats, one cause changed at a time.
 
 | Fault | Change in the next prompt |
 |-|-|

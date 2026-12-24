@@ -47,8 +47,8 @@ Recommend the opening first: it usually decides whether people stay, and it cost
 3. **Review the versions together.** On Canvas keep the detailed lines with the project. One text card per version, next to the shared part, with its exact lines. Use one brief for a production set or a short reply for writing alone. Include what stays, how many versions and what will be generated ([cost and approval](references/cost-and-approval.md)). For openings list each version's first line and first picture, and say plainly that three versions need one body and three openings, not three full ads. Let the user drop any version.
 4. **Approve one still for each version** before paying for video. Get references from [media inputs](references/media-inputs.md).
 5. **Produce** one version first. Show it for creative review, then continue within the approved total. [Module routing](references/module-routing.md) explains the choice:
-   - Openings, or anything joined: [Canvas production](references/canvas-production.md), then assemble each version on its own timeline as in the hook set reference.
-   - Versions that are each one complete clip: [Board production](references/board-production.md).
+   - Versions of one ad are one project: make them on one Canvas with [Canvas production](references/canvas-production.md), also when each version is one complete clip. When the user chose a Board, follow [Board production](references/board-production.md).
+   - Openings, or anything joined: assemble each version on its own timeline as in the hook set reference.
 6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet with one line on what a win by each version would tell the user.
 
 ## First reply

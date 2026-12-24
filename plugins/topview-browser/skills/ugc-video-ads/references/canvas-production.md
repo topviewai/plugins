@@ -85,6 +85,21 @@ If a reference the work depends on cannot be attached, because it is not stored 
 
 If the options expired, read them again and use the new version. If parameters are rejected, fix the named fields. `REFERENCE_SIZE_LIMIT` means that the reference video has too few or too many pixels for this model, and nothing was charged: see "Preparing a file" in `media-inputs.md`. Reuse a `commandId` only to repeat an identical submission whose outcome is unknown. Retry a failed clip at most once after correcting the cause and checking the charge against the approved total. If cards overlap, use `normalize_topview_canvas_layout`, with the `parentId` of the group when the cards are inside one.
 
+### Another try
+
+For a result that came out wrong, and not for one more version beside a good one. Look at the result first, compare it with the request, and name in a few words what is wrong. Change only that: keep the model, the settings and the rest of the prompt as they were. Do not send the same request again unchanged.
+
+| What is wrong | What to change |
+|-|-|
+| Framing, place or size | State the shot size, where the subject stands in the picture, what it faces and how much room is around it |
+| Something is extra, missing or mixed up | State exactly what is in the picture, with counts, then what is not |
+| A person or character looks wrong | Attach a correct picture of them, or a clearer and closer one if a picture was already attached |
+| Hands, body or pose | Say what each hand does and what the body rests on; one simpler action |
+| Style, colour or light | Name the light source, its side and the palette, or attach a picture with the right look |
+| Movement | One action and one camera move, with the picture it ends on |
+
+A new try that replaces a faulty clip goes on a new card beside the old one, so the user can compare. It needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
+
 ### Notes for Seedance 2.5
 
 Use these only when the selected model is Seedance 2.5.

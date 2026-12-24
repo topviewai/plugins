@@ -4,7 +4,7 @@ Use this for still images, image edits and any video that one generation can cov
 
 ## What can be made
 
-`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`. For a reference remake follow the MCP Skill `video-remake` first. Use Canvas for joined clips or a separate audio track. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
+`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`, and `omni_reference` for one clip that several pictures guide. For a reference remake follow the MCP Skill `video-remake` first. See "A clip from several references" for how the pictures are named. Use Canvas for joined clips or a separate audio track. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
 
 ## Steps
 
@@ -12,7 +12,7 @@ Use the [interactive steps](interactive-cards.md) for optional creative review. 
 
 1. **Read the live options.** `topview_get_generation_config` with the media `type` and exact `taskType`. Use `submitModel` exactly as returned, fill every field in `requiredSubmitFields`, and choose only from `submitParameterOptions`. With no user preference, take `modelSelectionPolicy.preferredSubmitModel`. If the model the user named is not offered, say so and propose the nearest; never switch silently.
 2. **Resolve references** with `media-inputs.md`. A product video starts from the real product photo, so it is an `image_to_video` or `image_edit` job, never a text-only one. Write a video prompt for the selected model with `video-prompt-notes.md`.
-   - A model whose `inputModes` is `startEndFrame` or `singleImage` takes only the opening picture, and the closing one where it says so. The product photo does its work in that opening picture, so check the label there. A `multiImage` model takes the product photo and other references together, but does not start on an exact frame. With an approved hero frame, use the first kind.
+   - A model whose `inputModes` is `startEndFrame` or `singleImage` takes only the opening picture, and the closing one where it says so. The product photo does its work in that opening picture, so check the label there. With an approved hero frame, use this kind. For a clip that follows the product photo and other references together, without starting on an exact frame, see "A clip from several references" below.
 3. **Quote the selected settings.** Once references are resolved, call `topview_quote_creation` once with the chosen settings in `req` and the chat `language` at the top level when offered. For a single item, use the returned confirmation card for [price approval](cost-and-approval.md) unless already covered by the user's budget. For a set, follow the batch instructions below. If a reference is missing, request it in chat first.
    - If the user named a Board, find it with `topview_list_boards` and say its name in the plan. Only its owner and editors can generate there.
    - Keep references in order. Use the live input schema for each item, for example `inputImages[].boardOutputId` or `inputImages[].projectAssetId`, `inputVideos[].storageKey` or `inputVideos[].boardOutputId`, and `inputAudios[].boardOutputId`. Never substitute upload file IDs for Board outputs. For start and end frames set `imageMode` to `startEndFrame`, first frame first.
@@ -20,9 +20,41 @@ Use the [interactive steps](interactive-cards.md) for optional creative review. 
 5. **Show the Board when this app can display web pages.** After submitting, open the returned `boardUrl` beside the conversation before you reply, following `workspace-view.md` (for example `cua.createBrowserTab("iab", boardUrl, { visible: true })` when your tools offer an in-app browser). Reuse the single Topview tab; if that tab already shows the same Board, leave it open without reloading so the user's current view is not interrupted. For a batch, open the Board only when all items share one Board. Never build a Board address yourself.
 6. **Follow the creation.** Let the returned card track progress. If needed use `topview_show_creation` with the existing `req.creationId`. Stop once complete. Wait as `workspace-view.md` describes.
 
+## A clip from several references
+
+For one clip that follows two or more pictures at once, such as a person and a place, without starting on an exact frame. `image_to_video` is different: its picture is the opening frame, with an optional last one.
+
+**Pictures only: quote it like any other clip.** Follow the steps above with `taskType` `omni_reference`:
+
+1. Read `topview_get_generation_config` with `type` `video` and `taskType` `omni_reference` for the models, lengths and number of references.
+2. Put every picture in `inputImages`, in order: a `boardOutputId` for a finished Board result, an `inputImageS3Path` for an upload. Nothing is uploaded again.
+3. Name each picture in the prompt as `<<<Image1>>>`, `<<<Image2>>>` in that order, with what it controls: the face, the outfit, the place or the product. A picture the prompt does not name is refused. Leave `imageMode` out.
+4. Quote, get the yes, submit once and follow the creation as usual.
+
+**A reference video or voice, or a quote whose `taskType` does not list `omni_reference`:** use the direct task `topview_generate_video` with `taskType` `omni_reference`, or `portal_generate_reference_video` where this connection lists that one; it already knows its type. Read the same configuration. Get a file ID for each reference ("A task that asks for a file ID" in `media-inputs.md`), name each one, such as `Image1` in `inputImages`, and write `<<<Image1>>>` in the prompt. Price it with `topview_estimate_task_credits`, get one yes in chat, submit once, and follow the `taskId` with `topview_query_task` and the same `taskType`. The result still lands on a Board: the user's default one, or the `boardId` they chose. A `boardOutputId` is not a file ID: download the picture from its Topview address and upload it for one.
+
+**The clip belongs to a project:** use its Canvas. `create_topview_canvas_media_node` takes the address of a finished Board picture, and `video_edit` with `reference_image` inputs makes the same kind of clip there.
+
+Never leave a reference out, or paste several into one picture, to fit a quote.
+
 ## Several different deliverables
 
 Confirm the item count and estimated total once in chat for the whole request. Use `topview_quote_creation_batch` with up to 12 different items in `req.items`. Use an output count for variations of one prompt. Its button can start every item, so check for existing submissions first. Use `topview_submit_creation_batch` once only for approved, unsubmitted items with a stable idempotency key per item. Follow the returned creations together. Queue remaining work at the active task limit and start it as slots open, within the count and total the user approved.
+
+## Another try
+
+For a result that came out wrong, and not for one more version beside a good one. Look at the result first, compare it with the request, and name in a few words what is wrong. Change only that: keep the model, the settings and the rest of the prompt as they were. Do not send the same request again unchanged.
+
+| What is wrong | What to change |
+|-|-|
+| Framing, place or size | State the shot size, where the subject stands in the picture, what it faces and how much room is around it |
+| Something is extra, missing or mixed up | State exactly what is in the picture, with counts, then what is not |
+| A person or character looks wrong | Attach a correct picture of them, or a clearer and closer one if a picture was already attached |
+| Hands, body or pose | Say what each hand does and what the body rests on; one simpler action |
+| Style, colour or light | Name the light source, its side and the palette, or attach a picture with the right look |
+| Movement | One action and one camera move, with the picture it ends on |
+
+Connect the new result to the old one: pass `parentCreationId` when the earlier result has a creation ID, and the labels `replaces` with its ID, `reason` with what was wrong and `take` with the number of the try. A good result that the user wants changed takes `edits` instead of `replaces`. A new try is a new generation: it needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
 
 ## Lost or slow responses
 
