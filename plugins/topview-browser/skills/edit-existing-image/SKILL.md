@@ -22,7 +22,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - A new picture from words, or a photo that should move: `$quick-image-or-clip`
-- The user's product in a new scene, on a model or in a still ad: `$product-photos`; a set for a product page: `$product-listing-kit`
+- The user's product in a new scene or on a model: `$product-photos`; a set for a product page: `$product-listing-kit`
+- A new still ad, or a finished one in other placements, headlines or offers: `$image-ads`
 - A change inside a video: `$edit-existing-video`
 
 ## Steps

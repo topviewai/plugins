@@ -1,6 +1,6 @@
 ---
 name: product-listing-kit
-description: Build the images and video for a product page on Amazon, Shopify, TikTok Shop, Etsy or similar. Use for "make my Amazon listing images", main and gallery images, A+ style visuals and listing videos. Not for social ads (use product-video-ads), a few photos (use product-photos) or research (use amazon-research).
+description: Build the images and video for a product page on Amazon, Shopify, TikTok Shop, Etsy or similar. Use for "make my Amazon listing images", main and gallery images, A+ style visuals and listing videos. Not for ads (use product-video-ads or image-ads), a few photos (use product-photos) or research (use amazon-research).
 ---
 
 # Product listing kit
@@ -21,7 +21,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Send elsewhere
 
-- An ad to stop someone scrolling: `$product-video-ads`
+- An ad to stop someone scrolling: `$product-video-ads`, or `$image-ads` for a still ad
 - One or a few photos with no product page in mind: `$product-photos`
 - Choosing what to sell: `$find-winning-products`
 - Keywords, competitors or reviews without new media: `$amazon-research` or `$shopee-research`

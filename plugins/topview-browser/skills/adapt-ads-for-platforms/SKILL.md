@@ -1,6 +1,6 @@
 ---
 name: adapt-ads-for-platforms
-description: Get a finished ad ready for each place it runs, with what happens in it unchanged. Use for "make this 9:16 and 1:1", covers, subtitles, on-screen text, end cards and post copy for TikTok, Instagram, Facebook or YouTube. Not for changing what happens in the video (use edit-existing-video).
+description: Get a finished video ad ready for each place it runs, with what happens in it unchanged. Use for "make this 9:16 and 1:1", covers, subtitles, on-screen text, end cards and post copy for TikTok, Instagram, Facebook or YouTube. Not for changing the video (use edit-existing-video) or still ads (use image-ads).
 ---
 
 # Adapt ads for platforms
@@ -25,6 +25,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - Different openings or presenters to test: `$ad-hook-variants`
 - Pictures and video for a product page: `$product-listing-kit`
 - There is no finished ad yet: `$product-video-ads` or `$ugc-video-ads`
+- A still image ad in other shapes or languages: `$image-ads`
 
 ## What can be done where
 

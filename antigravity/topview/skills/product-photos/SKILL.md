@@ -1,6 +1,6 @@
 ---
 name: product-photos
-description: Turn a plain product photo into studio, lifestyle or on-model shots or ad stills, keeping the product exact. Use for "put my product on marble", AI product photography, new backgrounds and try-ons. Not for a full product page set (use product-listing-kit) or images with no product (use quick-image-or-clip).
+description: Turn a product photo into studio, lifestyle or model shots, keeping the product exact. Use for "put my product on marble", product photography, new backgrounds, try-ons, one scene for many products. Not for ad images (use image-ads), page sets (use product-listing-kit) or no product (use quick-image-or-clip).
 ---
 
 # Product photos
@@ -22,6 +22,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - A coordinated set or video for a product page: `$product-listing-kit`
+- A picture for an ad placement, with or without words on it, an ad modelled on another ad, or several ads to test: `$image-ads`
 - A moving ad: `$product-video-ads`
 - One thing changed in a finished picture, such as an object, words, light, angle or sharpness: `$edit-existing-image`
 - A new picture that has no product to preserve: `$quick-image-or-clip`
@@ -53,15 +54,9 @@ A new angle can invent sides the photo never showed. Use a real photo of that si
 
 Say what stays, then what changes: "Keep the bottle exactly as in the reference: shape, amber glass, white label and pump. It is 15 cm tall and fills about half the frame height. Place it on wet slate beside a window, soft light from the left, shallow focus." One scene per image. Name real materials and light; leave out words such as "stunning".
 
-## A still ad modelled on another ad
+## Many products in one look
 
-The user shows a picture ad and wants one like it for their own product.
-
-1. **Take it apart:** where the product sits and how large it is, where the headline sits and how many lines it has, the background, and the small elements, such as arrows, badges, a review quote or a price tag. Say which of them make the ad work.
-2. **Write the new words** and show them with the plan: a headline of 2 to 6 words with one reason to buy, the labels, the price and the button text. Use a price, a rating or a review only as the user gave it.
-3. **Make it** with `image_edit`: the user's product photo as the product, the other ad only for the layout. Give every word in quotation marks with its position and size, and say what each arrow points at. Name what must not come over: the other brand, its product and its words.
-4. **Ask for 2K** when the picture runs as a paid ad, where the live options offer it; the default can be smaller than an ad placement needs. Give the price with it.
-5. **Read every letter** in the result and look at what the arrows point to. For several sizes or headlines, get one picture approved first.
+The same scene for each product of a range, or many shots in one style: follow [image sets](references/image-sets.md). Each picture gets its own product photo.
 
 ## Clothes and accessories on a model
 

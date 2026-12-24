@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://mcp-browser.topview.ai",
       "headers": {
-        "X-Topview-Plugin-Version": "1.1.18",
+        "X-Topview-Plugin-Version": "1.1.19",
         "X-Topview-Plugin-Client": "cursor"
       }
     }

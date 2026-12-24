@@ -1,6 +1,6 @@
 ---
 name: quick-image-or-clip
-description: Make one new image, animate a photo or turn text into a short clip. Use for posters, wallpapers and single shots. For changes to a picture the user already has use edit-existing-image. For motion copied from a video use video-remake. For video edits use edit-existing-video.
+description: Make one new image, animate a photo or turn text into a short clip. Use for posters, wallpapers and single shots. For changes to a picture the user already has use edit-existing-image. For ad images use image-ads. For motion copied from a video use video-remake. For video edits use edit-existing-video.
 ---
 
 # Quick image or clip
@@ -23,6 +23,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 - A change to a picture that already exists, including one just made here: `$edit-existing-image`
 - A real product must stay accurate: `$product-photos` for stills, `$product-video-ads` for ads
+- An ad picture with a headline, offer or button, for a feed, a story or a banner: `$image-ads`
 - A reference remake, video swap or copying moves from a video onto a photo: `$video-remake` reads the MCP Skill `video-remake` first.
 - Trimming, extending or adding speech to a finished video: `$edit-existing-video`
 - Several clips of one story, such as a shot list or the next scene, or longer than one generation: `$script-to-video`
@@ -55,4 +56,4 @@ When the user wants a template or a proven look, list them with `topview_list_bo
 
 ## Several at once
 
-Several pictures or clips are made together, in the same place, after the user approved the list. Variations of one prompt are an output count. Neither is a way to compare model prices.
+Several pictures or clips are made together, in the same place, after the user approved the list. Variations of one prompt are an output count. Neither is a way to compare model prices. A series in one style or layout, such as many illustrations in one look or one template with another subject each time, follows [image sets](references/image-sets.md): one sample first, then the list, then redos for only the weak ones.

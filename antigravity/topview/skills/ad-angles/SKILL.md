@@ -23,6 +23,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 - The direction is clear and one ad is wanted: `$product-video-ads`, or `$ugc-video-ads` with a presenter
 - One direction, several versions: `$ad-hook-variants`
+- Still image ads, made now: `$image-ads`
 - What competitors are running, as the whole question: `$find-viral-videos`
 - Numbers from ads that already ran: `$scale-winning-ads`
 - No product chosen yet: `$find-winning-products`
@@ -45,6 +46,7 @@ The next message often belongs to another skill. Open that skill before answerin
 |-|-|
 | One of the directions as an ad | `$product-video-ads`, or `$ugc-video-ads` with a presenter |
 | Several versions of one direction | `$ad-hook-variants` |
+| Still image ads for one or more directions | `$image-ads` |
 
 ## Do not
 

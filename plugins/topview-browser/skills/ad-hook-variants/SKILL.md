@@ -1,6 +1,6 @@
 ---
 name: ad-hook-variants
-description: Make several versions of one ad for testing; usually the opening changes and the body stays. Use for "give my ad three new hooks", "A/B test this ad", or other presenters, places or lengths. Not for new selling messages (use ad-angles), a single ad (use product-video-ads) or reading results (use scale-winning-ads).
+description: Make several versions of one video ad for testing; usually the opening changes, the body stays. Use for "give my ad three new hooks", "A/B test this ad", other presenters, places or lengths. Not for new messages (use ad-angles), one ad (use product-video-ads), stills (use image-ads) or results (use scale-winning-ads).
 ---
 
 # Ad hook variants
@@ -25,6 +25,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - Different reasons to buy, offers or buyers: `$ad-angles`. Those are directions, not versions.
 - Results from ads that already ran, and no decision yet: `$scale-winning-ads`
 - Other shapes for other platforms: `$adapt-ads-for-platforms`
+- Versions of a still image ad, such as other headlines, pictures or offers: `$image-ads`
 - Keeping the footage of an existing ad and swapping its product, presenter or location, including one version per replacement: `$video-remake`.
 
 ## The rule that makes it a test

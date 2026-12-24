@@ -50,7 +50,7 @@ The next message often belongs to another skill. Open that skill before answerin
 | The user then wants | Open |
 |-|-|
 | Their own version of one of these videos | `$video-remake`, which gets the file itself |
-| A still image ad like one they saw | `$product-photos`, with that picture |
+| A still image ad like one they saw | `$image-ads`, with that picture |
 | An ad led by the product | `$product-video-ads` |
 | An ad with a presenter | `$ugc-video-ads` |
 | Several ideas first | `$ad-angles` |

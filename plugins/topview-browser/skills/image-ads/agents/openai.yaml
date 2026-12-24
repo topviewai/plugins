@@ -1,0 +1,13 @@
+interface:
+  display_name: "Make image ads"
+  short_description: "Still ads for feeds, stories and banners"
+  default_prompt: "Use $image-ads to make three Facebook ad images for my product to test. Show me the plan first."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true
