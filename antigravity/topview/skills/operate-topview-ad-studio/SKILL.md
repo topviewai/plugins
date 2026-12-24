@@ -213,7 +213,8 @@ Hard rules:
   the person says in the chat that this cut is approved; never `published`.
 - Everything generated stays in the project Canvas. Register each finished cut as soon as it is ready
   with `attach_topview_ad_creative` (`status` = `review`, `contentCode`, tool, taskId, prompt, and the
-  `handoffCode` when the code carried a task). Handoff refs are Ads Studio creatives with URLs, not
+  `handoffCode` when the code carried a task). A cut on this computer: give `fileName` and `fileSize`
+  instead of `mediaUrl`, and call it finished only once its upload answers `stored`. Handoff refs are Ads Studio creatives with URLs, not
   Topview file IDs: upload them first ([media inputs](references/media-inputs.md)), never invent IDs.
 - Never send uid, team or account identity, tokens or secrets. Report an ad account with
   `report_topview_ad_connection` only after the person authorized it in this host.

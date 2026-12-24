@@ -19,8 +19,9 @@ While a file is missing, plan only from supplied facts. For an edit, transcripti
 2. **Board** (PNG, JPG, WebP, MP4, MOV): `topview_prepare_creation_upload` with that `extension`, send the bytes to the returned `uploadUrl` with PUT, then `topview_import_board_asset` with the returned `storageKey`, plus the Board ID only if the user chose a Board. A picture that is only the source or a reference of one Board creation needs no import: pass the `storageKey` as `inputImageS3Path`.
    **Canvas** (JPG, PNG, MP4, MOV, WebM, MP3, WAV, M4A): `prepare_topview_canvas_media_upload` with the file name and size, send the bytes with the returned `requiredHeaders`, then `create_topview_canvas_media_node` with `url` set to the returned `objectKey`. WebP is not accepted here: use a PNG or JPG copy. Limits: images 50 MB, videos 300 MB, audio 100 MB.
    **A task that asks for a file ID**, such as `templateImageFileId`, `sourceVideoFileId` or `referenceAudioFileId`: `ta_upload_credential` with the file `format` (`png`, `jpg`, `mp4`, `mp3`, `wav`), send the bytes to the returned `uploadUrl` with PUT, then `ta_upload_check_file` with the `fileId`. Use the ID only when that returns `true`. A Board item or a Canvas card cannot stand in for a file ID: download it from its address first, then upload it this way. Do not show or keep the upload address.
-3. **Ask for permission together with the upload command** when the command tool has a `sandbox_permissions` option. Its commands have no network access until the user allows it. Run the PUT, and only the PUT, with `sandbox_permissions: "require_escalated"` and a `justification` the user understands, such as "Send your product photo to Topview so it can be used in the ad?" Do this on the first try.
-4. Continue only after the PUT returned a 2xx status. Never create an asset from a failed upload or say that Topview received it.
+3. **Send the bytes with `send_file.py`**, the script next to this file, when Python 3 is there: `python3 send_file.py` with `{"file": "<path>", "uploadUrl": "...", "requiredHeaders": {...}}` on standard input, or `{"file": "<path>", "upload": {...}}` when an Ads Studio tool returned an `upload`. It sends again what broke, compares the stored file with yours, and answers within 40 seconds: on `uploading` run the same command again; on `failed` tell the user the file is not in Topview yet, and why. Without Python, PUT the file yourself, up to 3 times.
+4. **Ask for permission together with the upload command** when the command tool has a `sandbox_permissions` option. Its commands have no network access until the user allows it. Run the upload, and only the upload, with `sandbox_permissions: "require_escalated"` and a `justification` the user understands, such as "Send your product photo to Topview so it can be used in the ad?" Do this on the first try.
+5. Continue only after `stored`, or a 2xx status of your own PUT. Never create an asset or a card from an upload that is still running or failed, or say that Topview received it.
 
 Topview only gives the address. The app running this conversation sends the bytes, so the result depends on where the user is:
 
@@ -28,11 +29,11 @@ Topview only gives the address. The app running this conversation sends the byte
 |-|-|
 | ChatGPT, conversation started in **Work** | Works when network access is allowed for Work |
 | ChatGPT, conversation started in **Chat** | Fails: the storage address cannot be reached |
-| An app on the user's computer | Works once the user allows the upload command, see step 3 |
+| An app on the user's computer | Works once the user allows the upload command, see step 4 |
 
 ## If the upload fails
 
-An error such as "could not resolve host" means that the command had no network access. If this app can ask the user to allow it and you have not asked yet, ask once, as in step 3. If that is refused or not possible, do not retry, ask for the picture again or try another upload tool. Offer these two ways and recommend the one that fits:
+An error such as "could not resolve host" means that the command had no network access. If this app can ask the user to allow it and you have not asked yet, ask once, as in step 4. If that is refused or not possible, do not retry, ask for the picture again or try another upload tool. Offer these two ways and recommend the one that fits:
 
 - **In ChatGPT, start a new conversation in Work** and attach the file there. Best at the start, or for several files. Give a short text to paste that holds the agreed plan, script and settings.
 - **Add the file on the Topview website** to the named Board or Canvas, then reply "done" here. Best in the middle of a plan. Find it through route 1 and continue.
