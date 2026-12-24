@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.15",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.15/topview-plugin-1.1.15.plugin",
-  "sha256": "df7c6385ae3d3e22631b420a2702a8810900cf86aa68e01a02c0ed820482fab4",
-  "sizeBytes": 954251,
-  "publishedAt": "2026-12-23T11:54:04Z",
-  "releaseNotes": "Topview Browser 1.1.15: creative-radar no longer offers to collect ad-library web pages with a script; scheduled runs use Topview's ad lookups and Meta's official API. Install the .plugin and connect topview-browser."
+  "version": "1.1.16",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.16/topview-plugin-1.1.16.plugin",
+  "sha256": "d16efeebcbdc61ee8d1b7700d7defebc5b8f69c19fa0780a6a3dfcb6fd03fe08",
+  "sizeBytes": 979417,
+  "publishedAt": "2026-12-24T07:09:19Z",
+  "releaseNotes": "Topview Browser 1.1.16: results that belong together go to one Canvas, single results stay on a Board, and a clip guided by several reference pictures is priced first. Install the .plugin and connect topview-browser."
 }
