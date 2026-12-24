@@ -1,0 +1,13 @@
+interface:
+  display_name: "Edit an existing image"
+  short_description: "Change one thing in a photo, keep the rest"
+  default_prompt: "Use $edit-existing-image to remove the person in the background of my photo and keep everything else the same."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

@@ -42,7 +42,7 @@ A direction is **one buyer, one reason to buy, one proof**. Two directions are d
 | Based on: evidence and source, or "assumption" | | | |
 | Best placement | | | |
 
-Use competitor findings in two ways: what many of them say is proven but crowded, and what buyers ask for but few of them show is a gap. Include one of each when the evidence allows it. Learn from the idea; do not copy the script, pictures or people.
+Use competitor findings in two ways: what many of them say is familiar but crowded, so it needs a better proof than theirs, and what none of the ads you read says is a gap, worth a test when a product fact supports it. Include one of each when the evidence allows it, and in "Based on" name the brand and link the ad. Learn from the idea; do not copy the script, pictures or people.
 
 ## Check
 

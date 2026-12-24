@@ -4,7 +4,7 @@ Use these when the request matches a row. They work on images, videos and audio 
 
 ## How to call one
 
-1. **Find the source on the Board** and note its `boardId` and exact `boardOutputId`.
+1. **Find the source on the Board** and note its `boardId` and exact `boardOutputId`. For a creation that just finished, `topview_get_board_task` with its `boardTaskId` returns that ID; do not build it yourself, the first output ends in `.out.0`. An upload that is used once needs no Board item: pass its `inputImageS3Path`.
 2. **Read what the function accepts** with `topview_get_creation_options`: its `taskType` and the `boardId`. It returns the inputs, settings and models offered now, including any length limit. It is free.
 3. **Get the quote.** Some connections list one fixed tool for each function; others list only `topview_quote_creation`, which takes the `taskType`. Use what this connection lists, and do not send `taskType` to a fixed tool. If it lists neither, say the function is not available here.
 4. If the confirmation card has submitted, follow the existing creation. Otherwise **after the yes** ([cost and approval](cost-and-approval.md)), `topview_submit_creation` with the `quoteId` and one stable `idempotencyKey`. When this app can show web pages beside the conversation, open the returned `boardUrl` as `workspace-view.md` describes (reusing the Topview tab without reloading if it already shows that Board). Use the returned progress card or, if needed, check `topview_show_creation` with the existing creation ID, waiting as `workspace-view.md` describes for where this conversation runs. The quote alone starts nothing.
@@ -40,6 +40,26 @@ Pass media as `inputImages`, `inputVideos` or `inputAudios` entries with `boardO
 | Cut one picture, such as a storyboard sheet, into tiles, without charge | `image_grid_split` | `portal_split_image_grid` | `rows` and `cols`, at least 2 |
 | Join 2 to 8 pictures into one grid, without charge | `image_collage` | `portal_create_image_collage` | The pictures, `rows` and `cols`, optional `backgroundColor` |
 | Its main colors, without charge | `extract_palette` | `portal_extract_image_palette` | Optional `colorCount`; `topview_show_creation` returns each color's hex value and share |
+
+### Model, size and shape for a picture edit
+
+Tried on real photos on 2026-12-24, one or two pictures per case. Use a model below only while the live options offer it; otherwise take the preferred model they return. A model the user names comes first.
+
+| Edit | Model |
+|-|-|
+| `image_edit`, `image_inpaint` and `image_relight`, by default | Nano Banana 3. It changed the least outside the request and kept people recognisable. Also when one edit holds several changes |
+| Making a blurred face clear | Seedream 5.5 with `image_edit`. Nano Banana 3 refused this request twice |
+| Making a dark photo brighter | Seedream 5.5 with `image_edit`. It became visibly brighter and kept the scene. Nano Banana 3 changed it less or not at all; GPT Image redrew trees and sky |
+| A person redrawn in another art style, when the likeness matters most | GPT Image 2.6 with `image_edit`, at a higher price. Nano Banana 3 is close and costs less |
+| Erasing something that leaves a reflection or a shadow on the floor | Seedream 5.5 with `image_inpaint`. Do not use it to erase a person who touches someone else: it left loose hands |
+| `image_upscale` of a clear picture | Tencent Upscale, the cheapest. It smears blurred faces |
+
+- Words: `image_edit` got them right as often as `image_text_edit`, at a lower price.
+- GPT Image models often redraw the whole picture or add objects. Apart from the art style above, use them when the user asks for one, not when the rest must stay.
+- Midjourney does not follow a marked area. Do not use it for `image_inpaint`.
+- **Shape.** Send the original's own ratio with `image_edit`, and with `image_relight` where it is accepted. `image_edit` cuts the edges of a picture whose ratio is not offered, also with `auto`; `image_inpaint` keeps any ratio.
+- **Size.** Choose the smallest offered size that is not below the original: often 2K, and 4K for a 3000 x 4000 picture. A drawing does not need 4K. When the original is larger than every offered size, say that the result will be smaller.
+- **Boxes.** `image_inpaint` takes up to 8 boxes and 2 pictures. Draw each box a little larger than the thing, including its shadow, and keep other people and objects out of it: small things inside or next to a box can disappear. Where a neighbour touches it, draw the box to the exact edge.
 
 ## Changing a video
 

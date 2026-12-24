@@ -16,7 +16,7 @@ This file is only the entry. The method is the published Topview MCP Skill, whic
 ## Scope
 
 - Finding or analyzing videos alone belongs to `$find-viral-videos`. Continue here once the user wants their own version of a specific video.
-- A simple trim, join, extension, dialogue change, cleanup or upscale goes to `$edit-existing-video`. A still-image swap or ordinary photo animation goes to `$quick-image-or-clip`. New hooks for one ad go to `$ad-hook-variants`.
+- A simple trim, join, extension, dialogue change, cleanup or upscale goes to `$edit-existing-video`. A still-image swap goes to `$edit-existing-image`, ordinary photo animation to `$quick-image-or-clip`. New hooks for one ad go to `$ad-hook-variants`.
 - For a status check, look up the existing task with `$continue-topview-work`. Keep production revisions with the current remake.
 - In an Ads Studio project, make it in the project's Canvas or Board and keep the record there: follow `$operate-topview-ad-studio`. The method still comes from the published Skill.
 

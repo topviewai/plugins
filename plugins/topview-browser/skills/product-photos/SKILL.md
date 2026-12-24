@@ -23,7 +23,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 - A coordinated set or video for a product page: `$product-listing-kit`
 - A moving ad: `$product-video-ads`
-- A picture that has no product to preserve: `$quick-image-or-clip`
+- One thing changed in a finished picture, such as an object, words, light, angle or sharpness: `$edit-existing-image`
+- A new picture that has no product to preserve: `$quick-image-or-clip`
 
 ## Steps
 
@@ -42,7 +43,6 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 | A setting they describe, or several products together | `image_edit`, with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says. This is the default |
 | To pick from ready scenes, and the product is already cut out | The product photo function in [Board functions](references/board-functions.md) |
 | Clothes or an accessory on a person | The try-on function in Board functions for a quick look; `image_edit` when pose, place or a detail matters |
-| The same photo from another angle, in new light, sharper, or with other words on it | The matching function in Board functions |
 | The product cut out on a transparent background, such as a PNG for a listing | The cut-out task in Board functions |
 
 Board functions work in a Board. In a Canvas use `image_edit` and the Canvas's own edit types, and offer a Board only when they fall short.

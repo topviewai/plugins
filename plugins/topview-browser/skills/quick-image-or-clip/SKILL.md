@@ -1,6 +1,6 @@
 ---
 name: quick-image-or-clip
-description: Make or edit one image, animate a photo or turn text into a short clip. Use for posters, photo edits and face swaps in stills. For motion copied from a video or a video swap use video-remake. For ordinary video edits use edit-existing-video.
+description: Make one new image, animate a photo or turn text into a short clip. Use for posters, wallpapers and single shots. For changes to a picture the user already has use edit-existing-image. For motion copied from a video use video-remake. For video edits use edit-existing-video.
 ---
 
 # Quick image or clip
@@ -21,6 +21,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Send elsewhere
 
+- A change to a picture that already exists, including one just made here: `$edit-existing-image`
 - A real product must stay accurate: `$product-photos` for stills, `$product-video-ads` for ads
 - A reference remake, video swap or copying moves from a video onto a photo: `$video-remake` reads the MCP Skill `video-remake` first.
 - Trimming, extending or adding speech to a finished video: `$edit-existing-video`
@@ -41,10 +42,6 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Ready-made looks
 
 When the user wants a template or a proven look, list them with `topview_list_board_inspiration_collections` and `topview_list_board_inspirations`, free of charge, and offer two or three that fit. Read the chosen one with `topview_get_board_inspiration`, show it with its preset settings, and then quote it like any other generation. For only a style, camera move, light or composition, `topview_list_creative_presets` lists official presets whose prompt text can be added to the user's prompt.
-
-## Editing a picture
-
-Most edits are an `image_edit` with a sentence that says what stays and what changes. In a Board, use [Board functions](references/board-functions.md) when the request is exactly one of its jobs: replace words in the picture, repaint one area, swap only a face, another camera angle, new light, crop, or a higher resolution. They change less of the rest. Turning a picture, cutting it into tiles, joining pictures into a grid and reading its main colors are free there. A cut-out with a transparent background is a separate task, described there with the product functions. On a Canvas, [Canvas production](references/canvas-production.md) also offers clearer faces, another facial expression, and layers: split a still, then move, swap or redraw one element such as a logo and merge it back.
 
 ## Animating a photo
 

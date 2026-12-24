@@ -7,7 +7,7 @@ description: Plan what your ads should say. Turns a product, launch or offer int
 
 Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
 
-Deliver a short brief and a few directions that give people different reasons to buy, so the user can choose what to make. Planning is free; market data and pictures are optional extras. What the user asks for outranks the defaults in this skill.
+Deliver a short brief and a few directions that give people different reasons to buy, so the user can choose what to make. Planning is free apart from a few small data lookups; pictures are an optional extra. What the user asks for outranks the defaults in this skill.
 
 When the Topview tool accepts attribution, include `topviewSkill: "ad-angles"` at the top level of the tool arguments for usage statistics.
 
@@ -23,15 +23,15 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 - The direction is clear and one ad is wanted: `$product-video-ads`, or `$ugc-video-ads` with a presenter
 - One direction, several versions: `$ad-hook-variants`
-- What competitors are running: library skill `spy-on-competitors`, or `$find-viral-videos` when the library does not have it
+- What competitors are running, as the whole question: `$find-viral-videos`
 - Numbers from ads that already ran: `$scale-winning-ads`
 - No product chosen yet: `$find-winning-products`
 
 ## Steps
 
 1. **Fix what is being pushed now.** The product or range, and the occasion: a launch, an offer, a season, a bestseller, stock to clear. The occasion changes the directions more than anything else, so ask for it when it is missing. Then the goal, buyer, market, language and platforms. Ask at most three questions, each with a suggested answer, and take the rest from the page or notes the user gave.
-2. **Collect the evidence that already exists:** product facts, reviews, competitor notes, earlier ad results. Use what is in the conversation first. If there is none, continue and mark the directions as assumptions; offer a competitor check as a choice, not a condition.
-3. **Write the brief and the directions** with [directions](references/directions.md). Default to three. Take each direction from a different row of its "reason to buy" table, so at most one of them sells the product as a gift, and at most one as a deal. The reply always shows the brief, with "not given" where something is missing, and for each direction: buyer, reason to buy, **proof on camera**, opening, hero frame, and what it is based on.
+2. **Collect the evidence that already exists:** product facts, reviews, competitor notes, earlier ad results. Use what is in the conversation first. Then, unless it already holds competitor ads or the user said not to spend anything, check what competitors advertise with [competitor ads](references/competitor-ads.md). These small lookups need no separate approval; use at most five: the named brands, or, with only a product, one category search and then the pages of up to two brands it shows. Take from it only what the directions need, which is what each ad promises and its link, and report the cost in one line. When the lookups fail or return nothing, say so in one line, continue, and mark the directions as assumptions.
+3. **Write the brief and the directions** with [directions](references/directions.md). Default to three. Take each direction from a different row of its "reason to buy" table, so at most one of them sells the product as a gift, and at most one as a deal. The reply always shows the brief, with "not given" where something is missing, and for each direction: buyer, reason to buy, **proof on camera**, opening, hero frame, and what it is based on. After a competitor check, start with two lines on what the ads you read have in common and what none of them says.
 4. **Recommend an order.** Say which one to make first and why, and which rests on the weakest evidence. Let the user pick, merge or drop.
 5. **Write the copy for the chosen ones** with [ad script craft](references/ad-script-craft.md): the full timed script, a headline and the post text.
 6. **Show it before paying for video, if the user wants to.** One hero frame for each chosen direction makes them easy to compare and costs less than a video. Follow "Hero frame" in ad script craft, [media inputs](references/media-inputs.md), [cost and approval](references/cost-and-approval.md), and [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says.
@@ -48,6 +48,7 @@ The next message often belongs to another skill. Open that skill before answerin
 
 ## Do not
 
+- Turn the competitor check into a report. The directions are the answer; the ads support them.
 - Present one idea in three wordings as three directions.
 - Invent customer quotes, numbers, offers or deadlines to make a direction stronger.
 - Say which direction will win. Each one is a guess to test.

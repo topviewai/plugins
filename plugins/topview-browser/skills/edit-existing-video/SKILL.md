@@ -22,7 +22,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Send elsewhere
 
-- Editing a still picture: `$quick-image-or-clip`
+- Editing a still picture: `$edit-existing-image`
 - The same ad with other openings: `$ad-hook-variants`
 - One finished ad in other shapes, with covers and texts for each platform: `$adapt-ads-for-platforms`
 - Transitions, captions or sound levels: these tools cannot do it. Say so and give the Canvas link for the web editor. Cutting out a time range works only where [Canvas production](references/canvas-production.md) says it is offered.

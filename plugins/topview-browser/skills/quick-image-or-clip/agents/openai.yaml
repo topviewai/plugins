@@ -1,6 +1,6 @@
 interface:
   display_name: "Make an image or clip"
-  short_description: "One image, photo edit or short clip"
+  short_description: "One new image or short clip"
   default_prompt: "Use $quick-image-or-clip to animate my photo into a short vertical clip."
 dependencies:
   tools:

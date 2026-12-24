@@ -11,7 +11,7 @@
         "topview_show_research"
       ],
       "http_headers": {
-        "X-Topview-Plugin-Version": "1.1.17",
+        "X-Topview-Plugin-Version": "1.1.18",
         "X-Topview-Plugin-Client": "codex"
       }
     }
