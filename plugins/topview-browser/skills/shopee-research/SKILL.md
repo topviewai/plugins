@@ -5,7 +5,7 @@ description: Research Shopee in Southeast Asia, Taiwan and Brazil with data. Use
 
 # Shopee research
 
-**Report in chat.** Use `queryshopeeitemdata` for Shopee product lists with the supplied site, category ID, level and date. Omit optional sort fields for default sales order. Report the actual data date returned. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+**Report in chat.** In an Ads Studio project also write the result to its page before you close, and link it (`$operate-topview-ad-studio`). Use `queryshopeeitemdata` for Shopee product lists with the supplied site, category ID, level and date. Omit optional sort fields for default sales order. Report the actual data date returned. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
 
 Deliver a decision for a named Shopee site: which category, product, price, search words or country. What the user asks for outranks the defaults in this skill.
 

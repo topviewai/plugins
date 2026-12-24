@@ -23,9 +23,9 @@ Where research goes in an Ads Studio project, which fields it needs and what cou
 | Competitors | `refs` › `kb-competitors` › `kb-rivals-table` | `brand` | One competitor |
 | Competitor ads | `refs` › `kb-competitors` › `ref-peer-ads` | `key` = `<brand>-<series>` (slug) | One series: the same competitor and creative idea, every version in it |
 | Watched accounts' new posts | `refs` › `kb-competitors` › `ref-peer-videos` | `link` | One organic post: `ad`, `platform`, `link`, `account`, `plays`, `likes`, `posted` |
-| Competitor site changes, reputation, search results | `refs` › a page of its own per kind, made with `write_topview_ad_page` the first time | `link`; reputation `link` + `author` + `quote` | One new page, quote or search result, with its link |
+| Market research: competitor site changes, reputation, search results, prices and commissions, creator accounts, local tastes | `x-research` › a new page per run, title ending with its date (playbook "Research pages") | `link`; reputation `link` + `author` + `quote` | One new page, quote or search result, with its link |
 | The chosen reference | `refs` › `kb-viral` › `kb-viral-table` | `link` | Only a video the person chose to learn from |
-| Breakdown | `refs` › `ref-breakdowns`, one `breakdown` card | card per reference | `rowId` = its `kb-viral-table` row |
+| Breakdown | `plan` › `ref-breakdowns`, one `breakdown` card | card per reference | `rowId` = its `kb-viral-table` row |
 
 Write rows with `upsert_topview_ad_table_rows` and the match key above, never by rewriting the card. Fixed pages a project lacks are created on the first write. Every write carries `reason` (the person's own words) and one `idempotencyKey` per intent, reused on a retry.
 

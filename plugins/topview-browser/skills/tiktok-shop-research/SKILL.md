@@ -5,7 +5,7 @@ description: Research TikTok Shop with sales data. Use for "what is selling on T
 
 # TikTok Shop research
 
-**Report in chat.** Use `td_item_v2_search` for products and `td_item_video_v2_search` for shoppable videos. Keep shop, live room and category analysis on their own lookup routes. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+**Report in chat.** In an Ads Studio project also write the result to its page before you close, and link it (`$operate-topview-ad-studio`). Use `td_item_v2_search` for products and `td_item_video_v2_search` for shoppable videos. Keep shop, live room and category analysis on their own lookup routes. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
 
 Deliver an answer the seller can act on: what to sell, which shop to learn from, or which way of selling to try first. What the user asks for outranks the defaults in this skill.
 

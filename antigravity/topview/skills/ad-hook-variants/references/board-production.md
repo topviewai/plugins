@@ -1,10 +1,10 @@
 # Making images and single clips on a Board
 
-Use this for still images, image edits and any video that one generation can cover. No Canvas is needed, and no Board has to be chosen: results go to the user's personal Board unless they name another. Keep the plan short in the conversation. When the connection provides a result card, use it to show the work and its progress.
+Use this when the work is made in a Board (`module-routing.md`). No Board has to be chosen: results go to the user's personal Board unless they name another. Keep the plan short in the conversation. When the connection provides a result card, use it to show the work and its progress.
 
 ## What can be made
 
-`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`, and `omni_reference` for one clip that several pictures guide. For a reference remake follow the MCP Skill `video-remake` first. See "A clip from several references" for how the pictures are named. Use Canvas for joined clips or a separate audio track. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
+`text_to_image`, `image_edit`, `text_to_video`, `image_to_video`, and `omni_reference` for one clip that several pictures guide. For a reference remake follow the MCP Skill `video-remake` first. See "A clip from several references" for how the pictures are named. A Board does not join clips or add a separate audio track: say so and ask before using a Canvas for that step. Functions with one fixed job, such as a product scene or lip sync, have their own quote; a skill that needs them links to them.
 
 ## Steps
 
@@ -33,7 +33,7 @@ For one clip that follows two or more pictures at once, such as a person and a p
 
 **A reference video or voice, or a quote whose `taskType` does not list `omni_reference`:** use the direct task `topview_generate_video` with `taskType` `omni_reference`, or `portal_generate_reference_video` where this connection lists that one; it already knows its type. Read the same configuration. Get a file ID for each reference ("A task that asks for a file ID" in `media-inputs.md`), name each one, such as `Image1` in `inputImages`, and write `<<<Image1>>>` in the prompt. Price it with `topview_estimate_task_credits`, get one yes in chat, submit once, and follow the `taskId` with `topview_query_task` and the same `taskType`. The result still lands on a Board: the user's default one, or the `boardId` they chose. A `boardOutputId` is not a file ID: download the picture from its Topview address and upload it for one.
 
-**The clip belongs to a project:** use its Canvas. `create_topview_canvas_media_node` takes the address of a finished Board picture, and `video_edit` with `reference_image` inputs makes the same kind of clip there.
+**The work is in a Canvas:** make the clip there. `create_topview_canvas_media_node` takes the address of a finished Board picture, and `video_edit` with `reference_image` inputs makes the same kind of clip there.
 
 Never leave a reference out, or paste several into one picture, to fit a quote.
 

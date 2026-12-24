@@ -26,7 +26,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - A video with several scenes around the presenter: `$script-to-video`, and this skill for the speaking parts
 - A character speaking in a drama series: `$topview-drama-studio`
 
-An avatar video needs no Board or Canvas; [module routing](references/module-routing.md) says when it joins a Canvas.
+[Module routing](references/module-routing.md) says where this user's work is made. In a Canvas use "Inside a Canvas video" below, also for one clip on its own; the steps here save to a Board.
 
 ## What you need
 
@@ -59,7 +59,7 @@ Keep the whole script. If the submission refuses its length, split it at paragra
 
 ## Inside a Canvas video
 
-For a speaking part inside a longer Canvas video, when the presenter picture and a finished audio card of the speech are both on that Canvas, `portal_canvas_generate_avatar_video` makes the clip there. Read its inputs and price from `get_topview_canvas_generation_capabilities` for `avatar5`, and pass both cards through `inputs`; it takes no prompt. Otherwise use the steps above and bring the result into the Canvas.
+For work in a Canvas, when the presenter picture and a finished audio card of the speech are both on that Canvas, `portal_canvas_generate_avatar_video` makes the clip there. Read its inputs and price from `get_topview_canvas_generation_capabilities` for `avatar5`, and pass both cards through `inputs`; it takes no prompt. Otherwise use the steps above and bring the result into the Canvas.
 
 ## Do not
 

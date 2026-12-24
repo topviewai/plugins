@@ -1,6 +1,6 @@
-# Making multi-clip videos on a Canvas
+# Making pictures, clips and longer videos on a Canvas
 
-Use this for videos longer than one generation, up to 10 minutes, and for joined clips. For a reference remake or motion transfer, use these steps when the MCP Skill `video-remake` selects Canvas. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
+Use this when the work is made in a Canvas (`module-routing.md`), from a single picture to a video of up to 10 minutes. What goes into the conversation and what goes onto the Canvas follows `workspace-view.md`.
 
 ## 1. Plan first, free of charge
 
@@ -11,7 +11,7 @@ Work out the script and the clip list before any paid step. Then read the live o
 - Keep the shape, length, resolution and any task mode in `parameters`, never in the prompt. When the entry takes no `aspectRatio`, as `image_to_video` often does, the start frame sets the shape: make that keyframe in the shape the video needs.
 - The model notes at the end of section 4 apply once the model is chosen. Settle the model before you decide the split, the references or the prompt.
 
-The call needs a Canvas. For an existing project find it with `list_topview_canvases`, or take the one open beside the conversation. For new work that needs a Canvas, call `create_topview_canvas` after routing. Creation is free. Respect the selected workspace without a separate picker.
+The call needs a Canvas. For an existing project find it with `list_topview_canvases`, or take the one open beside the conversation. For new work call `create_topview_canvas`, free, named after the work, and keep all of that work in it.
 
 **Show the Canvas as soon as it exists**, so the user can follow and change things while you work. Call `open_topview_canvas`: it either displays the Canvas in the app or returns a `webLink`. Open that link beside the conversation before you reply, as `workspace-view.md` describes, for example `cua.createBrowserTab("iab", webLink, { visible: true })` when your tools offer an in-app browser. Only when this app cannot show web pages, give the link instead. Do not call it again while that view is open. `get_topview_canvas_web_link` returns the website link whenever you need one. Never build a Canvas address yourself.
 

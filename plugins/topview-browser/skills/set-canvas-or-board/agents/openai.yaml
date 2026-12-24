@@ -1,7 +1,7 @@
 interface:
   display_name: "Set Canvas or Board"
-  short_description: "Save where your ads get made from now on"
-  default_prompt: "Use $set-canvas-or-board to make all my ads in a Board from now on."
+  short_description: "Save where your work is made from now on"
+  default_prompt: "Use $set-canvas-or-board to make everything in a Board from now on."
 dependencies:
   tools:
     - type: "mcp"

@@ -26,7 +26,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - New words with matching lips, music removed, or music added under a video the user already has: `$edit-existing-video`, which makes the track with this skill when the footage is not on a Canvas
 - Voices for the characters of a drama series: `$topview-drama-studio`
 
-Audio is saved to the user's Board unless they name another one. When the sound belongs to a video on a Canvas, make it there with [Canvas production](references/canvas-production.md); [module routing](references/module-routing.md) says when that is.
+[Module routing](references/module-routing.md) says where this user's work is made. In a Canvas make the sound there with [Canvas production](references/canvas-production.md). The tools below save to a Board: use them for a user who works in a Board, and for what the Canvas does not list, such as copying a voice.
 
 ## Choose the job
 

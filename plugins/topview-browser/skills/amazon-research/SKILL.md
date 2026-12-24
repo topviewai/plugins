@@ -5,7 +5,7 @@ description: Research Amazon markets, products, keywords and reviews with data. 
 
 # Amazon research
 
-**Report in chat.** Use `asin_list` for Amazon product lists and `category_search` for category resolution when listed. Keep review, keyword and ASIN detail lookups separate. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
+**Report in chat.** In an Ads Studio project also write the result to its page before you close, and link it (`$operate-topview-ad-studio`). Use `asin_list` for Amazon product lists and `category_search` for category resolution when listed. Keep review, keyword and ASIN detail lookups separate. Follow [research data](references/research-data.md) for lookups and costs. Use [interactive cards](references/interactive-cards.md) only for a subsequent creation request.
 
 Deliver a decision with its evidence: enter or not, which product, which keywords, or what to fix in the listing. What the user asks for outranks the defaults in this skill.
 

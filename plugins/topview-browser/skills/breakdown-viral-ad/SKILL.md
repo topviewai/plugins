@@ -46,7 +46,7 @@ The Ads Studio `breakdown` card:
 
 ## Where it writes
 
-In an Ads Studio project: Creative Radar › Breakdowns (tab `refs`, page `ref-breakdowns`), one `breakdown` card with `rowId` = its row in the reference records (`kb-viral-table`, kept as data, not shown as a page; add the video there first if it has no row, with the fields in [research records](references/research-records.md), including the date the source shows, or a note in `reason` that it shows none), then set that row's `status` to `已拆`. Save the card once the first shots are written and update it as you go: the page fills while the person waits. A local file with no link still gets its reference row first, with `link` = `file:<filename>`; the breakdown's `rowId` points at that row. Follow `$operate-topview-ad-studio` for writing. Outside a project, answer in the chat with the same parts.
+In an Ads Studio project: Concepts › Breakdowns (tab `plan`, page `ref-breakdowns`), one `breakdown` card with `rowId` = its row in the reference records (`kb-viral-table`, kept as data, not shown as a page; add the video there first if it has no row, with the fields in [research records](references/research-records.md), including the date the source shows, or a note in `reason` that it shows none), then set that row's `status` to `已拆`. Save the card once the first shots are written and update it as you go: the page fills while the person waits. A local file with no link still gets its reference row first, with `link` = `file:<filename>`; the breakdown's `rowId` points at that row. Follow `$operate-topview-ad-studio` for writing. Outside a project, answer in the chat with the same parts.
 
 ## Does not
 
@@ -56,4 +56,4 @@ In an Ads Studio project: Creative Radar › Breakdowns (tab `refs`, page `ref-b
 
 ## Next
 
-Remake it in the project Canvas: `$operate-topview-ad-studio`, or `$video-remake` outside a project.
+Remake it in the project: `$operate-topview-ad-studio`, or `$video-remake` outside a project.

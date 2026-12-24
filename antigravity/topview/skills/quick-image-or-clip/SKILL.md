@@ -7,7 +7,7 @@ description: Make or edit one image, animate a photo or turn text into a short c
 
 For a direct image or clip request follow [interactive cards](references/interactive-cards.md). Keep the supplied instructions and skip creative review.
 
-Deliver one good result quickly, saved to the user's Board, or to a Canvas for copied moves. What the user asks for outranks the defaults in this skill.
+Deliver one good result quickly, saved where [module routing](references/module-routing.md) says this user's work is made. What the user asks for outranks the defaults in this skill.
 
 When the Topview tool accepts attribution, include `topviewSkill: "quick-image-or-clip"` at the top level of the tool arguments for usage statistics.
 
@@ -30,14 +30,12 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - A whiteboard sketch, a 3D world or a 3D stage: `$sketch-and-3d-scenes`
 - Music, a voice-over or a sound effect: `$music-and-voiceover`
 
-Check [module routing](references/module-routing.md) when the size of the job is unclear.
-
 ## Steps
 
 1. **Settle the deliverable**: image or clip, ratio, length, and any picture to start from ([media inputs](references/media-inputs.md)). Do not interview the user for a simple request; choose sensible values and state them.
 2. **Write the prompt.** If the user supplied a final prompt, use it unchanged. Otherwise describe the subject, setting, light, framing and style; for a clip add one clear action and one camera move, and the sound. Write what the camera would record: what the body does and where the light comes from, not a mood word, and leave out words that only praise the picture, such as "stunning" or "4K". For speech, write the exact line, and the delivery next to it. A clip with several shots gets one block per shot, with its framing, one camera move and one event, and the cut named; on Seedance 2.0 number the shots and leave out the seconds, which it does not follow. A clip longer than about 15 seconds needs a timeline of shots: follow [long clips](references/long-clips.md).
 3. **Confirm the settings and price.** A single operation only needs [generation approval](references/cost-and-approval.md). If the user asked for "the cheapest", compare estimates, name one, and quote only that one.
-4. **Make and show it** with [Board production](references/board-production.md).
+4. **Make and show it** with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md).
 5. **Offer one next step**, such as animating the finished image. It can be used directly, without an upload.
 
 ## Ready-made looks
@@ -46,7 +44,7 @@ When the user wants a template or a proven look, list them with `topview_list_bo
 
 ## Editing a picture
 
-Most edits are an `image_edit` with a sentence that says what stays and what changes. Use [Board functions](references/board-functions.md) when the request is exactly one of its jobs: replace words in the picture, repaint one area, swap only a face, another camera angle, new light, crop, or a higher resolution. They change less of the rest. Turning a picture, cutting it into tiles, joining pictures into a grid and reading its main colors are free there. A cut-out with a transparent background is a separate task, described there with the product functions. On a Canvas, [Canvas production](references/canvas-production.md) also offers clearer faces, another facial expression, and layers: split a still, then move, swap or redraw one element such as a logo and merge it back.
+Most edits are an `image_edit` with a sentence that says what stays and what changes. In a Board, use [Board functions](references/board-functions.md) when the request is exactly one of its jobs: replace words in the picture, repaint one area, swap only a face, another camera angle, new light, crop, or a higher resolution. They change less of the rest. Turning a picture, cutting it into tiles, joining pictures into a grid and reading its main colors are free there. A cut-out with a transparent background is a separate task, described there with the product functions. On a Canvas, [Canvas production](references/canvas-production.md) also offers clearer faces, another facial expression, and layers: split a still, then move, swap or redraw one element such as a logo and merge it back.
 
 ## Animating a photo
 
@@ -60,4 +58,4 @@ Most edits are an `image_edit` with a sentence that says what stays and what cha
 
 ## Several at once
 
-Pictures or clips that have nothing to do with each other can be made together on the Board after the user approved the list. When they belong together, such as a matching set or the same character again, it is a project: use a Canvas with [Canvas production](references/canvas-production.md), as [module routing](references/module-routing.md) explains. Variations of one prompt are an output count. Neither is a way to compare model prices.
+Several pictures or clips are made together, in the same place, after the user approved the list. Variations of one prompt are an output count. Neither is a way to compare model prices.

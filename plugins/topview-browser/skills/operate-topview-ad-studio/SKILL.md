@@ -34,7 +34,7 @@ This Skill runs the project and decides what it needs next; each step has its ow
 | "Find a few videos that sell well" | `$find-viral-videos` answers in the chat; you save the picks to `ref-picks-table` |
 | "See what a brand is running", competitors' ads | library skill `spy-on-competitors` → `ref-peer-ads` |
 | "Analyze this video", a pasted link to learn from | `$breakdown-viral-ad` → `ref-breakdowns` |
-| "Remake this ad", "make one like this", swap the product or person in a video | library skill `video-remake` (its current version), with the guides the playbook's "Remake modes" names for each step |
+| "Remake this ad", "make one like this", swap the product or person in a video | library skill `video-remake` (its current version), with the guides the playbook's "Remake level" names for each step |
 | "Keep an eye on it every day" | `$creative-radar` |
 | Publish a confirmed final | `$ads-publish` → `pb-records-table` |
 | Bring ad and post numbers back every day | `$ads-data-sync` |
@@ -49,7 +49,7 @@ tab `refs` (shown as Creative Radar). Write candidates (pasted links, or a daily
 (page `ref-trending`), competitors' ads to `ref-peer-ads` or peers' new posts to `ref-peer-videos` (page `kb-competitors`), scoring fit against
 Proven lessons (put the matching lesson in `lesson`) and marking cross-category ones; only the reference the
 person chose goes to `kb-viral-table` (page `kb-viral`). Read Proven lessons and Goals and guardrails before
-you break down or remake. Break it down in one `breakdown` card on page `ref-breakdowns` (Creative Radar › Breakdowns) with `rowId` = its
+you break down or remake. Break it down in one `breakdown` card on page `ref-breakdowns` (tab `plan`, Concepts › Breakdowns) with `rowId` = its
 pool row (shots with start and end seconds, hook / explain / demo / benefit / close, script, why it works,
 reusable structure, what to swap); follow `$breakdown-viral-ad` for it. The content row's `ref` must match a `kb-viral` row, or be the waiver
 from the first hard rule.
@@ -58,7 +58,7 @@ Write 2–3 plans as `plan` cards on the Concepts board (tab `plan`, page `pl-bo
 replace against the reference shots (`noReference: true` when there is none). The person picks one with its
 "choose this plan" button, which reaches you as a message naming the card: set its `status` to `approved`, then
 make it. A remake handed over from the Production page's Remake tab (爆款复刻)
-(`remakeMode` in the task; Video 1 may be a pasted link: get the file as `choose-data-tools` says, not by screenshots in a browser) gets no plan card: they already picked the mode and said what to change, so
+(`remakeLevel` in the task; Video 1 may be a pasted link: get the file as `choose-data-tools` says, not by screenshots in a browser) gets no plan card: they already picked the level and said what to change, so
 settle what stays and what changes in the conversation, asking only what is still open, then give the plan and quote in the chat. Each piece of content is a row of the Production table (tab `plan`,
 page `mk-progress`, card `mk-content`; the server gives new rows a code such as AB-014; that page takes
 no other card; put the code in the plan card's `code`). In that ad's group
@@ -78,8 +78,8 @@ What makes Ads Studio different from plain generation is that ads come out of a 
 Ad work for a product or client always lives in its project: if there is none, create it before
 writing any direction, script or copy (several products or clients get one project each).
 Interview before the first direction (playbook "Before writing a plan", section `plan`). A direction needs four
-answers: the reason to buy and its proof, who buys, the goal, and what material exists (photos,
-footage, people who can be filmed). A product name, channel and market are not enough. Take what a
+answers: the reason to buy and its proof, who buys, the goal, and which product images exist.
+A product name, channel and market are not enough. Take what a
 link, file or the project already says, and ask for the rest in chat before writing any direction,
 even when they asked for directions straight away: all of it in one message, most important first, your
 recommendation with each. Then end your turn and wait;
@@ -87,10 +87,11 @@ do not write directions in the same turn. Write the answers into the knowledge b
 Then show the project, settle the
 reference, propose directions, then produce. Every later round builds on what the project already holds: re-read the knowledge base and
 `plan` and keep the agreed selling points and directions unless the person changes them. Every
-direction, script or copy you write goes into the project, and the chat only summarizes it.
+report, table, direction, script or copy goes onto its page before your closing message, also work no Skill
+covers (playbook, "Where things go"); the chat gives only the conclusion, the page's name and its link.
 
 The knowledge base (tab `product`, pages grouped as My product / Goals & lessons, or a new group) holds
-the company's own information: read it before making ads. Competitors and market research go to tab `refs`. When the person asks to import their knowledge, write it there as structured pages: from what
+the company's own information: read it before making ads. Competitors and trends go to tab `refs`, market research to tab `x-research`, a new dated page every run, never over an earlier one (playbook "Research pages"). When the person asks to import their knowledge, write it there as structured pages: from what
 you already know, from a knowledge tool they connected to you (Notion, Obsidian, Lark…), or from a local
 folder they point you to. Data pages (results, dashboards) follow the playbook's "Ad dashboards"
 shapes: key metrics with change first, current vs previous period trends, breakdowns, detail tables last.
@@ -108,11 +109,11 @@ pages stay readable, but write new plans only as `plan` cards. The person does n
 change request reaches you as a message, so set the card's `status` (`approved`, or `changes` with their
 `feedback`) or rewrite the card, then go on. Ads Studio does not generate material itself: make images
 and videos in this project's one Topview Canvas (`projectCanvas`) or one Topview Board (`projectBoard`),
-whichever the person's `createIn` points to (all from `get_topview_ad_project`; `auto` means they have not
-chosen yet). When to use which, when to ask once and how to work in a Board: playbook, "Canvas or Board".
-On `auto`, a complaint about the Canvas is not a choice of Board: before you quote, create or make anything, ask
-whether their ads should be made in a Board from now on, wait, save the answer, then go on there. Saving it, also with
-no project in the conversation: `$set-canvas-or-board`. Everywhere in
+whichever the person's setting names (`createIn`, all from `get_topview_ad_project`): the Canvas unless they
+chose the Board. Never ask which one, and never pick by the kind, number or length of the work. When they ask to
+make something in a Board or a Canvas, save it with `topview_set_create_place`, use it now and from then on, and
+say so in one short sentence; "only this time" is not saved. An ad already started is finished where it is. How to
+work in a Board: playbook, "Canvas or Board". Everywhere in
 this Skill "the project Canvas" means that place. One group per ad (a folder on a Board), named with the
 content code. No second Canvas and no second Board: while you work in an Ads Studio project this overrides
 other Skills' routing. Remakes (subject swap, motion transfer, idea remake) are made there too. When the place
@@ -123,11 +124,14 @@ Ads Studio ref whose task tool is `canvas` or `board`: make them yourself there 
 says (never the built-in Canvas agent). When the place does not exist yet, create it, named after the
 project, register it once with `update_topview_ad_project` `workspace`,
 and write its link back on that ad's plan card (`canvas`).
-Everything generated stays in the project Canvas, never on Ads Studio pages; attach each finished cut as soon
-as it is ready, with `contentCode` and `plan` set to the direction; its code goes into the ad
-name when published. Your own tools are only for cutting and packaging (trimming, joining, captions,
-music), for an ad whose plan and quote they approved, on material already in the project Canvas: clips
-generated there and the person's own footage or product images placed there. Before that approval,
+Everything generated stays in the project Canvas, not on Ads Studio pages (only frames compared with the
+original go on `pl-compare`); attach each finished cut as soon as it is ready, with `contentCode`, `plan` set
+to the direction and, for a remake, `reference`; its code goes into the ad
+name when published. Your own tools are for cutting and packaging (trimming, joining, captions,
+music) and for the 3D or motion-graphics shots the approved plan names, for an ad whose plan and quote they
+approved, on material already in the project Canvas: clips generated there, product images, and footage they
+asked to use. A tool that is missing on their computer (such as Blender) is settled before the quote
+(playbook, "Tools on their computer"). Before that approval,
 rendering an ad yourself (code, slides, text animation, a zoom on a product image) is not a way to
 produce one. Cut outside the Canvas timeline, then upload the result back into the ad's group.
 
@@ -135,8 +139,8 @@ No ad material gets made on your own judgment, however it is made: generated (cr
 with code or local tools, or edited from footage. Before the first piece of a round, show the production plan in
 a few lines, then end your turn and wait for a yes: what you will make (how many, formats, lengths),
 each ad's angle and why it suits the target market, the on-screen copy or voice-over in the target
-language (with a translation when it differs from theirs), the material you will use, and the credit
-quote when credits are involved. A "make it" said before they have seen this plan is not a yes to it.
+language (with a translation when it differs from theirs), where the pictures come from (newly generated, or
+which clip of theirs; per shot only when it differs), and the credit quote when credits are involved. A "make it" said before they have seen this plan is not a yes to it.
 Submit only after a later message from them agrees to the plan and quote you showed. Small page edits
 need no check. When to ask for a yes to credits follows "Credits and confirmation" in
 the Topview MCP server's instructions, like everywhere in Topview; Ads Studio adds no rule of its own.
@@ -158,7 +162,8 @@ Making ad videos (product preferences):
   Wan) so people, voice and scene stay consistent; never stitch unrelated text-to-video clips.
 - Ads Studio makes ads in batches, so the plan always carries the credit quote, even when the person
   has not asked about cost. Quote in credits only; a video quote gives the 720p price and the 1080p price.
-- They mentioned no footage: plan and quote for AI generation, not for a shoot.
+- Ads and remakes are newly generated, also when the project holds footage. The person's own clips go in only
+  when they ask; ads collected in the project are references, never cut in (playbook, "Whose footage").
 - A voice-over is a Topview voice, counted in the quote, never the computer's built-in voice.
 
 Show the project as in [where things are shown](references/workspace-view.md), and keep that tab on the page

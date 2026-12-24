@@ -10,7 +10,7 @@ When calling any Topview tool during this skill, include `topviewSkill: "edit-ex
 
 For a reference remake, recast, video swap or motion transfer, use `$video-remake` first. It reads the published MCP Skill `video-remake` before any tool choice. This includes an ad with one version per replacement. Keep ordinary edits here.
 
-Inside an Ads Studio project, edit in its project Canvas or project Board (the person's `createIn`): follow `$operate-topview-ad-studio`.
+Inside an Ads Studio project, edit in its project Canvas or project Board: follow `$operate-topview-ad-studio`.
 
 ## Keep the conversation short
 
@@ -31,7 +31,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 1. **Find the footage** using [media inputs](references/media-inputs.md) or an existing Topview result. For a join, verify the clips and their order.
 2. **Write the change list.** Preserve everything outside the requested change. If the source changes, inspect the new footage and revise the list.
-3. **Choose the route.** Honor an explicitly requested compatible tool or workspace. Otherwise work where the footage already is ([module routing](references/module-routing.md)). For a new upload choose the route below before adding the file.
+3. **Choose the route.** Work where the footage already is. A new upload goes where [module routing](references/module-routing.md) says this user's work is made. When that place cannot make the change, say so in one sentence and ask before using the other.
 4. **Check that it can be done.** Read the live options of that route. The model must accept the source video and cover its length. If nothing available accepts it, stop and say so. Do not rebuild the clip from a still and call it an edit.
 5. **Show the change list and get the yes** ([cost and approval](references/cost-and-approval.md)). Offer a draft only when the live options advertise it.
 6. **Make one version.** Specify the exact change and time range. Preserve the rest of the source.
@@ -42,14 +42,14 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 | Change | Footage on a Board | Footage on a Canvas |
 |-|-|-|
 | Color or style adjustment within the original footage | Clip edit, with the time range to change | `video_edit` with `reference_video` |
-| One moment only | Clip edit between two times | Not direct: edit the whole clip, or use a copy on a Board |
+| One moment only | Clip edit between two times | Not direct: edit the whole clip, or ask to use a copy on a Board |
 | Continue after the end | Extend | `video_edit` in `extend` mode |
 | New words, or the same words in another language, same speaker | Lip sync; write the translated line yourself and confirm it | Not available |
 | Burned-in subtitles, captions or a logo removed | Remove burned-in subtitles or a mark ([Board functions](references/board-functions.md)). To keep other subtitles, look at one frame and submit one box with `watermarkMode` `inside_region`, or `outside_region` to protect the subtitle area | `video_remove_watermark` |
 | An object removed | Clip edit, with a prompt naming the object | `video_edit` with a prompt naming the object |
-| Only one stretch kept (trim) | Not direct: bring it into a Canvas | Cut out a time range, where [Canvas production](references/canvas-production.md) says it is offered |
+| Only one stretch kept (trim) | Not direct: ask to bring it into a Canvas | Cut out a time range, where [Canvas production](references/canvas-production.md) says it is offered |
 | Music out, voices kept | Remove music | Not available |
-| Music or narration added under it | Not direct: make the track with `$music-and-voiceover`, then bring the video and the track into a Canvas | A `music` card on the same Canvas, then place it under the picture as [Canvas production](references/canvas-production.md) describes |
+| Music or narration added under it | Not direct: make the track with `$music-and-voiceover`, then ask to bring the video and the track into a Canvas | A `music` card on the same Canvas, then place it under the picture as [Canvas production](references/canvas-production.md) describes |
 | Higher resolution | Upscale | Upscale |
 
 **New words with lip sync.** Before quoting, look at the source: one face per shot, facing the camera, mouth not covered, no line running across a cut, no loud music under the voice. Say in the plan which of these fails. For another language, keep each translated line close to the original's length and keep the opening line at the opening. Say that on-screen text, burned-in subtitles, the logo and the end card stay in the original language. Name each file with its language, such as `A1 9x16 TikTok ES`.

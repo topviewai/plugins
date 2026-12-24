@@ -5,7 +5,7 @@ description: Turn an idea, script or article into a finished video of 30 seconds
 
 # Script to video
 
-Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices. For a standalone two-minute story default to Canvas.
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
 
 Deliver a complete multi-scene video that covers what the user wrote. What the user asks for outranks the defaults in this skill.
 
@@ -31,7 +31,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Steps
 
 1. **Fix the goal.** Audience, purpose, length, ratio, language, and whether the script is final. A final script is kept word for word. An idea or article is turned into a script for approval. Ask at most three questions, with suggested answers.
-2. **Plan the scenes.** For writing alone, deliver the text and stop. For linked production default to Canvas unless the user selected another compatible route, or one generation covers the video and its shot list and references are ready ([module routing](references/module-routing.md)). Reuse the existing project or create one named after the work and open it beside the conversation ([where things are shown](references/workspace-view.md)). Write the script and the scene plan onto it as text cards, following [formats and scene plan](references/formats-and-scene-plan.md) and [Canvas production](references/canvas-production.md). If the text is longer than the requested length, mark on the cards what would be cut and let the user decide; never shorten it silently.
+2. **Plan the scenes.** For writing alone, deliver the text and stop. Make everything where [module routing](references/module-routing.md) says. Reuse the existing project or create one named after the work and open it beside the conversation ([where things are shown](references/workspace-view.md)). Write the script and the scene plan onto it as text cards, following [formats and scene plan](references/formats-and-scene-plan.md) and [Canvas production](references/canvas-production.md). If the text is longer than the requested length, mark on the cards what would be cut and let the user decide; never shorten it silently.
 3. **Decide the sound now**, because it changes every clip: people speaking on camera, voice-over in each clip, or one narrator track added in the web editor. Canvas production explains what each can deliver.
 4. **Review the scene plan once.** Show a concise video brief with the timed scenes and lines. Group a long script into sequences and leave the detailed script on the Canvas. After creative approval confirm the estimated total for the full request once ([cost and approval](references/cost-and-approval.md)).
 5. **Set the look.** Bring in the user's material with [media inputs](references/media-inputs.md). Make one image for each recurring person, place or object with [film prompts](references/film-prompts.md), starting with the most used. Get the first one approved before the others.

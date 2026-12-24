@@ -5,7 +5,7 @@ description: Find five to eight viral or winning videos and ads to learn from (T
 
 # Find viral videos
 
-**Report in chat.** For TikTok Shop videos use `td_item_video_v2_search` with `searchText` for keywords. Link to the original TikTok posts. Skip playback lookups for a list. Follow [research data](references/research-data.md) for lookups and costs. For a separate original creation request, follow [interactive cards](references/interactive-cards.md).
+**Report in chat.** In an Ads Studio project also write the result to its page before you close, and link it (`$operate-topview-ad-studio`). For TikTok Shop videos use `td_item_video_v2_search` with `searchText` for keywords. Link to the original TikTok posts. Skip playback lookups for a list. Follow [research data](references/research-data.md) for lookups and costs. For a separate original creation request, follow [interactive cards](references/interactive-cards.md).
 
 Answers one question: which videos are worth learning from. Delivers five to eight videos and ads with links and numbers, what they have in common, and a first version to make for the user's product. What the user asks for outranks the defaults in this skill.
 

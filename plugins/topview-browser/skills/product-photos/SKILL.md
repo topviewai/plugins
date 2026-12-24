@@ -31,7 +31,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 2. **Settle the facts** that the pictures will show and the photo may hide, such as size, state, count, how it is worn and which side differs ([product facts](references/product-facts.md)). Ask for the missing ones together with the plan.
 3. **Agree the shots.** For each: setting, light, angle, crop, ratio and use. Use the chosen direction. If still open, offer the optional template choice once.
 4. **Review an image set once** with one row per deliverable. For one image proceed directly to [settings and cost approval](references/cost-and-approval.md).
-5. **Make one image first**, using the route below. [Module routing](references/module-routing.md) covers work that grows into video.
+5. **Make one image first**, using the route below. A video made from it stays in the same place.
 6. **Compare with the source and the facts:** outline, proportions, size, state, colour, label, number of parts. If the product changed, tighten what must stay the same and ask before paying for another attempt.
 7. **Make the rest** in the approved look and deliver with a one-line verdict for each picture: matches, differs or could not check.
 
@@ -39,11 +39,13 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 | The user wants | Use |
 |-|-|
-| A setting they describe, or several products together | `image_edit` with [Board production](references/board-production.md). This is the default |
+| A setting they describe, or several products together | `image_edit`, with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says. This is the default |
 | To pick from ready scenes, and the product is already cut out | The product photo function in [Board functions](references/board-functions.md) |
 | Clothes or an accessory on a person | The try-on function in Board functions for a quick look; `image_edit` when pose, place or a detail matters |
 | The same photo from another angle, in new light, sharper, or with other words on it | The matching function in Board functions |
 | The product cut out on a transparent background, such as a PNG for a listing | The cut-out task in Board functions |
+
+Board functions work in a Board. In a Canvas use `image_edit` and the Canvas's own edit types, and offer a Board only when they fall short.
 
 A new angle can invent sides the photo never showed. Use a real photo of that side when there is one.
 

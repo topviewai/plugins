@@ -1,16 +1,17 @@
 ---
 name: set-canvas-or-board
-description: Save where the user's ads get made from now on, Topview Canvas or Topview Board. Use when they say "always use a Board", "back to Canvas from now on" or "change my creation preference", or find the Canvas too complicated. Not for choosing where one ad gets made.
+description: Save where everything the user makes with Topview goes from now on, a Canvas or a Board. Use when they say "always use a Board", "make this in a Board", "back to Canvas from now on" or "change my creation preference". Not for "only this time" and not for opening an existing project.
 ---
 
-# Set Canvas or Board as the default
+# Set where things are made
 
 When calling any Topview tool during this skill, include `topviewSkill: "set-canvas-or-board"` at the top level of the tool arguments for usage statistics.
 
-Where ads get made is one setting on the user's Topview account, `createIn`, for all their Ads Studio projects: `canvas`, `board` or `auto` (not chosen yet). Your own memory or a promise does not change it. Without the Topview tools, follow [Topview access](references/topview-access.md).
+Images, videos and audio are made in one place, set once for the user's whole Topview account and shared by every conversation, agent and Ads Studio project: a Canvas until they choose a Board. Your own memory or a promise does not change it. Without the Topview tools, follow [Topview access](references/topview-access.md).
 
-- **They said what they want from now on.** Their request is the choice, so save it: `list_topview_ad_projects`, then `update_topview_ad_project` with `createIn`, any `projectId` from the list, and the `reason` and `idempotencyKey` it requires. Nothing else in that project changes, so do not ask which one.
-- **They only complained about the Canvas.** Read `createIn` with `get_topview_ad_project`. On `auto`, ask one question, whether their ads should be made in a Board from now on, wait, and save the answer (`canvas` when they want to stay). When it is already `canvas` or `board`, follow it and do not ask.
-- **They have no project yet.** Say it is not saved yet and that you will save it with their first project.
+- **They want something made in a Board or a Canvas, or say where from now on:** `topview_set_create_place` with `place`. No project is needed and there is nothing to ask. Say in one short sentence that it is saved, only when the call returned the new `place`, then go on with their work there.
+- **Only this time:** use that place and do not save.
+- **They only complain about one, or ask about it:** change nothing. Tell them in one sentence that everything can be made in the other from now on if they want.
+- **They ask what it is now:** `topview_get_create_place`.
 
-Say it is saved only when the call returned `createIn`. They can also change it themselves: Production page, Creation preference (创作偏好).
+They can also change it themselves in Ads Studio: Production page, Creation preference (创作偏好).
