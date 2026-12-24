@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.16",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.16/topview-plugin-1.1.16.plugin",
-  "sha256": "d16efeebcbdc61ee8d1b7700d7defebc5b8f69c19fa0780a6a3dfcb6fd03fe08",
-  "sizeBytes": 979417,
-  "publishedAt": "2026-12-24T07:09:19Z",
-  "releaseNotes": "Topview Browser 1.1.16: results that belong together go to one Canvas, single results stay on a Board, and a clip guided by several reference pictures is priced first. Install the .plugin and connect topview-browser."
+  "version": "1.1.17",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.17/topview-plugin-1.1.17.plugin",
+  "sha256": "526cbc0a5a1b02aaa7fcc320a576a706ec82b4d6b99c7b0e4626c3d3648b1c6a",
+  "sizeBytes": 987466,
+  "publishedAt": "2026-12-24T09:55:04Z",
+  "releaseNotes": "Topview Browser 1.1.17: everything you make goes into a Canvas, or into a Board if you prefer, and the choice is kept for your account. Install the .plugin and connect topview-browser."
 }
