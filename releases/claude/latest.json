@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.17",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.17/topview-plugin-1.1.17.plugin",
-  "sha256": "526cbc0a5a1b02aaa7fcc320a576a706ec82b4d6b99c7b0e4626c3d3648b1c6a",
-  "sizeBytes": 987466,
-  "publishedAt": "2026-12-24T09:55:04Z",
-  "releaseNotes": "Topview Browser 1.1.17: everything you make goes into a Canvas, or into a Board if you prefer, and the choice is kept for your account. Install the .plugin and connect topview-browser."
+  "version": "1.1.18",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.18/topview-plugin-1.1.18.plugin",
+  "sha256": "69ddcc0871a1e7e631e2440c6dd4726dc055547a278d2923109fa6a5f625bb30",
+  "sizeBytes": 1037191,
+  "publishedAt": "2026-12-24T10:14:25Z",
+  "releaseNotes": "Topview Browser 1.1.18: change one thing in a picture and keep the rest, and ask what ads a brand or competitor is running. Install the .plugin and connect topview-browser."
 }
