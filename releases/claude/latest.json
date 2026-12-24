@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.18",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.18/topview-plugin-1.1.18.plugin",
-  "sha256": "69ddcc0871a1e7e631e2440c6dd4726dc055547a278d2923109fa6a5f625bb30",
-  "sizeBytes": 1037191,
-  "publishedAt": "2026-12-24T10:14:25Z",
-  "releaseNotes": "Topview Browser 1.1.18: change one thing in a picture and keep the rest, and ask what ads a brand or competitor is running. Install the .plugin and connect topview-browser."
+  "version": "1.1.19",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.19/topview-plugin-1.1.19.plugin",
+  "sha256": "112661b1b9d6af33f79d3e9e670838f6929e38191ea0b1881072a0072703742a",
+  "sizeBytes": 1119717,
+  "publishedAt": "2026-12-24T10:35:26Z",
+  "releaseNotes": "Topview Browser 1.1.19: make still image ads sized for where they run, one or a set to test. Install the .plugin and connect topview-browser."
 }
