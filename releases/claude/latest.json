@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.19",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.19/topview-plugin-1.1.19.plugin",
-  "sha256": "112661b1b9d6af33f79d3e9e670838f6929e38191ea0b1881072a0072703742a",
-  "sizeBytes": 1119717,
-  "publishedAt": "2026-12-24T10:35:26Z",
-  "releaseNotes": "Topview Browser 1.1.19: make still image ads sized for where they run, one or a set to test. Install the .plugin and connect topview-browser."
+  "version": "1.1.20",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.20/topview-plugin-1.1.20.plugin",
+  "sha256": "f4fda01ceaa21794d98b8f378171051506a41f9ee31b5426759f7972d50bb51a",
+  "sizeBytes": 1227120,
+  "publishedAt": "2026-12-24T11:34:59Z",
+  "releaseNotes": "Topview Browser 1.1.20: large videos go into Ads Studio in parts and pick up where they stopped. Install the .plugin and connect topview-browser."
 }
