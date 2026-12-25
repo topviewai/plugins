@@ -1,6 +1,6 @@
 ---
 name: find-influencers
-description: Find and vet real creators on TikTok Shop or YouTube and draft the outreach. Use for "find creators for my product", TikTok affiliates, YouTube reviewers, creators who promote a competitor, comparisons and briefs. Not for an AI presenter (use ugc-video-ads) or videos to learn from (use find-viral-videos).
+description: Find and vet real creators on TikTok Shop, YouTube or Instagram and draft the outreach. Use for "find creators for my product", TikTok affiliates, YouTube reviewers, creators who promote a competitor, comparisons and briefs. Not for an AI presenter (use ugc-video-ads) or videos to learn from (use find-viral-videos).
 ---
 
 # Find influencers
@@ -20,7 +20,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "find-influenc
 ## Steps
 
 1. **Set the brief**: product, country and language of the buyers, platform, goal (sales, awareness or content), creator size, budget, and exclusions.
-2. **Choose the platform.** TikTok Shop for creators paid by commission with recorded sales. YouTube for reviews, tutorials and longer explanations. Instagram creators are not in this data: say so, and offer to vet profiles or an export the user supplies.
+2. **Choose the platform.** TikTok Shop for creators paid by commission with recorded sales. YouTube for reviews, tutorials and longer explanations. Instagram for creators found through their public Reels: the lookups give recent views and likes, but no follower count, country, audience or sales. Say so before you start, and use a profile or export the user supplies to fill the gaps.
 3. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 4. **Search one platform at a time** with [creator lookups](references/creator-lookups.md). When a similar product or competitor is known, start from the creators who already sell it.
 5. **Shortlist and vet** with [creator shortlist](references/creator-shortlist.md). Default to about ten names, then three to five finalists.

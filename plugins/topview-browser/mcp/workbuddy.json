@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "topview-browser": {
+      "type": "http",
+      "url": "https://mcp-browser.topview.ai",
+      "headers": {
+        "X-Topview-Plugin-Version": "unversioned",
+        "X-Topview-Plugin-Client": "workbuddy"
+      }
+    }
+  }
+}

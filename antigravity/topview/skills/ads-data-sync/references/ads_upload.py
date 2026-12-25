@@ -16,6 +16,8 @@ the account's old data stays and this exits non-zero so the scheduler log shows 
 """
 import json
 import os
+import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -23,6 +25,19 @@ import urllib.request
 
 PART_BYTES = 1_500_000  # one request may hold at most 2 MB; a daily row with the video fields is about 350 bytes
 TABLES = ("creatives", "links", "daily", "adGroupDaily", "placements")
+
+
+def _tls():
+    """The usual certificate checks. The Python an app brings along can miss roots that macOS trusts: add those."""
+    context = ssl.create_default_context()
+    if sys.platform == "darwin":
+        try:
+            context.load_verify_locations(cadata=subprocess.run(
+                ["/usr/bin/security", "find-certificate", "-a", "-p", "/System/Library/Keychains/SystemRootCertificates.keychain"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10, check=True).stdout.decode("ascii"))
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+    return context
 
 
 def _post(base, key, body):
@@ -35,7 +50,7 @@ def _post(base, key, body):
     )
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=120, context=_tls()) as response:
                 return response.status, json.loads(response.read() or b"{}")
         except urllib.error.HTTPError as error:
             if error.code in (429, 503) and attempt < 2:

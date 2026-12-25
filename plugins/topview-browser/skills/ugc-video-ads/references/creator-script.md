@@ -46,6 +46,10 @@ For each product moment decide what the viewer has to understand, which action s
 
 - Short sentences and contractions. No lists, no brackets, no emoji in the line.
 - A reaction needs a cause. Fillers such as "honestly" or "you guys" in every line, or the same excitement on every feature, read as an ad.
+- Real speech is not tidy. In a clip where someone talks to their own phone, let one line in three start again, stop to look for a word, or correct itself: "Okay so, that's... yeah, that's one side." "It's not... huh. It's not sticky." The break has a cause, such as the hands being busy or the result being a surprise. The brand name, the claim, the price and the numbers stay clean, and a line the user calls final is not touched.
+- Leave out what the picture already says. "Not sticky. Like, at all." sounds like a person; "This serum absorbs quickly without any stickiness" sounds like the box.
+- Broken lines take longer: about 2 words a second, so about 15 to 20 words in 10 seconds.
+- Write them the way people in that language talk, not as a translation: Chinese has its own small words and pauses.
 - Put the emphasis on the phrase that carries the new information, and write it next to the line, not inside it.
 
 ## Performance and sound in the prompt

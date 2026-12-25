@@ -36,6 +36,24 @@
 
 Do not use `youtube_kol_auto_quote`: it saves a new record.
 
-## Comparing the two
+## Instagram
 
-TikTok Shop figures include estimated sales; YouTube figures are views and subscribers. Rank each platform separately.
+There is no creator search or profile lookup. Find accounts through their Reels, then check each account.
+
+| Question | Lookup |
+|-|-|
+| Who posts about this topic or product? | `social_instagram_search_reels` with the product type plus "review" or a use, limited to about the last month |
+| Are their views steady? | `social_instagram_user_reels` with the handle |
+| What do they say, and how do viewers react? | `social_instagram_transcript`, `social_instagram_comments` on one or two Reels, finalists only |
+
+- **Keep the search to three or four words**, such as "portable blender review". Long phrases return unrelated Reels. Try a second short phrase instead of a longer one.
+- **The search cannot be limited to a country.** Expect creators from many markets. Drop those whose captions point elsewhere, and if fewer than ten fit, give the shorter list and say why.
+- **Leave out brand, shop and media accounts.** They appear in the same results as creators.
+- **Judge typical views from about ten recent Reels by date, leaving out those posted in the last three days**, which are still gaining views. If fewer than five remain, say the figure is uncertain. The account list can start with old, very popular Reels, which would inflate it.
+- **Read captions for brand deals.** Tags such as #ad or #BrandPartner count even when the paid partnership field says false.
+- A Reel with no view count is missing data, not zero views. View counts can differ between lookups, so compare creators on figures from the same one.
+- Followers, country, audience and sales are not returned. Write "not returned", judge language and market from captions and comments, and ask the creator for their audience figures.
+
+## Comparing platforms
+
+TikTok Shop figures include estimated sales; YouTube figures are views and subscribers; Instagram figures are views and likes on Reels. Rank each platform separately.

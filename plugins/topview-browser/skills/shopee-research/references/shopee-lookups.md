@@ -23,7 +23,7 @@ Dates are written like 2026-12-01. Detailed trend lookups group by month, quarte
 | Compare a few | `queryshopeeitemdetailbatch` |
 | Is it still rising? | `queryshopeeitemtrend`, `queryshopeeitemtrenddetail` |
 | Which search words go with it? | `queryshopeeitemhotword` |
-| How does it compare with the top sellers in its category? | Use `queryshopeeitemcompetitiveness` only with a verified `_body` structure and values. Never infer its fields from product IDs. Otherwise compare category data and bestsellers qualitatively without reporting a computed index. |
+| How does it compare with the top sellers in its category? | `queryshopeeitemcompetitiveness`, with `site` and `itemId` from an earlier result inside `_body`. An index of 100 equals the average units sold of the top 30 products in its category. It covers a single day, so give the date and do not call it a lasting position. `dataProvided: false` means no data: compare with `queryshopeeitemranking` in words instead, without an index. |
 
 ## Which shop?
 

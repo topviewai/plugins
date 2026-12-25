@@ -21,6 +21,7 @@ Needs Python 3.8 or later and nothing else. The address and the ticket are never
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import ipaddress
 import json
@@ -46,6 +47,7 @@ SILENT = 15  # no sign of life from the background process for this long: it is 
 SOCKET_TIMEOUT = 60
 FAST = 2 * 1024 * 1024  # bytes per second from which three parts go at the same time
 AGENT = "topview-upload/1"
+MAC_ROOTS = "/System/Library/Keychains/SystemRootCertificates.keychain"
 AGAIN = "Not finished. Run the same command again."
 CONTINUE = "Not in Topview yet; say so. To continue, call attach_topview_ad_creative again with the same creativeId, fileName and fileSize, then run this with the new upload."
 PREPARE = "Not in Topview; say so and create nothing from it. To try again, prepare a new upload address first."
@@ -59,8 +61,16 @@ class Failed(Exception):
         self.reason, self.status, self.part, self.tries, self.final = reason, status, part, tries, final
 
 
+@functools.lru_cache(maxsize=None)
 def tls() -> ssl.SSLContext:
     context = ssl.create_default_context()
+    if sys.platform == "darwin":  # the Python an app brings along can miss roots that macOS trusts
+        try:
+            context.load_verify_locations(cadata=subprocess.run(
+                ["/usr/bin/security", "find-certificate", "-a", "-p", MAC_ROOTS],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10, check=True).stdout.decode("ascii"))
+        except (OSError, ValueError, subprocess.SubprocessError):  # ssl.SSLError is an OSError
+            pass
     if not context.get_ca_certs():
         for path in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
             if os.path.exists(path):
@@ -291,7 +301,8 @@ def note_for(spec: dict) -> Note:
     target = spec["upload"]["ticket"] if "upload" in spec else spec["uploadUrl"]
     name = hashlib.sha256(f"{os.path.realpath(spec['file'])}|{stat.st_size}|{stat.st_mtime_ns}|{target}".encode()).hexdigest()[:32]
     folder = Path(tempfile.gettempdir()) / f"topview-upload-{getattr(os, 'getuid', lambda: 0)()}"
-    folder.mkdir(mode=0o700, exist_ok=True)
+    if not folder.is_dir():  # WorkBuddy's Python fails on a folder that is there, even with exist_ok
+        folder.mkdir(mode=0o700, exist_ok=True)
     for old in folder.iterdir():
         try:
             if time.time() - old.stat().st_mtime > 86400:
