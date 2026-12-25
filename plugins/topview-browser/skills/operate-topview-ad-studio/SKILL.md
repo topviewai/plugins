@@ -17,8 +17,9 @@ sample project from `samples` (read-only; no project of theirs needed); `aerobre
 complete one. When someone starts their first project, link it once in a line so they see where it ends up. Opening a page is never the whole answer.
 **Show the workspace first.** The person must see Ads Studio on the right from the first minute, not at the end: as soon as
 `list_topview_ad_projects` (or a pasted ref) has answered, open the project you created or matched beside the conversation,
-otherwise `homeUrl`, before you ask, read or search anything else. Say in one line what it is, and that signing in there
-uses the same Topview account. A link alone is not enough when this app can show web pages.
+otherwise `homeUrl`, before you ask, read or search anything else. Pass that address to `topview_create_sign_in_link` when it
+is offered and load the `signInLink` it returns, so the page opens signed in. Say in one line what it is, and that the page
+uses the same Topview account; if it still asks, they sign in there with that account. A link alone is not enough when this app can show web pages.
 **Then the basics.** `get_topview_ad_project` returns `basics`: use what is known, ask for everything missing in one
 numbered message with your best guesses, wait, and save the answers into its card (playbook, "Basics").
 Talk about their business, not about tools, cards or tabs. Do the work with the tools yourself:

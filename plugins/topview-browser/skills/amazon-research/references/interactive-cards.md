@@ -1,6 +1,6 @@
 # Interactive steps
 
-Use tools offered in this session. Use cards when the conversation can display them, otherwise use the same workflow with concise text. Use the user's language and set `language` only where supported. For an explicit request to open Topview Home, call `topview_open_library` once without a target. Show its panel or open the returned `homeUrl` in a browser. Do not open Home to start a concrete task or fetch a result.
+Use tools offered in this session. Use cards when the conversation can display them, otherwise use the same workflow with concise text. Use the user's language and set `language` only where supported. For an explicit request to open Topview Home, call `topview_open_library` once without a target. Show its panel or open the returned `homeUrl` in a browser. Before opening it in a browser, call `topview_create_sign_in_link` with `homeUrl` and open the `signInLink` it returns; without one, open `homeUrl`. Do not open Home to start a concrete task or fetch a result.
 
 ## Before choosing a tool
 

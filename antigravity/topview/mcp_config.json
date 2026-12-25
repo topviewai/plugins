@@ -3,7 +3,7 @@
     "topview": {
       "url": "https://mcp-browser.topview.ai",
       "headers": {
-        "X-Topview-Plugin-Version": "1.1.21",
+        "X-Topview-Plugin-Version": "1.1.22",
         "X-Topview-Plugin-Client": "antigravity"
       }
     }

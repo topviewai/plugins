@@ -15,7 +15,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "product-photo
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
 
-- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). Keep it open and load later addresses into the same tab.
+- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). The first time, pass that address to `topview_create_sign_in_link` when it is offered and load the `signInLink` it returns, so the page opens signed in. Keep it open and load later addresses into the same tab.
 - Embed every picture the user should look at as a Markdown image in the reply, never only as a link.
 - Long text, such as a full script or a scene list, goes onto the Canvas when there is one.
 

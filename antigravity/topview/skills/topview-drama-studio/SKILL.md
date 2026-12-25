@@ -34,6 +34,8 @@ Use `get_topview_drama_workspace` to inspect the project. Choose `outline`, `scr
 
 For a requested text correction, use `update_topview_drama_workspace_text` when the section is editable. Read the current entity, field and version first. Submit only the intended field with its returned version and one stable idempotency key. On a conflict, reread the field and compare the user's change with the latest revision. Use the editable fields exposed for that project and script representation. Reading and editing text do not submit a generation job.
 
+Before opening a Drama Studio page in a browser here, call `topview_create_sign_in_link` with its address, if offered, and load the `signInLink`. Give the user the ordinary link.
+
 ## 1. The slot model
 
 A whole drama is a set of slots. Your job is to fill the slots in order, then export.

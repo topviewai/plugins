@@ -15,7 +15,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "sketch-and-3d
 
 The conversation holds a few sentences and pictures. The work is shown in Topview beside it ([where things are shown](references/workspace-view.md)):
 
-- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). Keep it open and load later addresses into the same tab.
+- When this app can show web pages beside the conversation, such as an in-app browser, open the project there, visible to the user, as soon as it exists and before you reply: a Canvas once created, a Board after the first submission (`boardUrl`). The first time, pass that address to `topview_create_sign_in_link` when it is offered and load the `signInLink` it returns, so the page opens signed in. Keep it open and load later addresses into the same tab.
 - Embed every picture the user should look at as a Markdown image in the reply, never only as a link.
 - Long text, such as a full script or a scene list, goes onto the Canvas when there is one.
 
@@ -48,13 +48,14 @@ For a layout sketch, notes on a picture, or a simple diagram. Drawing costs noth
 
 ## 3D world
 
-Turns one picture into a place the user can walk through on the website, so several shots come from one consistent place.
+Turns one picture into an explorable 3D World (Atlas) on the website, so several shots come from one consistent place.
 
-1. **Start from one picture card** of the place, made or uploaded first ([media inputs](references/media-inputs.md)). A wide view with clear depth works best.
-2. **Read the options** with `get_topview_canvas_generation_capabilities` for `world_3d`: the models, where a larger world costs more, and the inputs. Show the plan and wait for the yes, as [cost and approval](references/cost-and-approval.md) describes.
-3. **Generate** with `portal_canvas_generate_3d_world`: the picture card in `inputs` and an optional `prompt` that describes the place. Follow it like any other Canvas task.
-4. **The user explores it on the website**: open the 3D world card, move around, frame each view and take a screenshot. Each screenshot lands on the Canvas as a picture card. You cannot move inside the world or take the pictures yourself, so suggest which views the planned shots need.
-5. **Use those pictures** as start frames or place references for clips.
+1. **Start from one picture card** on the Canvas ([media inputs](references/media-inputs.md)). Text-only and video inputs are not supported: if the user only describes a place in text, generate an image first. Wide interior or outdoor views with clear spatial depth work best; tight close-ups on plain backdrops lack room context.
+2. **Read live options and pricing** with `get_topview_canvas_generation_capabilities` for `world_3d`. Default to `atlas-draft`; pick `atlas-refined` only when the user asks for higher quality. If `world_3d` is not in the capability list, direct the user to create the scene in 3D World (Atlas) on the Topview website.
+3. **Quote the total once and confirm**: the listed price covers both automatic multi-view capture and 3D reconstruction. Show the plan and total credits and wait for one yes, as [cost and approval](references/cost-and-approval.md) describes.
+4. **Generate and keep polling**: call `portal_canvas_generate_3d_world` with the picture card as `reference_image` and an optional `prompt`. Keep calling `refresh_topview_canvas_generation_task` with the same `nodeId` and `taskId` until status is `success` or `fail` (each refresh advances the multi-step pipeline automatically). Never submit a second task to check progress, and tell the user that `atlas-refined` takes longer than `atlas-draft`.
+5. **Share the Canvas link**: the user opens the 3D World (Atlas) card on the website to walk around, capture additional angles, and send screenshots back to the Canvas as picture cards. You cannot move inside the world or take screenshots yourself, so suggest which views the planned shots need.
+6. **Use those pictures** as start frames or place references for clips.
 
 ## 3D stage
 
