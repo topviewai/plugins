@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.21",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.21/topview-plugin-1.1.21.plugin",
-  "sha256": "547bd44597f9d020f10d5f9cabb719e41c8143929a11e10db2d82e93dcca3abd",
-  "sizeBytes": 1243221,
-  "publishedAt": "2026-12-25T10:07:34Z",
-  "releaseNotes": "Topview Browser 1.1.21: creator-style videos start from a picture you approve, and creators can be found on Instagram. Install the .plugin and connect topview-browser."
+  "version": "1.1.22",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.22/topview-plugin-1.1.22.plugin",
+  "sha256": "e1a2ffa286be6a527ab562f9187d66e8a1760a7f925c220d52768e17beed7f6a",
+  "sizeBytes": 1250630,
+  "publishedAt": "2026-12-25T23:25:52Z",
+  "releaseNotes": "Topview Browser 1.1.22: Topview pages open signed in to your connected account, and 3D World uses Atlas. Install the .plugin and connect topview-browser."
 }
