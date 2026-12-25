@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.20",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.20/topview-plugin-1.1.20.plugin",
-  "sha256": "f4fda01ceaa21794d98b8f378171051506a41f9ee31b5426759f7972d50bb51a",
-  "sizeBytes": 1227120,
-  "publishedAt": "2026-12-24T11:34:59Z",
-  "releaseNotes": "Topview Browser 1.1.20: large videos go into Ads Studio in parts and pick up where they stopped. Install the .plugin and connect topview-browser."
+  "version": "1.1.21",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.21/topview-plugin-1.1.21.plugin",
+  "sha256": "547bd44597f9d020f10d5f9cabb719e41c8143929a11e10db2d82e93dcca3abd",
+  "sizeBytes": 1243221,
+  "publishedAt": "2026-12-25T10:07:34Z",
+  "releaseNotes": "Topview Browser 1.1.21: creator-style videos start from a picture you approve, and creators can be found on Instagram. Install the .plugin and connect topview-browser."
 }
