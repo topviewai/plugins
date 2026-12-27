@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.23",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.23/topview-plugin-1.1.23.plugin",
-  "sha256": "f95fbf60884c771c59ca393aa0812792be6cdc35100de215d0c32096276309e1",
-  "sizeBytes": 1253444,
-  "publishedAt": "2026-12-27T03:01:21Z",
-  "releaseNotes": "Topview Browser 1.1.23: your project opens beside the conversation more reliably, also when you add to an existing one. Install the .plugin and connect topview-browser."
+  "version": "1.1.24",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.24/topview-plugin-1.1.24.plugin",
+  "sha256": "523a311700ce1f8b023049a719a6024d910a9f8bd3438b0c14458126d2271eeb",
+  "sizeBytes": 1255133,
+  "publishedAt": "2026-12-27T10:36:41Z",
+  "releaseNotes": "Topview Browser 1.1.24: one price card, for the option you choose, and a guide to automatic updates in Claude. Install the .plugin and connect topview-browser."
 }
