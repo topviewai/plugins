@@ -36,7 +36,7 @@ Confirm the price once per request. A template choice or creative review without
   - **Estimate**: returned by `topview_estimate_task_credits`, or worked out from prices the live configuration returned. Say so.
   - **Not priced yet**: no tool returned a price. Say that, and say what will settle it. Never fill the gap with a remembered or guessed price.
 - **Offer tiers only when the live options contain them.** Give the recommended setting, plus one cheaper and one higher option that the same model or configuration really returns, such as a lower resolution, a shorter clip or an advertised draft mode. If there is only one option, say there is only one.
-- **Quote only what the user chose.** Compare models in text from configuration data. Never open a batch quote to compare prices: a batch is a list of things to make, and its button can start all of them.
+- **Quote only the option you recommend, or the one the user chose.** The card of a Board quote has a button that starts the job, so a quote is only for a job in that Board. Give every other price in words, from `topview_estimate_task_credits` or configuration data. Never open a Board quote to price Canvas work, or a batch quote to compare prices: a batch is a list of things to make, and its button can start all of them.
 
 ## Estimating a generation
 
