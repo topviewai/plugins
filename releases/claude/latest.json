@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.22",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.22/topview-plugin-1.1.22.plugin",
-  "sha256": "e1a2ffa286be6a527ab562f9187d66e8a1760a7f925c220d52768e17beed7f6a",
-  "sizeBytes": 1250630,
-  "publishedAt": "2026-12-25T23:25:52Z",
-  "releaseNotes": "Topview Browser 1.1.22: Topview pages open signed in to your connected account, and 3D World uses Atlas. Install the .plugin and connect topview-browser."
+  "version": "1.1.23",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.23/topview-plugin-1.1.23.plugin",
+  "sha256": "f95fbf60884c771c59ca393aa0812792be6cdc35100de215d0c32096276309e1",
+  "sizeBytes": 1253444,
+  "publishedAt": "2026-12-27T03:01:21Z",
+  "releaseNotes": "Topview Browser 1.1.23: your project opens beside the conversation more reliably, also when you add to an existing one. Install the .plugin and connect topview-browser."
 }
