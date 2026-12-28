@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.25",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.25/topview-plugin-1.1.25.plugin",
-  "sha256": "3d7aa1bdfc5637634d6f727187f821447d09d1f5ba6d6528c73c6db5ed6cfb4c",
+  "version": "1.1.26",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.26/topview-plugin-1.1.26.plugin",
+  "sha256": "912deef16bb45422ac2511b9eafe71717a58a786f6fcf29e53d3487c029e5e58",
   "sizeBytes": 1255251,
-  "publishedAt": "2026-12-28T09:47:08Z",
-  "releaseNotes": "Topview Browser 1.1.25: a remake now comes as one plan with one price to approve. Install the .plugin and connect topview-browser."
+  "publishedAt": "2026-12-28T14:56:31Z",
+  "releaseNotes": "Topview Browser 1.1.26: Anime Studio is on the Topview homepage. The Claude package only changes its version number. Install the .plugin and connect topview-browser."
 }
