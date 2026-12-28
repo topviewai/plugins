@@ -10,7 +10,7 @@ Pick the guide for the Claude application you are using:
   ```
 
   Run `claude plugin list` and verify `topview-browser@topview` is enabled at
-  version `1.1.24` or newer. Run `/mcp`, authenticate `topview-browser`, and start a new session.
+  version `1.1.25` or newer. Run `/mcp`, authenticate `topview-browser`, and start a new session.
 
   Then turn on automatic updates, which are off by default. The user types
   `/plugin`, opens **Marketplaces**, selects `topview` and chooses

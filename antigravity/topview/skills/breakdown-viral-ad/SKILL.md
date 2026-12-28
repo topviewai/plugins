@@ -51,7 +51,7 @@ In an Ads Studio project: Concepts › Breakdowns (tab `plan`, page `ref-breakdo
 ## Does not
 
 - Invent what you did not see or hear; those parts stay empty and you say what is missing.
-- Use the fetched file as production material without the person confirming they hold the rights.
+- Use the fetched file as production material without the person confirming they hold the rights. In a remake, ask that with the plan and quote, not before.
 - Spend credits or call any paid analysis.
 
 ## Next
