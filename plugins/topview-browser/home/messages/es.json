@@ -546,6 +546,7 @@
     "entryBoard": "Board",
     "entryCanvas": "Canvas",
     "entryDrama": "Drama Studio",
+    "entryAnime": "Anime Studio",
     "entryMotion": "Motion Studio",
     "entryAvatar": "Avatar",
     "boardHint": "Panel todo en uno para llamar modelos y gestionar assets; ideal para tareas simples y vídeos ultra largos",

@@ -22,7 +22,7 @@ agy plugin install <path-to-this-repository>/antigravity/topview
 
 `antigravity/topview` is generated from `plugins/topview-browser` and shares its
 Skills; long Skills are split into reference files that Antigravity reads on
-demand. Confirm `agy plugin list` shows `topview` at version 1.1.25 and enabled.
+demand. Confirm `agy plugin list` shows `topview` at version 1.1.26 and enabled.
 
 ## Authorize
 

@@ -1,0 +1,33 @@
+/* Anime Studio on the homepage: the colours and shared parts that the gateway's panel (anime-studio-panel.css) takes from
+   its own home. */
+.as,.tv-menu{--tv-bg:var(--tv-background);--tv-secondary:var(--tv-surface);--tv-hover:var(--ph-hover);--tv-pressed:var(--ph-pressed);
+  --ph-hover:color-mix(in srgb,var(--tv-text) 9%,transparent);--ph-pressed:color-mix(in srgb,var(--tv-text) 14%,transparent);
+  --ph-action-hover:color-mix(in srgb,var(--tv-text) 84%,var(--tv-background));--ph-focus:color-mix(in srgb,var(--tv-text) 60%,transparent)}
+
+/* The styles fill what the request leaves of the window under the top bar, so both stay in sight. */
+.as{display:flex;flex-direction:column;box-sizing:border-box;width:min(960px,100% - 32px);height:calc(100dvh - 60px);margin:0 auto;padding-bottom:12px}
+.as>:not(.as-wall){flex:none}
+.as .as-wall{flex:1 0 424px;height:0}
+
+.ph-tabs{display:flex;align-items:center;gap:2px;margin:0 -8px 12px;padding:2px 0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain}
+.ph-tabs::-webkit-scrollbar{display:none}
+.ph-tabs .ph-tab{display:flex;flex:none;align-items:center;gap:5px;min-height:32px;border-radius:999px;color:var(--tv-muted);font-size:13px;white-space:nowrap;transition:background-color .16s ease,color .16s ease}
+.ph-tabs .ph-tab:hover{background:var(--tv-surface);color:var(--tv-text)}
+.ph-screen :is(video,img){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .2s ease}
+.ph-screen video{opacity:0}
+.ph-playing video{opacity:1}
+.as .ph-setting{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;height:32px;min-height:32px;margin:0;padding:0 8px;border-radius:999px;background:transparent;color:var(--tv-muted);font-size:13px;line-height:1.4;white-space:nowrap;transition:background-color .16s ease,color .16s ease}
+.as .ph-setting:not(:disabled):is(:hover,[aria-expanded=true]){background:var(--ph-hover);color:var(--tv-text)}
+.as .ph-setting:disabled{cursor:default}
+.as .ph-setting>svg{width:12px;height:12px;opacity:.7}
+.as .ph-setting:disabled>svg{display:none}
+.ph-ratio{flex:none;box-sizing:border-box;border-radius:2.5px;background:color-mix(in srgb,currentColor 55%,transparent)}
+.ph-ratio[data-auto]{border:1.5px dashed currentColor;background:none;opacity:.7}
+.ph-ratio-mark{display:grid;place-items:center;flex:none;width:18px;height:18px;color:var(--tv-muted)}
+
+/* A tick once the chat has the message. */
+.as .as-send[data-sent]{color:transparent}
+.as-send[data-sent]::after{content:"";position:absolute;inset:0;width:16px;height:16px;margin:auto;background:var(--tv-text);-webkit-mask:var(--as-tick) center/contain no-repeat;mask:var(--as-tick) center/contain no-repeat;animation:ph-in .2s var(--tv-ease);
+  --as-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+@keyframes ph-spin{to{transform:rotate(360deg)}}
+@keyframes ph-in{from{opacity:0;transform:scale(.7)}}

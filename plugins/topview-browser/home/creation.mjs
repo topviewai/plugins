@@ -431,7 +431,7 @@ if (form) {
 el("creation-retry").onclick = load;
 window.addEventListener("topview:services-ready", () => { load(); });
 
-for (const [selector, name] of [["#canvas-open", "Canvas"], ["#drama-studio-start", "Drama Studio"], ["#motion-open", "Motion Studio"], ["#avatar-open", "Avatar"], ["[data-board-entry=projects]", "Board"]]) {
+for (const [selector, name] of [["#canvas-open", "Canvas"], ["#drama-studio-start", "Drama Studio"], ["#anime-studio-open", "Anime Studio"], ["#motion-open", "Motion Studio"], ["#avatar-open", "Avatar"], ["[data-board-entry=projects]", "Board"]]) {
   document.querySelector(selector)?.setAttribute("aria-label", t("composer.creation.openStudio", { name }));
 }
 

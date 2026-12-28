@@ -1,0 +1,138 @@
+/* Copied from the MCP gateway (3616f709) by scripts/sync-anime-studio.mjs. Change it there. */
+/* Anime Studio inside the welcome card, see anime-studio.js. It uses the greys and the tabs of the home. */
+main[data-view]>:not(.as){display:none}
+.as{min-width:0;color:var(--tv-text);text-align:start;container-type:inline-size;font-synthesis:none}
+.as[hidden],.as [hidden]{display:none!important}
+.as button{appearance:none;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.as button:focus-visible{outline:2px solid var(--ph-focus);outline-offset:1px}
+.as svg{display:block;flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.as-head{display:flex;align-items:center;gap:4px;min-height:32px;margin-inline-start:-8px}
+.as .as-back{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font-size:18px;transition:background-color .16s ease}
+.as .as-back:hover{background:var(--ph-hover)}
+.as-back:dir(rtl) svg{transform:scaleX(-1)}
+.as-head h2{min-width:0;margin:0;font:600 17px/1.4 var(--font);letter-spacing:-.01em;overflow-wrap:anywhere}
+
+.as-box{margin-top:12px;padding:14px 12px 10px 16px;border-radius:16px;background:var(--tv-surface);transition:background-color .16s ease}
+.as-box:dir(rtl){padding:14px 16px 10px 12px}
+.as-box:has(.as-idea:focus){background:var(--tv-elevated)}
+.as .as-idea{display:block;box-sizing:border-box;width:100%;min-height:58px;max-height:168px;margin:0 0 6px;padding:0;resize:none;field-sizing:content;overflow-y:auto;border:0;border-radius:0;outline:0;background:none;box-shadow:none;color:inherit;font:400 15px/1.5 var(--font);overflow-wrap:anywhere}
+.as-idea::placeholder{color:var(--tv-muted);opacity:1}
+.as-tools{display:flex;align-items:flex-end;gap:8px;margin-inline-start:-8px}
+.as-settings{display:flex;flex:1;flex-wrap:wrap;align-items:center;min-width:0}
+.as :is(.as-add,.as-look,.as-send){display:flex;align-items:center;flex:none;transition:background-color .16s ease,color .16s ease,transform .16s var(--tv-ease)}
+.as .as-add{justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--tv-muted);font-size:18px}
+.as .as-add:hover{background:var(--ph-hover);color:var(--tv-text)}
+.as .as-look{gap:7px;max-width:100%;height:32px;margin-inline:2px 4px;padding:0 9px 0 4px;border-radius:9px;background:var(--ph-hover);font-size:13px;font-weight:550}
+.as .as-look:dir(rtl){padding:0 4px 0 9px}
+.as .as-look:hover{background:var(--ph-pressed)}
+.as-look img{flex:none;width:40px;height:24px;border-radius:6px;object-fit:cover}
+.as-look span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-look svg{font-size:13px;color:var(--tv-muted)}
+.as .as-send{position:relative;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ph-pressed);color:var(--tv-background);font-size:18px}
+.as .as-send.is-ready{background:var(--tv-text)}
+.as .as-send.is-ready:hover{background:var(--ph-action-hover)}
+.as .as-send.is-ready:active{transform:scale(.94)}
+.as-send[aria-busy=true] svg,.as-send[data-sent] svg{visibility:hidden}
+.as-send[aria-busy=true]::after{content:"";position:absolute;inset:0;width:13px;height:13px;margin:auto;border:2px solid var(--tv-background);border-right-color:transparent;border-radius:50%;animation:ph-spin .8s linear infinite}
+.as .as-send.is-ready[data-sent]{background:var(--ph-hover)}
+.as-mark{display:grid;place-items:center;flex:none}
+.as-logo{display:grid;place-items:center;flex:none;box-sizing:border-box;width:16px;height:16px;border-radius:5px}
+.as-logo:empty{display:none}
+.as-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.as-logo[data-white]{padding:2px;background:#111}
+
+.as-files{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.as-file{position:relative;flex:none;width:60px;height:60px;overflow:hidden;border-radius:12px;background:var(--ph-hover)}
+.as-file>img{display:block;width:100%;height:100%;object-fit:cover}
+.as-file>img:not([src]){visibility:hidden}
+.as .as-file-state{position:absolute;inset:0;display:grid;place-items:center;width:100%;background:#0006;color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.as-file-state svg{font-size:18px}
+.as .as-file-remove{position:absolute;top:4px;inset-inline-end:4px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1a1a1ab8;color:#fff;font-size:13px;line-height:1}
+.as .as-file-remove:hover{background:#1a1a1a}
+
+.as h3{margin:18px 0 6px;font:600 14px/1.4 var(--font)}
+.as-groups.ph-tabs{margin-bottom:8px}
+.as-groups.ph-tabs .ph-tab{padding:4px 9px}
+.as-groups.ph-tabs .ph-tab[aria-pressed=true]{background:var(--ph-hover);color:var(--tv-text);font-weight:550}
+/* A hundred styles scroll in a window of their own: the card, and the chat with it, keeps its height. */
+.as-wall{height:424px;margin-inline:-4px;padding:4px;overflow-y:auto;overscroll-behavior:auto;outline:0;border-radius:14px}
+.as-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+.as .as-style{display:block;min-width:0;border-radius:10px;text-align:start;content-visibility:auto;contain-intrinsic-size:auto 120px}
+.as .ph-screen{position:relative;isolation:isolate;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:var(--tv-surface)}
+.as-style-name{display:block;margin-top:5px;padding-inline:2px;overflow:hidden;color:var(--tv-muted);font-size:12px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap;transition:color .16s ease}
+.as-style:is(:hover,[aria-pressed=true]) .as-style-name{color:var(--tv-text)}
+.as-style[aria-pressed=true] .as-style-name{font-weight:550}
+.as-check{position:absolute;inset-inline-end:9px;top:9px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tv-text);color:var(--tv-background);font-size:14px;opacity:0;transform:scale(.7);transition:opacity .16s ease,transform .16s var(--tv-ease)}
+.as-style[aria-pressed=true] .as-check{opacity:1;transform:none}
+.as-style[aria-pressed=true] .ph-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px var(--tv-text),inset 0 0 0 4.5px var(--tv-background)}
+
+/* Length: any number, one clip, or longer */
+.tv-menu .as-length-field{display:flex;align-items:center;gap:2px;height:38px;white-space:pre;padding:0 12px;border-radius:10px;background:var(--tv-secondary);font-size:15px;font-weight:550;font-variant-numeric:tabular-nums;cursor:text}
+.as-length-field:focus-within{background:var(--tv-hover)}
+.tv-menu .as-length-typed{min-width:1ch;max-width:4ch;padding:0;background:none;color:inherit;font:inherit}
+.as-length-range{margin-inline-start:auto;color:var(--tv-muted);font-size:12px;font-weight:400}
+.as-length-field+.tv-length-input{margin-top:10px}
+.as-longer{display:flex;gap:6px;margin-top:8px}
+.tv-menu .as-longer button{flex:1;min-height:32px;padding:4px;border-radius:9px;background:var(--tv-secondary);font-size:12px;font-weight:500;cursor:pointer;transition:background-color .1s ease}
+.tv-menu .as-longer button:is(:hover,:focus-visible){background:var(--tv-hover)}
+.tv-menu .as-longer button[aria-pressed=true]{background:var(--tv-text);color:var(--tv-bg)}
+.tv-menu .as-length-note{margin:10px 2px 0;color:var(--tv-muted);font-size:12px;line-height:1.4}
+.tv-menu .as-length-note[data-on]{color:var(--tv-text)}
+
+@container(max-width:560px){
+  .as-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.as *{transition-duration:.01ms!important}}
+
+/* The menus of the cards, see option-picker.js. */
+.tv-menu{position:absolute;z-index:15;left:0;top:0;box-sizing:border-box;min-width:140px;max-width:calc(100vw - 24px);max-height:312px;overflow-y:auto;overscroll-behavior:contain;padding:5px;border-radius:14px;
+  background:light-dark(var(--tv-bg),color-mix(in srgb,var(--tv-text) 9%,var(--tv-bg)));color:var(--tv-text);font-size:13px;line-height:1.4;
+  box-shadow:0 4px 18px light-dark(#0000001f,#00000066),0 0 2px light-dark(#00000024,#0000);animation:tv-menu-in .14s var(--tv-ease)}
+.tv-menu[data-up=true]{animation-name:tv-menu-up}
+@keyframes tv-menu-in{from{opacity:0;transform:translateY(-4px)}}
+@keyframes tv-menu-up{from{opacity:0;transform:translateY(4px)}}
+.tv-menu :is(button,input){margin:0;border:0;font:inherit;letter-spacing:normal}
+.tv-menu button:not(:disabled):active{transform:none}
+.tv-menu :is(button,input):focus-visible{outline:0}
+
+.tv-menu .tv-menu-item{display:flex;align-items:center;gap:9px;width:100%;min-height:34px;padding:6px 10px;border-radius:9px;background:transparent;color:inherit;text-align:start;transition:background-color .1s ease}
+.tv-menu .tv-menu-item:not(:disabled):is(:hover,:focus-visible,[data-active=true]){background:var(--tv-secondary)}
+.tv-menu .tv-menu-item:not(:disabled):active{background:var(--tv-hover)}
+.tv-menu-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-menu-item .tv-menu-text{flex:1}
+.tv-menu-note{color:var(--tv-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.tv-menu-check{flex:none;width:15px;height:15px;visibility:hidden}
+[aria-selected=true]>.tv-menu-check{visibility:visible}
+.tv-menu-item[aria-selected=true]{font-weight:550}
+.tv-menu-group{padding:11px 10px 4px;color:var(--tv-muted);font-size:12px}
+.tv-menu-group:first-child{padding-top:5px}
+.tv-menu[data-look=list]:has(.tv-menu-group,.mt-model-icon){width:272px}
+
+/* Length: the slider of the Canvas */
+.tv-menu[data-look=slider]{--thumb:18px;width:288px;padding:12px 14px 13px;overflow:hidden}
+.tv-length-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+.tv-length-label{color:var(--tv-muted)}
+.tv-length-value{min-width:38px;padding:3px 9px;border-radius:999px;background:var(--tv-secondary);font-size:12px;font-weight:550;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+.tv-length-modes{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--tv-secondary)}
+.tv-menu .tv-length-modes button{min-height:24px;padding:3px 11px;border-radius:999px;background:transparent;color:var(--tv-muted);font-size:12px;line-height:18px}
+.tv-menu .tv-length-modes button:is(:hover,:focus-visible){color:var(--tv-text)}
+.tv-menu .tv-length-modes button[aria-pressed=true]{background:light-dark(var(--tv-bg),var(--tv-pressed));color:var(--tv-text);font-weight:550}
+.tv-length-body{position:relative;margin-top:8px}
+.tv-menu .tv-length-input{--done:0%;display:block;width:100%;height:26px;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.tv-length-input::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--tv-text) 82%,transparent) var(--done),color-mix(in srgb,var(--tv-text) 14%,transparent) var(--done)) calc(var(--thumb)/2) center/calc(100% - var(--thumb)) 4px no-repeat}
+.tv-length-input::-webkit-slider-thumb{width:var(--thumb);height:var(--thumb);margin-top:-7px;border-radius:50%;background:light-dark(var(--tv-text),#fff);box-shadow:0 1px 4px #0000004d;appearance:none;-webkit-appearance:none;transition:transform .14s var(--tv-ease)}
+.tv-length-input:is(:hover,:focus-visible)::-webkit-slider-thumb{transform:scale(1.08)}
+.tv-length-input:active::-webkit-slider-thumb{transform:scale(1.16)}
+.tv-length-input::-moz-range-track{height:4px;border-radius:99px;background:color-mix(in srgb,var(--tv-text) 14%,transparent)}
+.tv-length-input::-moz-range-progress{height:4px;border-radius:99px;background:color-mix(in srgb,var(--tv-text) 82%,transparent)}
+.tv-length-input::-moz-range-thumb{width:var(--thumb);height:var(--thumb);border:0;border-radius:50%;background:light-dark(var(--tv-text),#fff);box-shadow:0 1px 4px #0000004d}
+.tv-length-ticks{position:relative;height:8px;margin:-4px calc(var(--thumb)/2) 0;pointer-events:none}
+.tv-length-tick{position:absolute;top:0;width:1px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--tv-text) 24%,transparent);transform:translateX(-50%)}
+.tv-length-tick[data-on=true]{width:2px;height:8px;background:var(--tv-text)}
+.tv-length-ends{display:flex;justify-content:space-between;margin-top:5px;padding-inline:2px;color:var(--tv-muted);font-size:11px;line-height:14px;font-variant-numeric:tabular-nums}
+/* "Auto" keeps the height, so the menu stays where it is while the user switches. */
+.tv-length-body[data-auto=true]>:not(.tv-length-hint){visibility:hidden}
+.tv-length-body[data-auto=false]>.tv-length-hint{visibility:hidden}
+.tv-menu .tv-length-hint{position:absolute;inset:6px 0 auto;margin:0;color:var(--tv-muted);font-size:12px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.tv-menu{animation:none}}

@@ -1,4 +1,4 @@
-// These three read-only queries are also used by the main site's guest UI.
+// These read-only queries are also used by the main site's guest UI.
 async function query(name, input) {
   const url = new URL("/api/trpc/"+name, location.origin);
   if (input) url.searchParams.set("input", JSON.stringify(input));
@@ -22,6 +22,17 @@ async function fetchSkillPage(pageNum) {
   if (!Array.isArray(page?.items) || page.pageNo !== pageNum || !Number.isFinite(page.total))
     throw new Error("Invalid skill page");
   return page;
+}
+
+const animeStyleLists = new Map();
+/** The Anime Studio styles of the operations console, named in this language. */
+export function animeStyles(language) {
+  if (!animeStyleLists.has(language)) {
+    const list = query("animeStudio.styles", { language });
+    animeStyleLists.set(language, list);
+    list.catch(() => animeStyleLists.delete(language));
+  }
+  return animeStyleLists.get(language);
 }
 
 export function cachedPublicSkills() {

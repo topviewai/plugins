@@ -546,6 +546,7 @@
     "entryBoard": "Board",
     "entryCanvas": "Canvas",
     "entryDrama": "Drama Studio",
+    "entryAnime": "Anime Studio",
     "entryMotion": "Motion Studio",
     "entryAvatar": "Avatar",
     "boardHint": "모델 호출과 소재 관리를 한곳에서 다루는 패널로, 간단한 작업과 초장편 영상 제작에 적합합니다",

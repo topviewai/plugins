@@ -11,7 +11,7 @@
 #creation-options select {border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;background:var(--surface,Canvas);min-height:32px;max-width:100%;padding:3px 8px}
 #creation-submit {margin-inline-start:auto}
 #creation-box :disabled {opacity:.45;cursor:default}
-.hero-stage .studio-row {display:grid;grid-template-areas:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:32px}
+.hero-stage .studio-row {display:grid;grid-template-areas:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:32px}
 .hero-stage .studio-row .hero-card {grid-column:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;height:auto;min-height:50px;padding:12px 16px;border-radius:12px;background:transparent}
 .hero-stage .studio-row .hero-card-icon {position:static;width:20px;height:20px}
 .motion-ae-icon {border:1px solid;border-radius:4px;font-size:10px;display:grid;place-items:center}
@@ -41,6 +41,7 @@
 #creation-box #reference-tiles > #reference-add:hover:enabled {border-color:var(--tv-muted);background:var(--tv-surface)}
 @media (hover:none) and (pointer:coarse){#creation-box .ref-action {opacity:1;pointer-events:auto}}
 @media (prefers-reduced-motion:reduce){#creation-box .ref-action {transition:none}}
+@media (max-width:1039px){.hero-stage .studio-row {grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.hero-stage .studio-row {grid-template-columns:repeat(2,minmax(0,1fr))}}
 .account-projects-status:has(.account-projects-connect) {text-align:center;padding:28px 12px}
 .account-projects-connect {font:inherit;background:CanvasText;color:Canvas;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
