@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.24",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.24/topview-plugin-1.1.24.plugin",
-  "sha256": "523a311700ce1f8b023049a719a6024d910a9f8bd3438b0c14458126d2271eeb",
-  "sizeBytes": 1255133,
-  "publishedAt": "2026-12-27T10:36:41Z",
-  "releaseNotes": "Topview Browser 1.1.24: one price card, for the option you choose, and a guide to automatic updates in Claude. Install the .plugin and connect topview-browser."
+  "version": "1.1.25",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.25/topview-plugin-1.1.25.plugin",
+  "sha256": "3d7aa1bdfc5637634d6f727187f821447d09d1f5ba6d6528c73c6db5ed6cfb4c",
+  "sizeBytes": 1255251,
+  "publishedAt": "2026-12-28T09:47:08Z",
+  "releaseNotes": "Topview Browser 1.1.25: a remake now comes as one plan with one price to approve. Install the .plugin and connect topview-browser."
 }
