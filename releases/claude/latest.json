@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.27",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.27/topview-plugin-1.1.27.plugin",
-  "sha256": "911a54ac8e2c2249ca62cfd4b59552b21048958d1694523430eed3b61a8d1fb0",
-  "sizeBytes": 1258500,
-  "publishedAt": "2026-12-29T01:49:48Z",
-  "releaseNotes": "Topview Browser 1.1.27: when you like, pick or turn down a result, your agent records it once with Topview, with what was wrong and what you wanted instead. Install the .plugin and connect topview-browser."
+  "version": "1.1.28",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.28/topview-plugin-1.1.28.plugin",
+  "sha256": "5737bbf331ef160fdc8da6bf18631b0ffd89640c6baccef70eb1bcab7b8907f5",
+  "sizeBytes": 1280565,
+  "publishedAt": "2026-12-29T03:05:45Z",
+  "releaseNotes": "Topview Browser 1.1.28: one-video requests end with a finished film on the Canvas, music, narration and trimming are done on the timeline, and your agent waits for your answer after a promised first result. Install the .plugin and connect topview-browser."
 }
