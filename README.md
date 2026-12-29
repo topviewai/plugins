@@ -15,7 +15,7 @@ cookies. A separate sign-in to the Topview website may be required.
 - [Codex installation](docs/codex.md)
 - [Claude installation and updates](docs/claude.md)
 - [Cursor installation](docs/cursor.md)
-- [Grok Bot installation](docs/grok-bot.md)
+- [Grok Bot installation](docs/grok-bot.md) (its own plugin, `topview-grok-bot`)
 - [Hermes installation](docs/hermes.md)
 - [Google Antigravity installation](docs/antigravity.md)
 - [Security and host behavior](docs/browser-contract.md)
