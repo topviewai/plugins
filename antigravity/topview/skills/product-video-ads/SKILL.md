@@ -46,6 +46,8 @@ The user may want only one part: the copy, the hero frame or the video. Do that 
    - Several keyframes or joined clips: the hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Attach the original product photo at every step where the product appears.
 7. **Check and deliver.** Use the checks in ad script craft. Report a visible fault such as a changed label; do not hide it. Give the result, the one figure that will judge it once it runs (three-second rate for the opening, hold rate for the middle, click rate for the close), and one useful next step, such as other versions or other platforms. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: product-video-ads`.
+
 ## When the user continues
 
 The next message often belongs to another skill. Open that skill before answering, even if a few lines seem enough, and give everything its first reply asks for.

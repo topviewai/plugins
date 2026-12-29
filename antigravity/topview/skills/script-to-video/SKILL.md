@@ -39,6 +39,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 7. **Produce in scene order.** Keep the state of each scene on its card: finished, failed or waiting. In the conversation, one or two sentences per checkpoint, with the new picture when there is one.
 8. **Join, export and check** the whole video for story coverage, continuity and complete lines. Deliver the file and the work left for the web editor, such as captions or music level. The Canvas beside the conversation already shows the edit.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: script-to-video`.
+
 ## Do not
 
 - Compress a multi-scene script into one short clip because that is easier.

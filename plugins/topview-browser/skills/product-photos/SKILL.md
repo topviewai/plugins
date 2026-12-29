@@ -37,6 +37,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Compare with the source and the facts:** outline, proportions, size, state, colour, label, number of parts. If the product changed, tighten what must stay the same and ask before paying for another attempt.
 7. **Make the rest** in the approved look and deliver with a one-line verdict for each picture: matches, differs or could not check.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: product-photos`.
+
 ## Choose the route
 
 | The user wants | Use |

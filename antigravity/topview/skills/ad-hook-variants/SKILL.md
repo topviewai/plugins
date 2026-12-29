@@ -52,6 +52,8 @@ Recommend the opening first: it usually decides whether people stay, and it cost
    - Openings, or anything joined: assemble each version on its own timeline as in the hook set reference.
 6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet with one line on what a win by each version would tell the user.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: ad-hook-variants`.
+
 ## First reply
 
 Cover these points in the brief or the reply without duplicating them.

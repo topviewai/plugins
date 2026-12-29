@@ -87,6 +87,7 @@ select_topview_drama_beat_version       # only to switch the final version; the 
   hook beat grabs in the first 2 seconds, the ending beat stops on suspense.
 - If you cannot watch video, let the user choose (give the `open_topview_drama_project` link focused on the beat).
   **Never pick one at random on the user's behalf.**
+- When the user picks, approves or turns down takes, record them once with `topview_review_results` (SKILL.md rule 15).
 - A version the user likes can be pinned or rated (`rating` 0 to 3) with `update_topview_drama_beat_version_meta` (optional).
 - Do not proactively delete old versions; deleting needs the user's confirmation.
 

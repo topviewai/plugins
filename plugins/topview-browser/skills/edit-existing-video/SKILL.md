@@ -37,6 +37,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Make one version.** Specify the exact change and time range. Preserve the rest of the source.
 7. **Check** the start, middle and end: change applied everywhere, nothing else changed, hands and contact points natural. Deliver and note any frame that needs attention.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: edit-existing-video`.
+
 ## Routes
 
 | Change | Footage on a Board | Footage on a Canvas |

@@ -1,6 +1,20 @@
 # Drama Studio parameter defaults
 
-Part of the `topview-drama-studio` skill. Read this file before choosing models, durations, ratios, or other generation parameters.
+Part of the `topview-drama-studio` skill. Read this file before asking about a new episode or choosing models, durations, ratios, or other parameters.
+
+## 5. Asking questions (stage A)
+
+Ask only when information is missing. **At most 3 questions at a time, each with options and your recommendation.**
+Do not ask what you can infer from the script. The only things worth confirming:
+
+1. Aspect ratio: vertical 9:16 (default) / landscape 16:9 / ultrawide 21:9.
+2. Language: the language of the project (default: the script's language).
+3. Scope and quality: a first-episode test cut (recommended, 720p) or a final cut right away (1080p); total length; credit budget cap.
+   Also state in one line which beat length you will plan, from the chosen model's live maximum (§7), and that the user can
+   ask for shorter beats.
+
+If the tools expose art styles, list the options from the capabilities result and let the user choose; otherwise use
+the default marked in the result.
 
 ## 7. Parameter defaults
 

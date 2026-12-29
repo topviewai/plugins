@@ -66,6 +66,8 @@ A 3D stage holds people, props and cameras for blocking a shot. The user adds th
 3. **Read it back** and describe the result in plain words, such as "the presenter stands left of the table, the camera at eye height looks at her".
 4. **Adding objects, rendering and video export happen on the website.** When the user renders a frame, use that picture as a reference, like a whiteboard export.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: sketch-and-3d-scenes`.
+
 ## Do not
 
 - Draw on a whiteboard that is open on the website.

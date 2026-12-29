@@ -57,6 +57,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 7. **Follow it** with `topview_query_task`, the `taskType` from the table and the `taskId`, waiting as [where things are shown](references/workspace-view.md) describes. Submitted is not finished. Board functions follow their own steps.
 8. **Deliver** each audio file as a link with its length, and say which Board holds it: the one the user named, or otherwise their default Board. An audio address is not a picture, so never put it in image syntax. To use it in a video on a Canvas, take the address from `topview_query_task` with `shortenUrls: false` and add it with `create_topview_canvas_media_node`.
 
+**When the user accepts or turns down a track or voice**, such as "perfect", "use 2 and 4" or "the voice is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: music-and-voiceover`.
+
 ## Long scripts
 
 Keep the whole script. If the reading is refused for its length, split it at paragraph ends into parts of similar length, read every part with the same voice and settings, and plan all parts together.

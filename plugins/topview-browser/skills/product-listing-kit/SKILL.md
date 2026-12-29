@@ -37,6 +37,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 7. **Make the video** if the user wants one. Make it where the set is.
 8. **Deliver in gallery order**, each image shown in the reply or by its result card and each video linked, with the purpose of each file, a one-line verdict (matches, differs or could not check), the measured size and background of the main image, and anything the user must add, such as text overlays.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: product-listing-kit`.
+
 ## Do not
 
 - State a marketplace's size, length or background rule from memory. Use the [marketplace rules](references/marketplace-rules.md) with their date, or its current official page.

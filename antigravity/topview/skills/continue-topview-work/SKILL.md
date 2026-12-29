@@ -59,6 +59,8 @@ If several items match, show name, date and type, and ask which one. Say whether
 - **Make another version.** `topview_recreate_creation` returns a fresh quote with the original prompt and settings. It starts nothing until the user says yes.
 - **Use it again.** For a remake or a revision to one, pass the reference, existing version and task IDs to `$video-remake`. Keep its exact ID as the reference ([media inputs](references/media-inputs.md)) and continue with the matching skill: `$quick-image-or-clip`, `$edit-existing-image`, `$product-photos`, `$product-video-ads`, `$ad-hook-variants`, `$adapt-ads-for-platforms`, `$script-to-video`, `$edit-existing-video`, `$talking-avatar-video`, `$sketch-and-3d-scenes`, `$music-and-voiceover` or `$topview-drama-studio`. It stays in the Canvas or Board where it is ([module routing](references/module-routing.md)).
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: continue-topview-work`.
+
 Finding, opening and checking status are free of generation charges. Anything that makes a new version follows [cost and approval](references/cost-and-approval.md).
 
 ## Credits

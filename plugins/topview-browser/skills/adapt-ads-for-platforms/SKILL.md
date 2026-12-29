@@ -58,6 +58,8 @@ Say this split in the plan, not at the end.
    - This app's own video tool, if one is ready to use. Watch the result before calling it finished.
 7. **Deliver** the files named as in the [ad record](references/ad-record.md), the texts ready to copy, and what is left to do in the editor.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: adapt-ads-for-platforms`.
+
 ## Do not
 
 - Call a version finished when its subtitles, logo or end card are still only on the sheet.

@@ -38,6 +38,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Show it before paying for video, if the user wants to.** One hero frame for each chosen direction makes them easy to compare and costs less than a video. Follow "Hero frame" in ad script craft, [media inputs](references/media-inputs.md), [cost and approval](references/cost-and-approval.md), and [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says.
 7. **Hand over.** Give the directions their letters in the [ad record](references/ad-record.md), and name the skill that makes the first one. Stop there unless the user asks for the video.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: ad-angles`.
+
 ## When the user continues
 
 The next message often belongs to another skill. Open that skill before answering, even if a few lines seem enough, and give everything its first reply asks for.

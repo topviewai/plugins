@@ -80,6 +80,8 @@ Follow [competitor ads](references/competitor-ads.md) for the lookups, what they
 9. **Adapt to the other placements** from the approved ads, as section 6 of image placements describes: which ad goes there, then crop, move with layers, lay out again, or make its own version. The same applies to an ad the user made elsewhere and brings in to resize.
 10. **Deliver**: each ad shown, with its name, placement, measured size, the words on it and all its post text options; the test sheet for a set; the facts you assumed; what is still left for a design editor; what was actually charged; and the next test worth running with the number that will decide it.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: image-ads`.
+
 ## Where each job goes
 
 | The user wants | Board | Canvas |

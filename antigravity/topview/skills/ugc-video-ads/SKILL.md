@@ -57,6 +57,8 @@ The beats of each format at about 15, 30 and 45 seconds, and what each one has t
    - Several clips that are joined: the approved frame and the product photo are attached to every clip, with the same voice description in each.
 7. **Check and deliver.** Every line complete, lips and speaker match, hands natural, product unchanged, no acting bigger than the line; the brand name, the price and the numbers are said correctly. A studio look is a fault; slight overexposure, a colour cast, or the still frame of a propped phone is not. If only the speech is wrong, offer lip sync on the finished Board clip before a full redo. Report faults, the one figure that will judge the ad once it runs (three-second rate for the opening, hold rate for the middle, click rate for the close), and one next step. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: ugc-video-ads`.
+
 ## When the user continues
 
 The next message often belongs to another skill. Open that skill before answering, even if a few lines seem enough, and give everything its first reply asks for.

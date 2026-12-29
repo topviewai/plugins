@@ -40,6 +40,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 4. **Make and show it** with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md).
 5. **Offer one next step**, such as animating the finished image. It can be used directly, without an upload.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: quick-image-or-clip`.
+
 ## Ready-made looks
 
 When the user wants a template or a proven look, list them with `topview_list_board_inspiration_collections` and `topview_list_board_inspirations`, free of charge, and offer two or three that fit. Read the chosen one with `topview_get_board_inspiration`, show it with its preset settings, and then quote it like any other generation. For only a style, camera move, light or composition, `topview_list_creative_presets` lists official presets whose prompt text can be added to the user's prompt.

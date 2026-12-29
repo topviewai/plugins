@@ -47,6 +47,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Follow it** with `topview_query_task`, `taskType: "avatar_video"` and the `taskId`, waiting as [where things are shown](references/workspace-view.md) describes for where this conversation runs. Submitted is not finished.
 7. **Check and deliver.** Where this app can play the video, listen first to the brand name, other names, numbers and units, and watch the mouth at the start and at the end. Say what you checked and what you could not. Then give the video link and its length. A video address is not a picture: give it as a link. To join it with other scenes, bring the file into that video's Canvas as [media inputs](references/media-inputs.md) describes.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: talking-avatar-video`.
+
 ## Files for an avatar video
 
 This task takes a file ID, so upload each file as "A task that asks for a file ID" in [media inputs](references/media-inputs.md) describes: `ta_upload_credential`, the PUT, then `ta_upload_check_file`. A Board item or a Canvas card cannot be passed in its place; a picture already in Topview, such as a designed presenter, is downloaded from its address first. Where an upload cannot run from this conversation, follow "If the upload fails" there.

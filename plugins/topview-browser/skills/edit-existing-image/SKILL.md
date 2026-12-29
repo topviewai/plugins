@@ -40,6 +40,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
    Give one line: what changed, and anything that differs. If it is wrong, start again from the original, not from the wrong result, and in a Board follow "Another try" in Board production. If the change is right and only one small thing is off, such as a hand left behind, or the user wants a further change, edit the good result: pass its exact `boardOutputId`, or its card on a Canvas, name only the new change, and list again what stays. A slight color shift carries over into the next edit; mention it, and do not sell another picture just for that.
 
+**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: edit-existing-image`.
+
 ## Choose the route
 
 Settings, sizes and boxes are in Board functions, under "Changing a picture".

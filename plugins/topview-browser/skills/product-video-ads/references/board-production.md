@@ -54,7 +54,7 @@ For a result that came out wrong, and not for one more version beside a good one
 | Style, colour or light | Name the light source, its side and the palette, or attach a picture with the right look |
 | Movement | One action and one camera move, with the picture it ends on |
 
-Connect the new result to the old one: pass `parentCreationId` when the earlier result has a creation ID, and the labels `replaces` with its ID, `reason` with what was wrong and `take` with the number of the try. A good result that the user wants changed takes `edits` instead of `replaces`. A new try is a new generation: it needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
+Connect the new result to the old one: pass `parentCreationId` when the earlier result has a creation ID, and the labels `replaces` with its ID, `reason` with what was wrong and what was wanted instead (for a video also at which second), `judge` with `user` or, when only you saw the fault, `self`, and `take` with the number of the try. A good result that the user wants changed takes `edits` instead of `replaces`. A new try is a new generation: it needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
 
 ## Lost or slow responses
 
