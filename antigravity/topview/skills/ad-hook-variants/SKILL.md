@@ -47,7 +47,7 @@ Recommend the opening first: it usually decides whether people stay, and it cost
 2. **Write the versions.** Default to three, or use the user's number. For openings use [hook set](references/hook-set.md). For anything else give each version its one change, its hero frame and its reason to exist.
 3. **Review the versions together.** On Canvas keep the detailed lines with the project. One text card per version, next to the shared part, with its exact lines. Use one brief for a production set or a short reply for writing alone. Include what stays, how many versions and what will be generated ([cost and approval](references/cost-and-approval.md)). For openings list each version's first line and first picture, and say plainly that three versions need one body and three openings, not three full ads. Let the user drop any version.
 4. **Approve one still for each version** before paying for video. Get references from [media inputs](references/media-inputs.md).
-5. **Produce** one version first. Show it for creative review, then continue within the approved total.
+5. **Produce** one version first. Show it for creative review and end the turn. Continue within the approved total once the user has seen it and answered.
    - Keep all versions of one ad together, where [module routing](references/module-routing.md) says: [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md).
    - Openings, or anything joined: assemble each version on its own timeline as in the hook set reference.
 6. **Deliver** the versions named as in the [ad record](references/ad-record.md), and the test sheet with one line on what a win by each version would tell the user.
@@ -60,7 +60,7 @@ Cover these points in the brief or the reply without duplicating them.
 
 1. What stays the same in every version.
 2. The test sheet below, with the original ad as the first version.
-3. What has to be made. For openings: one body, used in all versions, plus one opening each. Clips are joined whole, so do not plan a trim: give the opening a length the model can make, and shorten the body or let the total grow by a second.
+3. What has to be made. For openings: one body, used in all versions, plus one opening each. Clips can be trimmed on the timeline for free, but the full generated length is paid. Give the opening the shortest length the model can make, then trim it or the body to reach the total.
 4. What to approve first.
 
 ## Test sheet

@@ -41,6 +41,8 @@ Never leave a reference out, or paste several into one picture, to fit a quote.
 
 Confirm the item count and estimated total once in chat for the whole request. Use `topview_quote_creation_batch` with up to 12 different items in `req.items`. Use an output count for variations of one prompt. Its button can start every item, so check for existing submissions first. Use `topview_submit_creation_batch` once only for approved, unsubmitted items with a stable idempotency key per item. Follow the returned creations together. Queue remaining work at the active task limit and start it as slots open, within the count and total the user approved.
 
+When the plan says that one comes first for a look, quote and make only that one, show it and end the turn. The rest starts after the user has seen it and answered; if they name a fault, redo that one alone first. Report refused items as "After" in `cost-and-approval.md` says.
+
 ## Another try
 
 For a result that came out wrong, and not for one more version beside a good one. Look at the result first, compare it with the request, and name in a few words what is wrong. Change only that: keep the model, the settings and the rest of the prompt as they were. Do not send the same request again unchanged.

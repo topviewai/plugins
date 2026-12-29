@@ -62,5 +62,5 @@ The next message often belongs to another skill. Open that skill before answerin
 
 - Generate a look-alike when the product photo is missing. Offer the script, and ask for the photo.
 - Split a short ad into several paid clips because it has a hook, body and close.
-- Promise captions, music mixing or trimming through this connection.
+- Promise captions or transitions through this connection. Music, sound levels and trimming need the ad's clips on a Canvas timeline.
 - Turn a request for one ad into a campaign. For several products make one ad first and repeat the approved approach.

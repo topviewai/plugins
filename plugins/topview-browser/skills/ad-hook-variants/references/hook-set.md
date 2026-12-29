@@ -22,11 +22,11 @@ Reject an opening when the body does not answer it, when it needs a claim the us
 
 Write the shared part once: presenter, product, place, light, voice. Repeat it word for word in every version's prompt, so only the one change differs. Make every version with the same model and shape. When checking, compare the versions side by side: if anything besides the planned change differs, such as the face, the light or the product, report it with that version, because the test can no longer say what caused the difference.
 
-## Joining without trimming
+## Planning the join
 
-Clips are placed whole and in order, so plan the cut:
+A clip can be trimmed on the timeline for free (`trim_clip`), but its full generated length is paid. Plan the cut first:
 
-- Read the shortest clip the model can make. If it is 4 seconds, a 15-second ad is a 4-second opening and an 11-second body, not a 3-second opening that has to be trimmed. If the body is already made, keep it and accept a longer total.
+- Read the shortest clip the model can make. If it is 4 seconds, a 15-second ad is a 4-second opening and an 11-second body. For a 3-second opening, make 4 seconds with the line finished by second 3, and trim the rest. If the body is already made, keep it: trim a part without speech or accept a longer total.
 - End every opening on a short, steady moment, and start the body on a new shot size or angle.
 - Use the same presenter still, product photo, light and voice description in the openings and the body.
 - Do not put background music inside the clips; it would jump at the join.
@@ -37,7 +37,7 @@ Give every version its own timeline, so the user can open and change each one.
 
 1. Read each clip's real length from `get_topview_canvas_node_details`.
 2. For each version call `change_topview_canvas_timeline` with `action: "create"` and the version name, such as "A - problem". Keep the returned `timelineId`.
-3. With `edit_topview_canvas_timeline` and that `timelineId`, append the opening at 0, then the body at the opening's real length. The same body clip is the source every time.
+3. With `edit_topview_canvas_timeline` and that `timelineId`, append the opening at 0, then the body at the opening's real length, or its trimmed length. The same body clip is the source every time.
 4. Read each timeline back. Every version must hold two clips in the right order.
 5. Call `submit_topview_canvas_timeline_export` once per version with its `timelineId` and `exportType: "full_video"`. Poll each with `get_topview_canvas_timeline_export`.
 

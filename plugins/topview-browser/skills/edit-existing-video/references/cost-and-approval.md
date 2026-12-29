@@ -20,7 +20,7 @@ Before the first paid step, estimate the work (below) and compare it with `topvi
 Confirm the price once per request. A template choice or creative review without a price never authorizes spending.
 
 - For a single generation with a confirmation card, let that card collect approval. For a task without a card, show the plan and total once in chat.
-- For a set, versions or a multi-step video, give one short list in chat with item counts and the estimated total. Ask once for the whole request. Mark any unpriced item and ask about just that item when priced. Keep content reviews separate from payment.
+- For a set, versions or a multi-step video, give one short list in chat with item counts and the estimated total. Ask once for the whole request. Narration and music belong in it too: for narration made sentence by sentence, price one sentence and multiply. Mark any unpriced item and ask about just that item when priced. Keep content reviews separate from payment.
 - Recheck the price after changes. Within the approved scope, ask again only if the total would exceed the agreed amount. A confirmed failure with no charge can be retried within that amount. Check uncertain outcomes before retrying.
 - At the active task limit, queue the remaining approved work. Start the next ready item as each slot opens without another price confirmation. Respect dependencies and requested review stops.
 - A request that already says what to make and to go ahead ("just make it", "make one now") counts as approval only for the stated scope within an explicitly accepted price or budget.
@@ -55,5 +55,5 @@ Some accounts have free generations, such as a first set of Topview T1 clips at 
 
 ## After
 
-- A failed item is reported as failed.
+- **After every batch, read the state of each item once before you reply.** An accepted item can still be refused a moment later, and that shows only on its card or task. Name each item that was refused or failed, give the reason the tool returned in plain words, say whether it was charged, and say what you will change for the next try.
 - Report what was actually charged, not what was planned. When a result does not state its charge, read `topview_list_credit_logs` for the UTC time range of the work, and read the balance with `topview_get_credit`. If the charge cannot be confirmed, say it is unconfirmed; never report zero without checking. Give a failed item's refund status when the tool returns one.

@@ -8,7 +8,7 @@
 | Brand film | A person's situation, a tension, what the brand believes, a changed moment | Product stays supporting; no unsupported claims |
 | Short film | Want, obstacle, choice, consequence | Each scene changes something; the ending is earned |
 | Animated story | Same as short film, with one fixed drawing style | Repeat the style line word for word |
-| Music video | Verse, chorus and break, each with a visual idea | The user supplies the song; cuts to the beat are finished in the web editor |
+| Music video | Verse, chorus and break, each with a visual idea | The user supplies the song; put it on the timeline and trim the clips to the beat |
 | Training | Situation, correct action, common mistake, recap | Check safety steps with the user's own procedure |
 
 ## Estimate the length

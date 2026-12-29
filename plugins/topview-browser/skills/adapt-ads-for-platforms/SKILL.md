@@ -33,8 +33,9 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 |-|-|
 | Crop a video to another shape | Subtitles, titles, price tags and logo on the video |
 | Make the clip again in another shape from its hero frame | Transitions and animated text |
-| Covers and end-card pictures | Music level and sound mix |
-| Join whole clips in order, such as the ad and an end clip | Fine cutting |
+| Covers and end-card pictures | |
+| Join clips in order, such as the ad and an end clip, and trim them | |
+| Music, narration and sound levels on the Canvas timeline | |
 | All texts, with times | |
 
 Say this split in the plan, not at the end.
@@ -54,7 +55,7 @@ Say this split in the plan, not at the end.
 5. **Write the texts** in the packaging sheet from the placements reference: subtitles, on-screen text with times, end card, headline and post text. Take the words from the approved script.
 6. **Assemble.** Offer the route that fits, then give that route the files and the sheet:
    - Motion Studio on the Topview website, https://www.topview.ai/motion-studio-2.0, for animated text, product-launch style graphics and end cards. The user works there; this connection cannot start it.
-   - The Canvas web editor, for a simple cut with text and music.
+   - The Canvas timeline, for a simple cut with music, as "Join and export" in [Canvas production](references/canvas-production.md) says. It has no on-screen text or subtitles.
    - This app's own video tool, if one is ready to use. Watch the result before calling it finished.
 7. **Deliver** the files named as in the [ad record](references/ad-record.md), the texts ready to copy, and what is left to do in the editor.
 
