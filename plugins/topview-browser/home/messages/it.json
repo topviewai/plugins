@@ -297,7 +297,7 @@
     "product": {
       "name": "Pubblicità di prodotti",
       "desc": "Scopri il prodotto come ragione di acquisto.",
-      "prompt": "Utilizzare @custom-ecom-tvc-product-ad per aiutarmi a fare un annuncio di prodotto",
+      "prompt": "Utilizzare @ad-tv-commercial per aiutarmi a fare un annuncio di prodotto",
       "reply": "In primo luogo, daremi una mappa del prodotto, o dirmi cosa è il prodotto, e quale punto di vendita vorrei più sottolineare.",
       "hint": "Comincerò con la creatività e il mirror, e poi farò immagini pubblicitarie e film."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Serie di creazione",
       "desc": "Dal programma alla serie, alla serie successiva.",
-      "prompt": "Use skill: short-drama-pipeline\n\nVoglio creare un episodio di serie",
+      "prompt": "Use skill: microdrama-production-canvas\n\nVoglio creare un episodio di serie",
       "reply": "Invia un racconto, un capitolo o uno scenario, e puoi prima raccontare la storia che vuoi raccontare.",
       "hint": "Prima di tutto, determinerò la struttura, i personaggi e la visione del mondo, poi pianificerò i scenari, i mirror e la produzione di ogni episodio, mantenendo la coerenza tra i personaggi e le scene."
     },
@@ -358,53 +358,53 @@
       "hint": "Rimanere al ritmo del film originale, prima confermare il range di sostituzione e il materiale di riferimento."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Fotografia a mano, un vero e proprio film.",
-      "prompt": "Utilizzare @immersive-handheld Handheld per creare un film a mano",
-      "reply": "Si citano le scene di Immersive Handheld. caricare una mappa dei personaggi o raccontare la storia che si desidera scattare.",
+      "prompt": "Utilizzare @camera-handheld-follow per creare un film a mano",
+      "reply": "Si citano le scene di Camera: Handheld Follow. caricare una mappa dei personaggi o raccontare la storia che si desidera scattare.",
       "hint": "Iniziamo con i personaggi e le circostanze, pianificando l'atmosfera a portata di mano con i personaggi che si avvicinano al personaggio."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Il sole, le strade e lo stile di vita aperto",
-      "prompt": "Utilizzare @gta6-lifestyle Lifestyle per creare film brevi di stile di vita",
-      "reply": "GTA6 Lifestyle Scenario: quale giorno vuoi che il protagonista abbia vissuto?",
-      "hint": "Mi racconta il ruolo, la posizione e i pezzi della vita che vorresti presentare, puoi anche aggiungere una mappa di riferimento prima."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "Un mondo di lana fatto a mano, in stile stop motion",
+      "prompt": "Usa @style-felt per creare un cortometraggio in feltro in stop motion",
+      "reply": "Style: Felt selezionato. Chi vive nel tuo mondo di feltro e che cosa succede?",
+      "hint": "Descrivi i personaggi e il luogo, oppure aggiungi un'immagine da trasformare in feltro."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "Ragazza magica degli anni '90, ritratto animato",
-      "prompt": "Utilizzare @nineties-magical-girl Magical Girl Creare animazioni di magia ragazza",
-      "reply": "È stato citato Nineties Magical Girl scenario. descrivere il tuo personaggio principale e il suo mondo magico.",
-      "hint": "Può iniziare con una trasformazione, un'avventura o una storia completa."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "Una breve storia anime con personaggi e atmosfera propri",
+      "prompt": "Usa @anime-short-film per creare un cortometraggio anime",
+      "reply": "Anime: Short Film selezionato. Raccontami la storia o carica un'immagine del personaggio.",
+      "hint": "Prima disegniamo i personaggi, poi pianifichiamo le inquadrature."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Trasformare le foto e i ricordi in un film di pizzas",
-      "prompt": "Utilizzare @pixel-memory-film Memory Film per rendere i miei ricordi un breve film di pixel",
-      "reply": "È stato citato lo scenario di Pixel Memory Film. Caricare le tue foto e raccontare un commento su di esso.",
+      "prompt": "Utilizzare @style-pixel-art per rendere i miei ricordi un breve film di pixel",
+      "reply": "È stato citato lo scenario di Style: Pixel Art. Caricare le tue foto e raccontare un commento su di esso.",
       "hint": "Integreremo personaggi, luoghi e emozioni che si desidera conservare in un'immagine pixel."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Con gli occhi, la distanza e la luce, raccontare le emozioni.",
-      "prompt": "Utilizzare @romantic-tension Tension per creare film brevi emotivi",
-      "reply": "La sceneggiatura di Romantic Tension mi racconta la relazione tra i due protagonisti e cosa è successo in questo momento.",
+      "prompt": "Utilizzare @microdrama-romantic-tension per creare film brevi emotivi",
+      "reply": "La sceneggiatura di Microdrama: Romantic Tension mi racconta la relazione tra i due protagonisti e cosa è successo in questo momento.",
       "hint": "Può essere un incontro delicato o una storia emotiva completa."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Immagini super-realistiche di spazi e atmosfere di sogno limitati",
-      "prompt": "Utilizzare @backrooms-dreamcore Dreamcore per creare film brevi",
-      "reply": "È stato citato Backrooms Dreamcore Scenario. descrivere uno spazio, un sogno, o caricare una scheda di scena.",
-      "hint": "Raccontaci le caratteristiche ambientali che vuoi mantenere e le emozioni che vuoi che le immagini trasmettano."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Segui l'azione in un'unica ripresa, senza tagli",
+      "prompt": "Usa @one-take-film per creare un cortometraggio in piano sequenza",
+      "reply": "One-Take Shot selezionato. Chi segue la telecamera e dove porta il percorso?",
+      "hint": "Prima pianifichiamo tutto il percorso, poi lo riprendiamo senza tagli."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "La prima persona chiama la prospettiva, l'immersione del gioco",
-      "prompt": "Utilizzare @h3-fps-studio Fps Studio per creare film brevi di prima persona",
-      "reply": "La scena di H3 Fps Studio è stata citata: in quale ambiente si desidera posizionare la lente e quali sono le azioni che si verificano?",
-      "hint": "Aggiungendo il mondo di sfondo e le immagini di riferimento, pianificare prima la prima persona chiamato lenzuola."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Un videoclip per la tua canzone che segue il ritmo",
+      "prompt": "Usa @music-video per creare il videoclip della mia canzone",
+      "reply": "Music Video selezionato. Carica la tua canzone e descrivi il cantante o lo stile che vuoi.",
+      "hint": "Pianifichiamo le immagini seguendo il testo e il ritmo."
     }
   },
   "creation": {

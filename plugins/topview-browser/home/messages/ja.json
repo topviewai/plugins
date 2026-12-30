@@ -297,7 +297,7 @@
     "product": {
       "name": "商品広告",
       "desc": "製品を点灯して、購入理由として撮影する。",
-      "prompt": "@custom-ecom-tvc-product-ad を使用して商品広告を作る",
+      "prompt": "@ad-tv-commercial を使用して商品広告を作る",
       "reply": "まず、製品の図を教えてください、あるいは、製品が何であるか、どちらの販売点を最も強調したいかを教えてください。",
       "hint": "創造性と分散から始め、その後広告の画像とフィルムを作ります。"
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "劇場創作",
       "desc": "ストーリー・ストーリーから続編まで",
-      "prompt": "Use skill: short-drama-pipeline\n\n私は連続シリーズを作りたい",
+      "prompt": "Use skill: microdrama-production-canvas\n\n私は連続シリーズを作りたい",
       "reply": "ストーリーの概要、小説の章、または脚本を送ってくれ、あなたがどんなストーリーを伝えたいかを先に伝えることができます。",
       "hint": "まず、劇場の構造、人物、世界観をあなたと定義し、その後、各シナリオ、スクリプト、製作を計画し、役割とシーンの一貫性を維持します。"
     },
@@ -358,53 +358,53 @@
       "hint": "私たちは原作のリズムを維持し、まず交換範囲と参照材料を確認します。"
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "ハンドハンド撮影、本物の映画感",
-      "prompt": "@immersive-handheld Handheld を使用して手動撮影ショートフィルムを作成します。",
-      "reply": "Immersive Handheld シーンが引用されました. キャラクターのグラフをアップロードするか、撮影したいストーリーを語るか。",
+      "prompt": "@camera-handheld-follow を使用して手動撮影ショートフィルムを作成します。",
+      "reply": "Camera: Handheld Follow シーンが引用されました. キャラクターのグラフをアップロードするか、撮影したいストーリーを語るか。",
       "hint": "私たちは、キャラクターと状況から始まり、キャラクターに近づくハンドルレンズと現地の雰囲気を計画します。"
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "太陽、街道、オープンワールドの生活スタイル",
-      "prompt": "@gta6-lifestyle Lifestyle を使用してライフスタイルを作成するショートフィルム",
-      "reply": "GTA6 Lifestyle シーンが引用されました. 主人公がどんな日を体験したいですか?",
-      "hint": "キャラクター、場所、そして紹介したい人生の段落を教えてくれれば、まず参考図を追加することもできます。"
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "手作りの羊毛フェルトの世界をストップモーション風に",
+      "prompt": "@style-felt を使ってフェルトのストップモーション短編を作る",
+      "reply": "Style: Felt を選択しました。フェルトの世界には誰が住んでいて、何が起こりますか？",
+      "hint": "キャラクターと場所を教えてください。フェルトにしたい画像を先に追加することもできます。"
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90年代の魔法少女、再古手のアニメーション",
-      "prompt": "@nineties-magical-girl Magical Girl を使用して魔法の少女アニメを作成する",
-      "reply": "Nineties Magical Girlのシーンが引用され、主人公と彼女の魔法の世界を描く。",
-      "hint": "変身、冒険、あるいは完全な物語から始まるかもしれない。"
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "独自のキャラクターと雰囲気を持つ短編アニメ",
+      "prompt": "@anime-short-film を使って短編アニメを作る",
+      "reply": "Anime: Short Film を選択しました。ストーリーを教えるか、キャラクター画像をアップロードしてください。",
+      "hint": "まずキャラクターをデザインし、それからショットを計画します。"
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "写真や記憶をピクセル映画に変える",
-      "prompt": "@pixel-memory-film Memory Film を使用して、私の記憶をピクセルショートフィルムに変える",
-      "reply": "Pixel Memory Film シーンが引用されました. 写真をアップロードして、それに関連する思い出を話します。",
+      "prompt": "@style-pixel-art を使用して、私の記憶をピクセルショートフィルムに変える",
+      "reply": "Style: Pixel Art シーンが引用されました. 写真をアップロードして、それに関連する思い出を話します。",
       "hint": "私たちはあなたが保存したい人物、場所、感情をピクセル画像に組み込んでいます。"
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "視線、距離、光の影で、感情を語る。",
-      "prompt": "@romantic-tension Tension を使用して感情的な短編映画を作成する",
-      "reply": "ロマンティック・テンションのシーンが引用され、主人公の関係とその瞬間に何が起こったかを教えてください。",
+      "prompt": "@microdrama-romantic-tension を使用して感情的な短編映画を作成する",
+      "reply": "Microdrama: Romantic Tensionのシーンが引用され、主人公の関係とその瞬間に何が起こったかを教えてください。",
       "hint": "それは微妙な出会いであり、完全な感情的な物語かもしれません。"
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "空間と夢核の雰囲気の超現実的なイメージ",
-      "prompt": "@backrooms-dreamcore Dreamcore を使用してドリームコアのショートフィルムを作成する",
-      "reply": "Backrooms Dreamcore シーンが引用され、スペース、夢、またはシーンマップをアップロードします。",
-      "hint": "あなたが保存したい環境特性、そして画像が伝えることを望む感情を教えてください。"
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "カットなしのワンカットで動きを追う",
+      "prompt": "@one-take-film を使ってワンカットの短編を作る",
+      "reply": "One-Take Shot を選択しました。カメラは誰を追い、どこへたどり着きますか？",
+      "hint": "まず動線全体を計画し、カットなしで撮影します。"
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "ファーストマンは視野、浸透したゲームレンズ。",
-      "prompt": "@h3-fps-studio Fps Studio を使用して、ファーストパーソナルゲーム名のショートフィルムを作成します。",
-      "reply": "H3 Fps Studio シーンが引用されました. あなたはレンズをどの環境に置いておきたいですか? どのような動きが起こりますか?",
-      "hint": "世界の背景と画像の参照を補完するために、私たちはまず最初の人名のレンズを計画します。"
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "ビートに合わせたミュージックビデオをあなたの曲に",
+      "prompt": "@music-video を使って私の曲のミュージックビデオを作る",
+      "reply": "Music Video を選択しました。曲をアップロードして、歌い手や映像の雰囲気を教えてください。",
+      "hint": "歌詞とビートに沿って映像を計画します。"
     }
   },
   "creation": {

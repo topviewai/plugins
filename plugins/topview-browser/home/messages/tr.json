@@ -297,7 +297,7 @@
     "product": {
       "name": "Ürün Reklamı",
       "desc": "Ürünlerimizi açın ve satın alma sebebiyle fotoğraflayın.",
-      "prompt": "@custom-ecom-tvc-product-ad kullanarak bir ürün reklamı yapmamı sağlayın",
+      "prompt": "@ad-tv-commercial kullanarak bir ürün reklamı yapmamı sağlayın",
       "reply": "Önce bir ürün haritası verin ya da ürünlerin ne olduğunu ve hangi satış noktalarını en çok vurgulamak istediğimi söyleyin.",
       "hint": "Yaratıcı fikirlerden ve parçalarından başlayacağım, sonra reklam resimleri ve resimleri yapacağım."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Tiyatro Yaratıcılığı",
       "desc": "Hikayelerden, devamlı dizilerden",
-      "prompt": "Use skill: short-drama-pipeline\n\nbir seri oluşturmak istiyorum",
+      "prompt": "Use skill: microdrama-production-canvas\n\nbir seri oluşturmak istiyorum",
       "reply": "Bana bir hikaye özetini, bir roman bölümünü veya senaryoyu gönderin.Öncelikle hangi hikayeyi anlatmak istediğinizi de söyleyebilirsiniz.",
       "hint": "Önce senaryo yapısını, karakterleri ve dünya görüşünü belirleyeceğim, sonra senaryo, kompozisyon ve üretimi planlayacağım, rol ve sahne tutarlı kalacak."
     },
@@ -358,53 +358,53 @@
       "hint": "Orijinal fil ritmini koruyacağız, önce değiştirme aralığını ve referans malzemelerini doğrulayacağız."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Dikişli el fotoğrafçılığı, gerçek film duygusu",
-      "prompt": "@immersive-handheld Handheld kullanarak el ile fotoğraf çekimi kısa filmi oluşturun",
-      "reply": "Immersive Handheld sahnesine atıfta bulun. bir karakter haritası yüklemek veya çekmek istediğiniz hikayeyi anlatmak.",
+      "prompt": "@camera-handheld-follow kullanarak el ile fotoğraf çekimi kısa filmi oluşturun",
+      "reply": "Camera: Handheld Follow sahnesine atıfta bulun. bir karakter haritası yüklemek veya çekmek istediğiniz hikayeyi anlatmak.",
       "hint": "Biz karakter ve koşullar ile başlayarak, karakter yaklaşımını planlamak el tutan lens ve canlı atmosfer."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Güneş, sokak ve açık dünya yaşam tarzı",
-      "prompt": "@gta6-lifestyle Lifestyle ile yaşam tarzı kısa filmler oluşturun",
-      "reply": "Gta6 Lifestyle sahnesine atıfta bulunmuştur. başrol oyuncusu nasıl bir gün geçirmek istiyorsunuz?",
-      "hint": "Bana rol, yer ve hayatı göstermek istediğiniz parçaları söyleyin, bir referans haritası ekleyebilirsiniz."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "Stop motion tarzında, el yapımı bir yün dünyası",
+      "prompt": "@style-felt ile keçeden bir stop motion kısa film oluşturun",
+      "reply": "Style: Felt seçildi. Keçe dünyanızda kim yaşıyor ve neler oluyor?",
+      "hint": "Karakterleri ve mekânı anlatın ya da keçeye dönüştürülecek bir görsel ekleyin."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90'lı yılların sihirli kızları, animasyon resimleri",
-      "prompt": "@nineties-magical-girl Magical Girl kullanarak sihirli kız animasyonu oluşturun",
-      "reply": "Nineties Magical Girl sahnesine atıfta bulunmuştur. ana karakterinizi ve onun sihirli dünyasını anlatın.",
-      "hint": "Bir dönüşüm, bir macera ya da tam bir hikaye ile başlayabilir."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "Kendi karakterleri ve atmosferi olan kısa bir anime hikâyesi",
+      "prompt": "@anime-short-film ile kısa bir anime filmi oluşturun",
+      "reply": "Anime: Short Film seçildi. Hikâyeyi anlatın ya da bir karakter görseli yükleyin.",
+      "hint": "Önce karakterleri tasarlar, sonra çekimleri planlarız."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Fotoğrafları ve anıları piksel filmlere dönüştürün.",
-      "prompt": "@pixel-memory-film Memory Film kullanarak anılarımı piksel kısa filmler haline getirin",
-      "reply": "Pixel Memory Film sahnesine atıfta bulunmuştur. fotoğrafınızı yükleyin ve bununla ilgili bir anı anlatın.",
+      "prompt": "@style-pixel-art kullanarak anılarımı piksel kısa filmler haline getirin",
+      "reply": "Style: Pixel Art sahnesine atıfta bulunmuştur. fotoğrafınızı yükleyin ve bununla ilgili bir anı anlatın.",
       "hint": "Korumak istediğiniz karakterleri, yerleri ve duyguları piksel resimlerine entegre edeceğiz."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Göz, mesafe ve ışık gölgesi ile, duyguları anlatmak",
-      "prompt": "@romantic-tension Tension ile duygusal kısa film oluşturun",
-      "reply": "Romantic Tension sahnesine atıfta bulunmuştur. bana iki ana karakterin ilişkilerini ve bu anın ne olduğunu anlatın.",
+      "prompt": "@microdrama-romantic-tension ile duygusal kısa film oluşturun",
+      "reply": "Microdrama: Romantic Tension sahnesine atıfta bulunmuştur. bana iki ana karakterin ilişkilerini ve bu anın ne olduğunu anlatın.",
       "hint": "Bu bir tatmin edici bir buluşma olabilir ya da tam bir duygusal hikaye olabilir."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Sınırlı uzay ve rüya çekirdek atmosferinin süper gerçekçi görüntüleri",
-      "prompt": "@backrooms-dreamcore Dreamcore ile Rüya çekirdeği kısa film oluşturma",
-      "reply": "Backrooms Dreamcore sahnesine atıfta bulunmuştur. bir uzay, bir rüya veya bir sahne haritasını yüklemek.",
-      "hint": "Beni korumak istediğiniz çevresel özellikleri ve resim iletmek istediğiniz duyguları anlatın."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Aksiyonu tek çekimde, hiç kesme olmadan izleyin",
+      "prompt": "@one-take-film ile tek çekimlik bir kısa film oluşturun",
+      "reply": "One-Take Shot seçildi. Kamera kimi izliyor ve yol nereye çıkıyor?",
+      "hint": "Önce tüm yolu planlar, sonra kesmeden çekeriz."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "İlk kişi bakış açısı, dalışlı oyun lensleri",
-      "prompt": "@h3-fps-studio Fps Studio kullanarak İlk Kişilik Oyun Rüzgarı Kısa Filmler Oluşturmak",
-      "reply": "H3 Fps Studio sahnesine atıfta bulunmuştur. lensin hangi ortamda yerleştirilmesini istiyorsunuz ve hangi hareketler gerçekleşiyor?",
-      "hint": "Dünya arka planı ve resim referansını tamamlayarak, öncelikle ilk kişi olarak adlandırılan lensleri planlıyoruz."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Şarkınız için ritmi izleyen bir müzik videosu",
+      "prompt": "@music-video ile şarkım için bir müzik videosu oluşturun",
+      "reply": "Music Video seçildi. Şarkınızı yükleyin, şarkıcıyı ya da istediğiniz görünümü anlatın.",
+      "hint": "Görüntüleri sözlere ve ritme göre planlarız."
     }
   },
   "creation": {

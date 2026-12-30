@@ -297,7 +297,7 @@
     "product": {
       "name": "Advertentie van producten",
       "desc": "Verwijder het product als een reden voor de aankoop.",
-      "prompt": "Gebruik @custom-ecom-tvc-product-ad Help me een productadvertentie maken",
+      "prompt": "Gebruik @ad-tv-commercial Help me een productadvertentie maken",
       "reply": "Laat me eerst een productkaart geven, of laat me weten wat het product is en welke verkooppunt ik het meest wil benadrukken.",
       "hint": "Ik zal beginnen met creatieve ideeën en scans, en vervolgens advertentiebildingen en afbeeldingen maken."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Het toneelstuk creëert",
       "desc": "Van het verhaal, tot het verhaal, tot het verhaal.",
-      "prompt": "Use skill: short-drama-pipeline\n\nIk wil een serie maken",
+      "prompt": "Use skill: microdrama-production-canvas\n\nIk wil een serie maken",
       "reply": "Geef mij een verhaal, een hoofdstuk of een scenario, en ik kan je eerst vertellen wat je wilt vertellen.",
       "hint": "Ik zal eerst de structuur van de serie, de personages en het wereldbeeld met u bepalen, vervolgens de scenario's, de scènes en de productie van de serie's plannen en de rol en de scènes coherent houden."
     },
@@ -358,53 +358,53 @@
       "hint": "We zullen de originele ritme behouden, eerst de vervangingsbereik en referentiematerialen bevestigen."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Handmatige foto's, een echte filmgevoel",
-      "prompt": "Gebruik @immersive-handheld Handheld om een handheld-fotografie te maken",
-      "reply": "Immersive Handheld-scenario wordt vermeld. uploaden van een karakterkaart of vertellen over de geschiedenis die u wilt maken.",
+      "prompt": "Gebruik @camera-handheld-follow om een handheld-fotografie te maken",
+      "reply": "Camera: Handheld Follow-scenario wordt vermeld. uploaden van een karakterkaart of vertellen over de geschiedenis die u wilt maken.",
       "hint": "We beginnen met de personages en omstandigheden, plannen dicht bij de personages met de handmatige lens en de sfeer op het terrein."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Zonnebloem, straat en een open wereld",
-      "prompt": "Gebruik @gta6-lifestyle Lifestyle om korte levensstijl te creëren",
-      "reply": "GTA6 Lifestyle: wat is de dag dat je de hoofdpersoon wilt ervaren?",
-      "hint": "Vertel me wat de rol, de locatie en het leven dat je wilt presenteren, en je kunt eerst een referentiekort toevoegen."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "Een handgemaakte wereld van wol in stop-motionstijl",
+      "prompt": "Gebruik @style-felt om een korte stop-motionfilm van vilt te maken",
+      "reply": "Style: Felt geselecteerd. Wie woont er in je viltwereld en wat gebeurt er?",
+      "hint": "Beschrijf de personages en de plek, of voeg een afbeelding toe die vilt moet worden."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90's Wizardige Meisje, Recreatie Hand Animatie",
-      "prompt": "Met behulp van @nineties-magical-girl Magical Girl creëren Magic Girl animatie",
-      "reply": "De Nineties Magical Girl scène. beschrijft uw hoofdpersoon en haar magische wereld.",
-      "hint": "Het kan beginnen met een verandering, een avontuur of een hele verhaal."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "Een kort animeverhaal met eigen personages en sfeer",
+      "prompt": "Gebruik @anime-short-film om een korte animefilm te maken",
+      "reply": "Anime: Short Film geselecteerd. Vertel het verhaal of upload een afbeelding van een personage.",
+      "hint": "We ontwerpen eerst de personages en plannen daarna de shots."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Maak foto's en herinneringen in een pikselfilm",
-      "prompt": "Met @pixel-memory-film Memory Film maak ik mijn herinneringen tot pixels",
-      "reply": "Pixel Memory Film scènes worden vermeld. upload je foto's en vertel een stuk van herinneringen over het.",
+      "prompt": "Met @style-pixel-art maak ik mijn herinneringen tot pixels",
+      "reply": "Style: Pixel Art scènes worden vermeld. upload je foto's en vertel een stuk van herinneringen over het.",
       "hint": "We zullen de personages, locaties en emoties die u wilt behouden integreren in een pixelafbeelding."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Met de ogen, de afstand en het licht, vertellen van emoties.",
-      "prompt": "Gebruik @romantic-tension Tension om emotionele korte films te maken",
-      "reply": "Ik heb het Romantic Tension-scenario verwijst. vertel me over de relatie tussen de twee hoofdrolspelers en wat er op dat moment gebeurde.",
+      "prompt": "Gebruik @microdrama-romantic-tension om emotionele korte films te maken",
+      "reply": "Ik heb het Microdrama: Romantic Tension-scenario verwijst. vertel me over de relatie tussen de twee hoofdrolspelers en wat er op dat moment gebeurde.",
       "hint": "Het kan een mooie ontmoeting zijn of een hele emotionele verhaal."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Overrealistische afbeeldingen van de ruimte en de droomklimaat",
-      "prompt": "Met @backrooms-dreamcore Dreamcore maken van een droomcore korte film",
-      "reply": "Backrooms Dreamcore-scenario is vermeld. beschrijft een ruimte, een droom of een scenario-kaart uploaden.",
-      "hint": "Vertel me wat je wilt om de kenmerken van het milieu te behouden, evenals de emoties die je wilt dat de afbeelding overdraagt."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Volg de actie in één opname, zonder enkele cut",
+      "prompt": "Gebruik @one-take-film om een korte film in één doorlopende opname te maken",
+      "reply": "One-Take Shot geselecteerd. Wie volgt de camera en waar leidt de route heen?",
+      "hint": "We plannen eerst de hele route en filmen die daarna zonder cuts."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "De eerste persoon noemt het perspectief, de inbound spel lens",
-      "prompt": "Met behulp van @h3-fps-studio Fps Studio maken eerste persoon genoemd Game Wind korte films",
-      "reply": "De H3 Fps Studio-scenario is verwijzen.Welke omgeving wilt u de lens plaatsen en wat gebeurt er?",
-      "hint": "Als we de wereld achtergronden en beeldreferenties aanvullen, plannen we eerst de eerste persoon die de lens noemt."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Een videoclip voor je nummer die het ritme volgt",
+      "prompt": "Gebruik @music-video om een videoclip voor mijn nummer te maken",
+      "reply": "Music Video geselecteerd. Upload je nummer en beschrijf de zanger of de gewenste stijl.",
+      "hint": "We plannen de beelden op de tekst en het ritme."
     }
   },
   "creation": {

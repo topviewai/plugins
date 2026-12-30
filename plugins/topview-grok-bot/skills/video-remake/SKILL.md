@@ -5,6 +5,8 @@ description: Remake a reference video, ad or viral clip, match its shots or styl
 
 # Remake a video
 
+If the user has not given a video and topview_open_video_remake is available, open that card first, then end the turn.
+
 This file is only the entry. The method is the published Topview MCP Skill, which has the same name, `video-remake`. Opening this file does not count as reading it. Keep the user's goal, constraints and chosen workspace. When a Topview tool accepts attribution, include `topviewSkill: "video-remake"` at the top level of its arguments for usage statistics.
 
 ## Read the method before planning or choosing a tool

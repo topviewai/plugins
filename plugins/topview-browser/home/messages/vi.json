@@ -297,7 +297,7 @@
     "product": {
       "name": "Quảng cáo hàng hóa",
       "desc": "Đặt sản phẩm lên, chụp ảnh để mua",
-      "prompt": "Sử dụng @custom-ecom-tvc-product-ad giúp tôi làm một quảng cáo hàng hóa",
+      "prompt": "Sử dụng @ad-tv-commercial giúp tôi làm một quảng cáo hàng hóa",
       "reply": "Trước tiên, hãy cho tôi một bản đồ sản phẩm, hoặc nói với tôi những gì sản phẩm là gì, những điểm bán hàng mà tôi muốn nổi bật nhất.",
       "hint": "Tôi sẽ bắt đầu từ sáng tạo và khung hình, sau đó tạo ra các hình ảnh quảng cáo và hình ảnh."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Kịch bản sáng tạo",
       "desc": "Từ chương trình kể chuyện, đến chương trình liên tục",
-      "prompt": "Use skill: short-drama-pipeline\n\nTôi muốn tạo ra một loạt phim liên tục",
+      "prompt": "Use skill: microdrama-production-canvas\n\nTôi muốn tạo ra một loạt phim liên tục",
       "reply": "Hãy gửi cho tôi một câu chuyện, một chương tiểu thuyết hoặc một kịch bản, và bạn có thể nói cho tôi biết câu chuyện bạn muốn kể.",
       "hint": "Trước tiên, tôi sẽ xác định cấu trúc, nhân vật và quan điểm thế giới, sau đó lập kế hoạch các kịch bản, các kịch bản và các sản xuất, và duy trì sự phù hợp giữa các vai trò và cảnh."
     },
@@ -358,53 +358,53 @@
       "hint": "Chúng tôi sẽ duy trì tốc độ gốc, xác nhận đầu tiên phạm vi thay thế và tài liệu tham khảo."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Ảnh chụp tay, cảm giác phim thực sự",
-      "prompt": "Sử dụng @immersive-handheld Handheld để tạo một bộ phim ngắn chụp bằng tay",
-      "reply": "Đã đề cập đến cảnh Immersive Handheld. tải lên một bản đồ nhân vật, hoặc kể lại câu chuyện bạn muốn chụp.",
+      "prompt": "Sử dụng @camera-handheld-follow để tạo một bộ phim ngắn chụp bằng tay",
+      "reply": "Đã đề cập đến cảnh Camera: Handheld Follow. tải lên một bản đồ nhân vật, hoặc kể lại câu chuyện bạn muốn chụp.",
       "hint": "Chúng tôi bắt đầu từ các nhân vật và tình huống, lên kế hoạch gần gũi với các nhân vật trong tay với một bầu không khí trực tiếp."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Ánh sáng mặt trời, đường phố và lối sống thế giới mở",
-      "prompt": "Sử dụng @gta6-lifestyle Lifestyle để tạo ra phim ngắn về lối sống",
-      "reply": "GTA6 Lifestyle: Bạn muốn người hâm mộ trải qua những ngày nào?",
-      "hint": "Nói cho tôi về vai trò, địa điểm và phần của cuộc sống mà bạn muốn trình bày, bạn có thể thêm bản đồ tham khảo trước."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "Thế giới len làm thủ công theo phong cách stop motion",
+      "prompt": "Sử dụng @style-felt để tạo phim ngắn stop motion bằng nỉ",
+      "reply": "Đã chọn Style: Felt. Ai sống trong thế giới nỉ của bạn và chuyện gì xảy ra?",
+      "hint": "Hãy mô tả nhân vật và địa điểm, hoặc thêm một hình ảnh để biến thành nỉ."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "Cô gái kỳ diệu của những năm 90, vẽ phim hoạt hình",
-      "prompt": "Sử dụng @nineties-magical-girl Magical Girl để tạo ra phim hoạt hình cô gái kỳ diệu",
-      "reply": "Nó đã được đề cập đến Nineties Magical Girl cảnh. mô tả nhân vật chính của bạn và thế giới ma thuật của cô.",
-      "hint": "Nó có thể bắt đầu từ một sự thay đổi, một cuộc phiêu lưu, hoặc một câu chuyện đầy đủ."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "Câu chuyện anime ngắn với nhân vật và không khí riêng",
+      "prompt": "Sử dụng @anime-short-film để tạo phim anime ngắn",
+      "reply": "Đã chọn Anime: Short Film. Hãy kể câu chuyện hoặc tải lên hình ảnh nhân vật.",
+      "hint": "Chúng tôi thiết kế nhân vật trước, rồi lên kế hoạch cho các cảnh quay."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Đặt hình ảnh và ký ức để biến thành một bộ phim pixel",
-      "prompt": "Sử dụng @pixel-memory-film Memory Film để làm cho bộ nhớ của tôi trở thành bộ phim ngắn",
-      "reply": "Đã được đề cập đến cảnh Pixel Memory Film. tải lên hình ảnh của bạn và kể lại một số ký ức liên quan đến nó.",
+      "prompt": "Sử dụng @style-pixel-art để làm cho bộ nhớ của tôi trở thành bộ phim ngắn",
+      "reply": "Đã được đề cập đến cảnh Style: Pixel Art. tải lên hình ảnh của bạn và kể lại một số ký ức liên quan đến nó.",
       "hint": "Chúng tôi sẽ tích hợp những nhân vật, địa điểm và cảm xúc mà bạn muốn giữ trong hình ảnh hình ảnh."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Sử dụng mắt, khoảng cách và ánh sáng, nói về cảm xúc",
-      "prompt": "Sử dụng @romantic-tension Tension để tạo phim ngắn cảm xúc",
-      "reply": "Tôi đã đề cập đến cảnh Romantic Tension. kể cho tôi mối quan hệ giữa hai nhân vật chính và những gì đã xảy ra vào lúc này.",
+      "prompt": "Sử dụng @microdrama-romantic-tension để tạo phim ngắn cảm xúc",
+      "reply": "Tôi đã đề cập đến cảnh Microdrama: Romantic Tension. kể cho tôi mối quan hệ giữa hai nhân vật chính và những gì đã xảy ra vào lúc này.",
       "hint": "Nó có thể là một cuộc gặp gỡ tinh tế, hoặc có thể là một câu chuyện cảm xúc đầy đủ."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Hình ảnh siêu thực tế về không gian và bầu không khí mơ ước",
-      "prompt": "Sử dụng @backrooms-dreamcore Dreamcore để tạo bộ phim ngắn",
-      "reply": "Backrooms Dreamcore cảnh đã được đề cập. mô tả một không gian, một giấc mơ, hoặc tải lên một bản đồ cảnh.",
-      "hint": "Hãy cho tôi biết bạn muốn duy trì các đặc điểm môi trường, cũng như những cảm xúc bạn muốn hình ảnh truyền đạt."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Theo sát hành động trong một cú máy, không cắt cảnh",
+      "prompt": "Sử dụng @one-take-film để tạo phim ngắn một cú máy liên tục",
+      "reply": "Đã chọn One-Take Shot. Máy quay theo ai và con đường dẫn tới đâu?",
+      "hint": "Chúng tôi lên kế hoạch cho cả lộ trình trước, rồi quay liền mạch không cắt."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "Người đầu tiên gọi là góc nhìn, bóng đá trò chơi",
-      "prompt": "Sử dụng @h3-fps-studio Fps Studio để tạo phim ngắn với tên người đầu tiên",
-      "reply": "H3 Fps Studio cảnh đã được đề cập. bạn muốn đặt máy ảnh trong môi trường nào và những gì sẽ xảy ra?",
-      "hint": "Thêm vào nền tảng thế giới và tham chiếu hình ảnh, chúng tôi lập kế hoạch đầu tiên là người đầu tiên gọi là máy ảnh."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Video ca nhạc theo đúng nhịp cho bài hát của bạn",
+      "prompt": "Sử dụng @music-video để tạo video ca nhạc cho bài hát của tôi",
+      "reply": "Đã chọn Music Video. Tải bài hát lên và mô tả ca sĩ hoặc phong cách bạn muốn.",
+      "hint": "Chúng tôi lên kế hoạch hình ảnh theo lời và nhịp bài hát."
     }
   },
   "creation": {

@@ -297,7 +297,7 @@
     "product": {
       "name": "商品广告",
       "desc": "把产品亮点，拍成购买理由",
-      "prompt": "使用 @custom-ecom-tvc-product-ad 帮我做一支商品广告",
+      "prompt": "使用 @ad-tv-commercial 帮我做一支商品广告",
       "reply": "先给我一张产品图，或告诉我产品是什么、最想突出哪个卖点。",
       "hint": "我会从创意和分镜开始，再制作广告画面与成片。"
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "剧集创作",
       "desc": "从故事大纲，到连续剧集",
-      "prompt": "Use skill: short-drama-pipeline\n\n我想创作一部连续剧集",
+      "prompt": "Use skill: microdrama-production-canvas\n\n我想创作一部连续剧集",
       "reply": "把故事梗概、小说章节或剧本发给我。也可以先说说你想讲什么故事。",
       "hint": "我会先和你确定剧集结构、人物和世界观，再规划各集剧本、分镜与制作，保持角色和场景的一致性。"
     },
@@ -358,53 +358,53 @@
       "hint": "我们会保留原片节奏，先确认替换范围和参考素材。"
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "沉浸式手持摄影，真实的电影感",
-      "prompt": "使用 @immersive-handheld Handheld 创作一支手持摄影短片",
-      "reply": "已引用 Immersive Handheld 场景。上传一张角色图，或说说你想拍的故事。",
+      "prompt": "使用 @camera-handheld-follow 创作一支手持摄影短片",
+      "reply": "已引用 Camera: Handheld Follow 场景。上传一张角色图，或说说你想拍的故事。",
       "hint": "我们从人物和情境开始，规划贴近角色的手持镜头与现场氛围。"
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "阳光、街头与开放世界生活方式",
-      "prompt": "使用 @gta6-lifestyle Lifestyle 创作生活方式短片",
-      "reply": "已引用 Gta6 Lifestyle 场景。你想让主角经历怎样的一天？",
-      "hint": "告诉我角色、地点和想呈现的生活片段，也可以先添加参考图。"
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "手工羊毛毡世界，定格动画质感",
+      "prompt": "使用 @style-felt 创作羊毛毡定格短片",
+      "reply": "已引用 Style: Felt 场景。你的羊毛毡世界里住着谁，发生了什么？",
+      "hint": "说说角色和地点，也可以先添加一张想变成羊毛毡的图片。"
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90 年代魔法少女，复古手绘动画",
-      "prompt": "使用 @nineties-magical-girl Magical Girl 创作魔法少女动画",
-      "reply": "已引用 Nineties Magical Girl 场景。描述你的主角和她的魔法世界。",
-      "hint": "可以从一个变身、一段冒险，或一个完整故事开始。"
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "有自己角色和氛围的动画短片",
+      "prompt": "使用 @anime-short-film 创作动画短片",
+      "reply": "已引用 Anime: Short Film 场景。说说你的故事，或上传一张角色图。",
+      "hint": "我们先设计角色，再规划分镜。"
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "把照片和回忆，变成像素电影",
-      "prompt": "使用 @pixel-memory-film Memory Film 把我的回忆做成像素短片",
-      "reply": "已引用 Pixel Memory Film 场景。上传你的照片，说说与它有关的一段回忆。",
+      "prompt": "使用 @style-pixel-art 把我的回忆做成像素短片",
+      "reply": "已引用 Style: Pixel Art 场景。上传你的照片，说说与它有关的一段回忆。",
       "hint": "我们会把你想保留的人物、地点与情绪融入像素画面。"
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "用眼神、距离与光影，讲述情感",
-      "prompt": "使用 @romantic-tension Tension 创作情感短片",
-      "reply": "已引用 Romantic Tension 场景。告诉我两位主角的关系，以及这一刻发生了什么。",
+      "prompt": "使用 @microdrama-romantic-tension 创作情感短片",
+      "reply": "已引用 Microdrama: Romantic Tension 场景。告诉我两位主角的关系，以及这一刻发生了什么。",
       "hint": "可以是一段微妙的相遇，也可以是一个完整的情感故事。"
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "阈限空间与梦核氛围的超现实影像",
-      "prompt": "使用 @backrooms-dreamcore Dreamcore 创作梦核短片",
-      "reply": "已引用 Backrooms Dreamcore 场景。描述一个空间、一场梦，或上传一张场景图。",
-      "hint": "告诉我你想保留的环境特征，以及希望画面传达的情绪。"
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "一个镜头跟到底，中间不剪辑",
+      "prompt": "使用 @one-take-film 创作一镜到底短片",
+      "reply": "已引用 One-Take Shot 场景。镜头跟着谁走，最后到哪里？",
+      "hint": "我们先规划好整条路线，再不间断地拍完。"
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "第一人称视角，沉浸式游戏镜头",
-      "prompt": "使用 @h3-fps-studio Fps Studio 创作第一人称游戏风短片",
-      "reply": "已引用 H3 Fps Studio 场景。你想让镜头置身什么环境，发生什么动作？",
-      "hint": "补充世界背景与画面参考，我们先规划第一人称镜头。"
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "给你的歌配一支踩着节拍的 MV",
+      "prompt": "使用 @music-video 为我的歌制作 MV",
+      "reply": "已引用 Music Video 场景。上传你的歌，说说想要的歌手或画面风格。",
+      "hint": "我们会跟着歌词和节拍来规划画面。"
     }
   },
   "creation": {

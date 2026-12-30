@@ -297,7 +297,7 @@
     "product": {
       "name": "Pengiklanan Barang",
       "desc": "Mengambil gambar sebagai alasan pembelian.",
-      "prompt": "Menggunakan @custom-ecom-tvc-product-ad membantu saya membuat iklan komoditi",
+      "prompt": "Menggunakan @ad-tv-commercial membantu saya membuat iklan komoditi",
       "reply": "Pertama, berikan saya peta produk, atau beritahu saya apa produk itu, apa yang paling saya ingin menonjolkan titik jualan.",
       "hint": "Saya akan memulakan dengan kreativiti dan cermin, kemudian membuat imej iklan dan filem."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Kumpulan Penciptaan",
       "desc": "Dari siri cerita, kepada siri drama.",
-      "prompt": "Use skill: short-drama-pipeline\n\nSaya mahu membuat siri berterusan",
+      "prompt": "Use skill: microdrama-production-canvas\n\nSaya mahu membuat siri berterusan",
       "reply": "Hantar cerita, bab novel atau skrip kepada saya, dan anda boleh memberitahu saya apa cerita yang anda ingin ceritakan.",
       "hint": "Saya akan menentukan struktur, watak, dan pandangan dunia dengan anda terlebih dahulu, kemudian merancang skrip, cermin dan pengeluaran setiap episod, dan mengekalkan keserasian peranan dan adegan."
     },
@@ -358,53 +358,53 @@
       "hint": "Kami akan mengekalkan kelajuan filem asal, mengesahkan julat penggantian dan bahan rujukan terlebih dahulu."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Gambar tangan yang menakjubkan, filem yang sebenar",
-      "prompt": "Menggunakan @immersive-handheld Handheld untuk mencipta filem pendek foto tangan",
-      "reply": "Terdapat rujukan kepada adegan Immersive Handheld. muat naik peta watak, atau menceritakan kisah yang anda mahu tangkap.",
+      "prompt": "Menggunakan @camera-handheld-follow untuk mencipta filem pendek foto tangan",
+      "reply": "Terdapat rujukan kepada adegan Camera: Handheld Follow. muat naik peta watak, atau menceritakan kisah yang anda mahu tangkap.",
       "hint": "Kami bermula dengan watak-watak dan keadaan, merancang untuk mendekati watak-watak dengan kamera tangan dan persekitaran langsung."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Matahari, jalanan dan gaya hidup dunia terbuka",
-      "prompt": "Menggunakan @gta6-lifestyle Lifestyle untuk mencipta gaya hidup",
-      "reply": "GTA 6 Lifestyle: Hari mana yang anda mahu menjadi watak utama?",
-      "hint": "Beritahu saya peranan, lokasi dan bahagian kehidupan yang ingin dipaparkan, anda juga boleh menambah peta rujukan terlebih dahulu."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "Dunia bulu biri-biri buatan tangan bergaya stop motion",
+      "prompt": "Gunakan @style-felt untuk menghasilkan filem pendek stop motion daripada felt",
+      "reply": "Style: Felt dipilih. Siapa yang tinggal di dunia felt anda, dan apa yang berlaku?",
+      "hint": "Ceritakan watak dan tempatnya, atau tambah gambar untuk dijadikan felt."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "Gadis sihir tahun 90-an, menggambar animasi",
-      "prompt": "Menggunakan @nineties-magical-girl Magical Girl untuk mencipta animasi gadis ajaib",
-      "reply": "Ia telah dirujuk Nineties Magical Girl adegan. menggambarkan watak utama anda dan dunia ajaibnya.",
-      "hint": "Ia boleh bermula dengan peralihan, petualangan, atau cerita yang lengkap."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "Cerita anime pendek dengan watak dan suasana tersendiri",
+      "prompt": "Gunakan @anime-short-film untuk menghasilkan filem anime pendek",
+      "reply": "Anime: Short Film dipilih. Ceritakan kisahnya atau muat naik gambar watak.",
+      "hint": "Kami mereka bentuk watak dahulu, kemudian merancang syot."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Mengubah gambar dan kenangan menjadi filem piksel",
-      "prompt": "Menggunakan @pixel-memory-film Memory Film untuk membuat kenangan saya menjadi filem pendek piksel",
-      "reply": "Adalah merujuk kepada adegan Pixel Memory Film. muat naik gambar anda dan memberitahu kenangan yang berkaitan dengannya.",
+      "prompt": "Menggunakan @style-pixel-art untuk membuat kenangan saya menjadi filem pendek piksel",
+      "reply": "Adalah merujuk kepada adegan Style: Pixel Art. muat naik gambar anda dan memberitahu kenangan yang berkaitan dengannya.",
       "hint": "Kami akan menggabungkan watak, lokasi dan emosi yang anda ingin simpan dalam imej piksel."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Bercakap dengan mata, jarak dan cahaya, bercakap tentang emosi",
-      "prompt": "Menggunakan @romantic-tension Tension untuk membuat filem pendek emosi",
-      "reply": "Saya telah merujuk kepada adegan Romantic Tension. beritahu saya hubungan antara kedua-dua watak utama dan apa yang berlaku pada masa ini.",
+      "prompt": "Menggunakan @microdrama-romantic-tension untuk membuat filem pendek emosi",
+      "reply": "Saya telah merujuk kepada adegan Microdrama: Romantic Tension. beritahu saya hubungan antara kedua-dua watak utama dan apa yang berlaku pada masa ini.",
       "hint": "Ia boleh menjadi satu perjumpaan yang halus atau cerita emosi yang lengkap."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Gambar-gambar super realiti ruang dan suasana mimpi terhad",
-      "prompt": "Menggunakan @backrooms-dreamcore Dreamcore untuk mencipta filem pendek",
-      "reply": "Backrooms Dreamcore senario telah dirujuk untuk menggambarkan ruang, impian, atau memuat naik peta senario.",
-      "hint": "Beritahu saya ciri-ciri persekitaran yang anda mahu simpan, serta emosi yang anda mahu imej menyampaikan."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Ikuti aksi dalam satu syot, tanpa sebarang potongan",
+      "prompt": "Gunakan @one-take-film untuk menghasilkan filem pendek dalam satu syot berterusan",
+      "reply": "One-Take Shot dipilih. Siapa yang diikuti kamera, dan ke mana laluannya?",
+      "hint": "Kami merancang seluruh laluan dahulu, kemudian merakamnya tanpa potongan."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "Orang pertama menamakan sudut pandang, video permainan yang terjun",
-      "prompt": "Menggunakan @h3-fps-studio Fps Studio untuk mencipta filem pendek yang dipanggil orang pertama",
-      "reply": "Adakah anda telah merujuk kepada adegan H3 Fps Studio. apa persekitaran yang anda inginkan untuk meletakkan lensa dan apa tindakan yang berlaku?",
-      "hint": "Menambah latar belakang dunia dan rujukan imej, kami merancang terlebih dahulu orang pertama memanggil kamera."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Video muzik yang mengikut rentak untuk lagu anda",
+      "prompt": "Gunakan @music-video untuk menghasilkan video muzik bagi lagu saya",
+      "reply": "Music Video dipilih. Muat naik lagu anda dan terangkan penyanyi atau gaya yang anda mahu.",
+      "hint": "Kami merancang gambar mengikut lirik dan rentak."
     }
   },
   "creation": {

@@ -297,7 +297,7 @@
     "product": {
       "name": "상품 광고",
       "desc": "제품을 밝히고, 구매 이유로 사진을 찍으십시오.",
-      "prompt": "@custom-ecom-tvc-product-ad를 사용하여 제품 광고를 만들 수 있도록 도와주세요.",
+      "prompt": "@ad-tv-commercial를 사용하여 제품 광고를 만들 수 있도록 도와주세요.",
       "reply": "먼저 제품지도를 주거나 제품이 무엇인지, 판매점이 무엇인지 알려주고 싶습니다.",
       "hint": "나는 창의력과 분열에서 시작하고 광고 그림과 촬영을 만들 것입니다."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "연극 창작",
       "desc": "스토리에서부터, 연속 시리즈까지",
-      "prompt": "Use skill: short-drama-pipeline\n\n나는 연속 시리즈를 만들고 싶다",
+      "prompt": "Use skill: microdrama-production-canvas\n\n나는 연속 시리즈를 만들고 싶다",
       "reply": "이야기를 전달하고, 소설의 장이나 스크립트를 보내고, 당신이 원하는 이야기를 먼저 말할 수 있습니다.",
       "hint": "나는 먼저 당신과 함께 연극의 구조, 캐릭터 및 세계관을 결정하고, 그 다음에 각 연극의 스크립트, 분할 및 제작을 계획하고, 역할과 시나리오의 일관성을 유지할 것입니다."
     },
@@ -358,53 +358,53 @@
       "hint": "우리는 원본의 속도를 유지하고, 먼저 교체 범위와 참조 자료를 확인합니다."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "진정한 사진, 진정한 영화 감각",
-      "prompt": "@immersive-handheld 핸드 헬드를 사용하여 핸드 촬영 짧은 영화를 만들기",
-      "reply": "Immersive Handheld 시나리오를 참조하십시오. 캐릭터지도를 업로드하거나 촬영하고 싶은 이야기를 말하십시오.",
+      "prompt": "@camera-handheld-follow를 사용하여 핸드 촬영 짧은 영화를 만들기",
+      "reply": "Camera: Handheld Follow 시나리오를 참조하십시오. 캐릭터지도를 업로드하거나 촬영하고 싶은 이야기를 말하십시오.",
       "hint": "우리는 캐릭터와 상황에서 시작하여 캐릭터와 현장 분위기에 가까운 손잡이 렌즈를 계획합니다."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "햇빛, 거리 및 열린 세계 생활 방식",
-      "prompt": "@gta6-lifestyle 라이프 스타일을 사용하여 생활 방식 짧은 영화 만들기",
-      "reply": "Gta6 Lifestyle 시나리오를 참조하십시오.당신은 주인공이 어떤 날을 경험하고 싶습니까?",
-      "hint": "나에게 캐릭터, 위치 및 소개하고자 하는 삶의 조각을 말해 주면 먼저 참조 그림을 추가할 수 있습니다."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "손으로 만든 양모 펠트 세계를 스톱모션 느낌으로",
+      "prompt": "@style-felt를 사용하여 펠트 스톱모션 단편 만들기",
+      "reply": "Style: Felt을(를) 선택했습니다. 펠트 세계에는 누가 살고, 어떤 일이 일어나나요?",
+      "hint": "캐릭터와 장소를 알려 주세요. 펠트로 바꿀 이미지를 먼저 추가해도 됩니다."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90 년대 마법 소녀, 재고 손 애니메이션",
-      "prompt": "@nineties-magical-girl 마법 소녀 애니메이션 만들기",
-      "reply": "Nineties 마법 소녀 장면을 인용했습니다.당신의 주인공과 그녀의 마법 세계를 설명합니다.",
-      "hint": "그것은 변형, 모험 또는 전체 이야기에서 시작할 수 있습니다."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "고유한 캐릭터와 분위기를 담은 단편 애니메이션",
+      "prompt": "@anime-short-film을 사용하여 단편 애니메이션 만들기",
+      "reply": "Anime: Short Film을(를) 선택했습니다. 이야기를 들려주거나 캐릭터 이미지를 업로드해 주세요.",
+      "hint": "먼저 캐릭터를 디자인하고 그다음 장면을 계획합니다."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "사진과 추억을 픽셀 영화로 변환합니다.",
-      "prompt": "@pixel-memory-film Memory Film을 사용하여 내 기억을 픽셀 짧은 영화로 만들기",
-      "reply": "Pixel Memory Film 시나리오를 참조하십시오. 사진을 업로드하고 그것과 관련된 추억을 말하십시오.",
+      "prompt": "@style-pixel-art를 사용하여 내 기억을 픽셀 짧은 영화로 만들기",
+      "reply": "Style: Pixel Art 시나리오를 참조하십시오. 사진을 업로드하고 그것과 관련된 추억을 말하십시오.",
       "hint": "우리는 당신이 유지하고자하는 캐릭터, 위치 및 감정을 픽셀 이미지에 통합 할 것입니다."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "눈과 거리와 빛의 그림자, 감정에 대해 이야기",
-      "prompt": "@romantic-tension Tension을 사용하여 감정적 인 짧은 영화를 만드는 방법",
-      "reply": "Romantic Tension 시나리오를 참조하십시오.이 두 주인공의 관계와 그 순간에 무슨 일이 일어 났는지 말해주십시오.",
+      "prompt": "@microdrama-romantic-tension을 사용하여 감정적 인 짧은 영화를 만드는 방법",
+      "reply": "Microdrama: Romantic Tension 시나리오를 참조하십시오.이 두 주인공의 관계와 그 순간에 무슨 일이 일어 났는지 말해주십시오.",
       "hint": "그것은 미묘한 만남이 될 수도 있고, 완전한 감정적 인 이야기일 수도 있습니다."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "공간과 꿈의 핵심 분위기의 초현실적인 이미지",
-      "prompt": "@backrooms-dreamcore Dreamcore를 사용하여 꿈의 핵심 짧은 영화 만들기",
-      "reply": "Backrooms Dreamcore 시나리오를 참조하십시오. 공간, 꿈 또는 시나리오 지도를 업로드하는 것을 설명합니다.",
-      "hint": "당신이 유지하고자하는 환경 특성, 그리고 그림이 전달하고자하는 감정에 대해 나에게 말하십시오."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "컷 없이 한 번에 이어지는 촬영",
+      "prompt": "@one-take-film을 사용하여 원테이크 단편 만들기",
+      "reply": "One-Take Shot을(를) 선택했습니다. 카메라는 누구를 따라가고, 어디에서 끝나나요?",
+      "hint": "먼저 전체 동선을 계획한 뒤 컷 없이 촬영합니다."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "첫 번째 사람은 전망, 침투 게임 렌즈를 말한다.",
-      "prompt": "@h3-fps-studio Fps Studio를 사용하여 첫 사람으로 불리는 짧은 영화를 만들기",
-      "reply": "H3 Fps 스튜디오 시나리오를 참조하십시오.당신은 렌즈를 어떤 환경에 넣고 어떤 움직임이 일어나고 싶습니까?",
-      "hint": "세계의 배경과 이미지 참조를 보완, 우리는 먼저 첫 사람의 렌즈를 계획합니다."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "내 노래에 비트를 따라가는 뮤직비디오를",
+      "prompt": "@music-video를 사용하여 내 노래의 뮤직비디오 만들기",
+      "reply": "Music Video을(를) 선택했습니다. 노래를 업로드하고 원하는 가수나 영상 분위기를 알려 주세요.",
+      "hint": "가사와 비트에 맞춰 화면을 계획합니다."
     }
   },
   "creation": {

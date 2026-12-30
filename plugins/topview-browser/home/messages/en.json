@@ -297,7 +297,7 @@
     "product": {
       "name": "Product Ads",
       "desc": "Turn product highlights into reasons to buy",
-      "prompt": "Use @custom-ecom-tvc-product-ad to make a product ad",
+      "prompt": "Use @ad-tv-commercial to make a product ad",
       "reply": "Share a product photo, or tell me what the product is and which selling point matters most.",
       "hint": "I'll start with the concept and storyboard, then make the ad visuals and the final cut."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Series Creation",
       "desc": "From a story outline to a full series",
-      "prompt": "Use skill: short-drama-pipeline\n\nI want to create a series",
+      "prompt": "Use skill: microdrama-production-canvas\n\nI want to create a series",
       "reply": "Send me a synopsis, a novel chapter, or a script. Or just tell me what story you want to tell.",
       "hint": "We'll settle the series structure, characters, and world first, then plan each episode's script, storyboard, and production while keeping characters and settings consistent."
     },
@@ -358,53 +358,53 @@
       "hint": "We'll keep the original pacing and confirm what to replace and which references to use first."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Immersive handheld camera with a true cinematic feel",
-      "prompt": "Use @immersive-handheld Handheld to make a handheld short film",
-      "reply": "Immersive Handheld selected. Upload a character reference image or describe the story you want to film.",
+      "prompt": "Use @camera-handheld-follow to make a handheld short film",
+      "reply": "Camera: Handheld Follow selected. Upload a character reference image or describe the story you want to film.",
       "hint": "We'll start from the characters and situation, then plan close handheld shots and an on-location feel."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Sunshine, streets, and an open-world lifestyle",
-      "prompt": "Use @gta6-lifestyle Lifestyle to make a lifestyle short film",
-      "reply": "Gta6 Lifestyle selected. What kind of day should the main character have?",
-      "hint": "Tell me the character, location, and slice of life you want to show, or add reference images first."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "A handmade wool world in stop-motion style",
+      "prompt": "Use @style-felt to make a felt stop-motion short film",
+      "reply": "Style: Felt selected. Who lives in your felt world, and what happens to them?",
+      "hint": "Describe the characters and the place, or add a picture to turn into felt."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "A '90s magical girl in retro hand-drawn animation",
-      "prompt": "Use @nineties-magical-girl Magical Girl to make a magical girl animation",
-      "reply": "Nineties Magical Girl selected. Describe your heroine and her magical world.",
-      "hint": "Start with a transformation, an adventure, or a whole story."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "A short anime story with its own characters and mood",
+      "prompt": "Use @anime-short-film to make an anime short film",
+      "reply": "Anime: Short Film selected. Tell me the story, or upload a character picture.",
+      "hint": "We'll design the characters first, then plan the shots."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Turn photos and memories into a pixel film",
-      "prompt": "Use @pixel-memory-film Memory Film to turn my memories into a pixel short film",
-      "reply": "Pixel Memory Film selected. Upload your photo and describe a memory associated with it.",
+      "prompt": "Use @style-pixel-art to turn my memories into a pixel short film",
+      "reply": "Style: Pixel Art selected. Upload your photo and describe a memory associated with it.",
       "hint": "We'll bring the people, places, and feelings you want to keep into pixel art."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Tell emotion through glances, distance, and light",
-      "prompt": "Use @romantic-tension Tension to make an emotional short film",
-      "reply": "Romantic Tension selected. Tell me how the two leads are connected and what happens in this moment.",
+      "prompt": "Use @microdrama-romantic-tension to make an emotional short film",
+      "reply": "Microdrama: Romantic Tension selected. Tell me how the two leads are connected and what happens in this moment.",
       "hint": "It can be a subtle encounter or a complete love story."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Surreal visuals with liminal spaces and dreamcore mood",
-      "prompt": "Use @backrooms-dreamcore Dreamcore to make a dreamcore short film",
-      "reply": "Backrooms Dreamcore selected. Describe a space or a dream, or upload a scene reference image.",
-      "hint": "Tell me which features of the space to keep and the mood the visuals should carry."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Follow the action in one take, without a single cut",
+      "prompt": "Use @one-take-film to make a short film in one continuous take",
+      "reply": "One-Take Shot selected. Who does the camera follow, and where does the path lead?",
+      "hint": "We'll plan the whole path first, then film it without cuts."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "First-person view with immersive game-style shots",
-      "prompt": "Use @h3-fps-studio Fps Studio to make a first-person game-style short film",
-      "reply": "H3 Fps Studio selected. Where should the camera be, and what's happening?",
-      "hint": "Add world details and visual references, and we'll plan the first-person shots first."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "Give your song a music video that follows the beat",
+      "prompt": "Use @music-video to make a music video for my song",
+      "reply": "Music Video selected. Upload your song and describe the singer or the look you want.",
+      "hint": "We'll plan the pictures along the lyrics and the beat."
     }
   },
   "creation": {

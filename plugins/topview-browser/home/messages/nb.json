@@ -297,7 +297,7 @@
     "product": {
       "name": "Reklame av varer",
       "desc": "Bruk produktet til å lage et bilde av kjøp.",
-      "prompt": "Bruk @custom-ecom-tvc-product-ad for å hjelpe meg med å lage en produktannonse",
+      "prompt": "Bruk @ad-tv-commercial for å hjelpe meg med å lage en produktannonse",
       "reply": "Først gir jeg et produktbilde, eller fortell meg hva produktet er, og hva som er det beste jeg vil fremheve.",
       "hint": "Jeg vil begynne med kreativitet og spenning, og deretter lage reklame bilder og bilder."
     },
@@ -346,7 +346,7 @@
     "drama": {
       "name": "Skjemaet er skapt",
       "desc": "Fra en historie til en serie.",
-      "prompt": "Use skill: short-drama-pipeline\n\nJeg ønsker å lage en serie på rad",
+      "prompt": "Use skill: microdrama-production-canvas\n\nJeg ønsker å lage en serie på rad",
       "reply": "Send meg en historie, en roman eller et manus, og du kan også fortelle deg hva du vil fortelle.",
       "hint": "Jeg vil først bestemme strukturen, personlighetene og verdensutsiktene med deg, og deretter planlegge scenarier, spekter og produksjoner for å opprettholde enhetlighet mellom roller og scener."
     },
@@ -358,53 +358,53 @@
       "hint": "Vi vil opprettholde den opprinnelige rytmen, og først bekrefte utskiftningsområdet og referansemateriale."
     },
     "film-handheld": {
-      "name": "Immersive Handheld",
+      "name": "Camera: Handheld Follow",
       "desc": "Fotografering og ekte film.",
-      "prompt": "Bruk @immersive-handheld Handheld for å lage en håndfotografisk kortfilm",
+      "prompt": "Bruk @camera-handheld-follow for å lage en håndfotografisk kortfilm",
       "reply": "Oppgi en karikatyr eller fortell historien du ønsker å ta.",
       "hint": "Vi starter med figurer og situasjoner, planlegger nært til karakterens håndledd linser og live atmosfæren."
     },
-    "film-gta": {
-      "name": "Gta6 Lifestyle",
-      "desc": "Solen, gatene og den åpne verden",
-      "prompt": "Bruk @gta6-lifestyle Lifestyle for å lage livsstil",
-      "reply": "GTA6 Lifestyle-scenario: Hva er det du vil at hovedpersonen skal oppleve?",
-      "hint": "Du kan fortelle meg hva du spiller, hvor du er og hva du ønsker å presentere, og du kan også legge til en referansebilde først."
+    "film-felt": {
+      "name": "Style: Felt",
+      "desc": "En håndlaget verden av ull i stop motion-stil",
+      "prompt": "Bruk @style-felt for å lage en kort stop motion-film i filt",
+      "reply": "Style: Felt er valgt. Hvem bor i filtverdenen din, og hva skjer der?",
+      "hint": "Beskriv figurene og stedet, eller legg til et bilde som skal bli til filt."
     },
-    "film-magical": {
-      "name": "Nineties Magical Girl",
-      "desc": "90-tallet, magisk jente, gjenopptatt håndplaterte animasjoner",
-      "prompt": "Bruk @nineties-magical-girl Magical Girl for å lage Magic Girl animasjon",
-      "reply": "Nineties Magical Girl scenen er referert til. beskrive hovedpersonen din og hennes magiske verden.",
-      "hint": "Det kan begynne med en forandring, et eventyr eller en hel historie."
+    "film-anime-short": {
+      "name": "Anime: Short Film",
+      "desc": "En kort animehistorie med egne figurer og egen stemning",
+      "prompt": "Bruk @anime-short-film for å lage en kort animefilm",
+      "reply": "Anime: Short Film er valgt. Fortell historien, eller last opp et bilde av en figur.",
+      "hint": "Vi designer figurene først og planlegger deretter opptakene."
     },
     "film-pixel": {
-      "name": "Pixel Memory Film",
+      "name": "Style: Pixel Art",
       "desc": "Ta bilder og minner til en pikselfilm",
-      "prompt": "Bruk @pixel-memory-film Memory Film for å gjøre minnene mine til pixels kortfilm",
-      "reply": "Pixel Memory Film-scenarioen er referert. last opp bildet ditt og fortell deg en minnesmøte om det.",
+      "prompt": "Bruk @style-pixel-art for å gjøre minnene mine til pixels kortfilm",
+      "reply": "Style: Pixel Art-scenarioen er referert. last opp bildet ditt og fortell deg en minnesmøte om det.",
       "hint": "Vi vil integrere personlighetene, stedene og følelsene du ønsker å beholde i en pikselbilde."
     },
     "film-romantic": {
-      "name": "Romantic Tension",
+      "name": "Microdrama: Romantic Tension",
       "desc": "Med øyne, avstand og lys, forteller om følelser",
-      "prompt": "Bruk @romantic-tension for å lage følelsesmessige korte filmer",
-      "reply": "Romantic Tension-scenarioen har blitt nevnt. fortell meg om forholdet mellom de to hovedpersonene, og hva som skjedde i det øyeblikket.",
+      "prompt": "Bruk @microdrama-romantic-tension for å lage følelsesmessige korte filmer",
+      "reply": "Microdrama: Romantic Tension-scenarioen har blitt nevnt. fortell meg om forholdet mellom de to hovedpersonene, og hva som skjedde i det øyeblikket.",
       "hint": "Det kan være en følelsesmessig opplevelse eller en følelsesmessig historie."
     },
-    "film-backrooms": {
-      "name": "Backrooms Dreamcore",
-      "desc": "Overrealistiske bilder av rom og drømmekrase",
-      "prompt": "Bruk @backrooms-dreamcore Dreamcore for å lage drømkorn kortfilmer",
-      "reply": "Backrooms Dreamcore-scenario er referert til som beskriver et rom, en drøm eller last opp en scenograf.",
-      "hint": "Fortell meg hva du ønsker å beholde miljøegenskaper, samt følelser som du ønsker å formidle bildet."
+    "film-one-take": {
+      "name": "One-Take Shot",
+      "desc": "Følg handlingen i ett opptak uten et eneste klipp",
+      "prompt": "Bruk @one-take-film for å lage en kortfilm i ett sammenhengende opptak",
+      "reply": "One-Take Shot er valgt. Hvem følger kameraet, og hvor fører ruten?",
+      "hint": "Vi planlegger hele ruten først og filmer den deretter uten klipp."
     },
-    "film-fps": {
-      "name": "H3 Fps Studio",
-      "desc": "Den første personen kaller perspektiv, dykket spill linser",
-      "prompt": "Bruk @h3-fps-studio Fps Studio for å lage førsteperson-spillet-kortfilm",
-      "reply": "H3 Fps Studio-scenariet er nevnt. Hvilke omgivelser vil du plassere linsen og hva er det som skjer?",
-      "hint": "I tillegg til verdens bakgrunn og bilde referanser, planlegger vi først den første personen kalte linsen."
+    "film-music-video": {
+      "name": "Music Video",
+      "desc": "En musikkvideo til sangen din som følger rytmen",
+      "prompt": "Bruk @music-video for å lage en musikkvideo til sangen min",
+      "reply": "Music Video er valgt. Last opp sangen din, og beskriv sangeren eller stilen du ønsker.",
+      "hint": "Vi planlegger bildene etter teksten og rytmen."
     }
   },
   "creation": {

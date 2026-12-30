@@ -133,34 +133,28 @@
     "hint": "scenes.film-handheld.hint"
   },
   {
-    "id": "film-gta",
+    "id": "film-felt",
     "group": "film",
-    "name": "scenes.film-gta.name",
-    "desc": "scenes.film-gta.desc",
-    "cover": [
-      1029,
-      90
-    ],
+    "name": "scenes.film-felt.name",
+    "desc": "scenes.film-felt.desc",
+    "coverUrl": "https://topview-frontend.topviewai.app/media/images/mcp_case_felt_stop_motion_8a73b5c6.webp",
     "skill": "script-to-video",
     "route": "short-film",
-    "prompt": "scenes.film-gta.prompt",
-    "reply": "scenes.film-gta.reply",
-    "hint": "scenes.film-gta.hint"
+    "prompt": "scenes.film-felt.prompt",
+    "reply": "scenes.film-felt.reply",
+    "hint": "scenes.film-felt.hint"
   },
   {
-    "id": "film-magical",
+    "id": "film-anime-short",
     "group": "film",
-    "name": "scenes.film-magical.name",
-    "desc": "scenes.film-magical.desc",
-    "cover": [
-      1536,
-      90
-    ],
+    "name": "scenes.film-anime-short.name",
+    "desc": "scenes.film-anime-short.desc",
+    "coverUrl": "https://topview-frontend.topviewai.app/media/images/mcp_case_anime_thriller_d1855bd5.webp",
     "skill": "script-to-video",
     "route": "short-film",
-    "prompt": "scenes.film-magical.prompt",
-    "reply": "scenes.film-magical.reply",
-    "hint": "scenes.film-magical.hint"
+    "prompt": "scenes.film-anime-short.prompt",
+    "reply": "scenes.film-anime-short.reply",
+    "hint": "scenes.film-anime-short.hint"
   },
   {
     "id": "film-pixel",
@@ -193,33 +187,27 @@
     "hint": "scenes.film-romantic.hint"
   },
   {
-    "id": "film-backrooms",
+    "id": "film-one-take",
     "group": "film",
-    "name": "scenes.film-backrooms.name",
-    "desc": "scenes.film-backrooms.desc",
-    "cover": [
-      1029,
-      547
-    ],
+    "name": "scenes.film-one-take.name",
+    "desc": "scenes.film-one-take.desc",
+    "coverUrl": "https://topview-frontend.topviewai.app/media/images/mcp_case_one_take_battle_534cb708.webp",
     "skill": "script-to-video",
     "route": "short-film",
-    "prompt": "scenes.film-backrooms.prompt",
-    "reply": "scenes.film-backrooms.reply",
-    "hint": "scenes.film-backrooms.hint"
+    "prompt": "scenes.film-one-take.prompt",
+    "reply": "scenes.film-one-take.reply",
+    "hint": "scenes.film-one-take.hint"
   },
   {
-    "id": "film-fps",
+    "id": "film-music-video",
     "group": "film",
-    "name": "scenes.film-fps.name",
-    "desc": "scenes.film-fps.desc",
-    "cover": [
-      1536,
-      547
-    ],
+    "name": "scenes.film-music-video.name",
+    "desc": "scenes.film-music-video.desc",
+    "coverUrl": "https://topview-frontend.topviewai.app/media/images/mcp_case_song_music_video_a37c40e9.webp",
     "skill": "script-to-video",
     "route": "short-film",
-    "prompt": "scenes.film-fps.prompt",
-    "reply": "scenes.film-fps.reply",
-    "hint": "scenes.film-fps.hint"
+    "prompt": "scenes.film-music-video.prompt",
+    "reply": "scenes.film-music-video.reply",
+    "hint": "scenes.film-music-video.hint"
   }
 ]
