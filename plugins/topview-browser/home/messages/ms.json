@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Gambar tangan yang menakjubkan, filem yang sebenar",
-      "prompt": "Menggunakan @camera-handheld-follow untuk mencipta filem pendek foto tangan",
+      "prompt": "Gunakan gerakan kamera “ikutan kamera pegang tangan” daripada @camera-moves untuk menghasilkan filem pendek",
       "reply": "Terdapat rujukan kepada adegan Camera: Handheld Follow. muat naik peta watak, atau menceritakan kisah yang anda mahu tangkap.",
       "hint": "Kami bermula dengan watak-watak dan keadaan, merancang untuk mendekati watak-watak dengan kamera tangan dan persekitaran langsung."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Ikuti aksi dalam satu syot, tanpa sebarang potongan",
-      "prompt": "Gunakan @one-take-film untuk menghasilkan filem pendek dalam satu syot berterusan",
+      "prompt": "Gunakan gerakan kamera “satu rakaman berterusan” daripada @camera-moves untuk menghasilkan filem pendek",
       "reply": "One-Take Shot dipilih. Siapa yang diikuti kamera, dan ke mana laluannya?",
       "hint": "Kami merancang seluruh laluan dahulu, kemudian merakamnya tanpa potongan."
     },

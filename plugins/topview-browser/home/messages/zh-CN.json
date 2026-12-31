@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "沉浸式手持摄影，真实的电影感",
-      "prompt": "使用 @camera-handheld-follow 创作一支手持摄影短片",
+      "prompt": "使用 @camera-moves 里的“手持跟拍”运镜，创作一支短片",
       "reply": "已引用 Camera: Handheld Follow 场景。上传一张角色图，或说说你想拍的故事。",
       "hint": "我们从人物和情境开始，规划贴近角色的手持镜头与现场氛围。"
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "一个镜头跟到底，中间不剪辑",
-      "prompt": "使用 @one-take-film 创作一镜到底短片",
+      "prompt": "使用 @camera-moves 里的“一镜到底”运镜，创作一支短片",
       "reply": "已引用 One-Take Shot 场景。镜头跟着谁走，最后到哪里？",
       "hint": "我们先规划好整条路线，再不间断地拍完。"
     },

@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Handmatige foto's, een echte filmgevoel",
-      "prompt": "Gebruik @camera-handheld-follow om een handheld-fotografie te maken",
+      "prompt": "Gebruik de camerabeweging ‘volgen uit de hand’ uit @camera-moves om een korte film te maken",
       "reply": "Camera: Handheld Follow-scenario wordt vermeld. uploaden van een karakterkaart of vertellen over de geschiedenis die u wilt maken.",
       "hint": "We beginnen met de personages en omstandigheden, plannen dicht bij de personages met de handmatige lens en de sfeer op het terrein."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Volg de actie in één opname, zonder enkele cut",
-      "prompt": "Gebruik @one-take-film om een korte film in één doorlopende opname te maken",
+      "prompt": "Gebruik de camerabeweging ‘one-take’ uit @camera-moves om een korte film te maken",
       "reply": "One-Take Shot geselecteerd. Wie volgt de camera en waar leidt de route heen?",
       "hint": "We plannen eerst de hele route en filmen die daarna zonder cuts."
     },

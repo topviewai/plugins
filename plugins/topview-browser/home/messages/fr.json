@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Photographie à la main, sensation réelle du film",
-      "prompt": "Utilisez @camera-handheld-follow pour créer un court film à la main",
+      "prompt": "Utilisez le mouvement de caméra « suivi caméra à l’épaule » de @camera-moves pour créer un court métrage",
       "reply": "Une scène Camera: Handheld Follow a été citée. télécharger une carte de personnage ou raconter l'histoire que vous voulez prendre.",
       "hint": "Nous commençons par les personnages et les situations, en planifiant l'atmosphère en direct et les lentes à la main proches des personnages."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Suivez l'action en un seul plan, sans aucune coupe",
-      "prompt": "Utilisez @one-take-film pour créer un court métrage en plan-séquence",
+      "prompt": "Utilisez le mouvement de caméra « plan-séquence » de @camera-moves pour créer un court métrage",
       "reply": "One-Take Shot sélectionné. Qui la caméra suit-elle, et où mène le trajet ?",
       "hint": "Nous planifions d'abord tout le trajet, puis nous le filmons sans coupe."
     },

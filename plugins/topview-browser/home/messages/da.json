@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Skærp af film, sand film.",
-      "prompt": "Brug @camera-handheld-follow til at oprette en handheld-fotografisk kortfilm",
+      "prompt": "Brug kamerabevægelsen »håndholdt følgeskud« fra @camera-moves til at lave en kortfilm",
       "reply": "Det er blevet henvist til Camera: Handheld Follow-scenarioen. lad op med en karakterkarte eller fortælle historien, du vil tage billeder af.",
       "hint": "Vi begynder med figurer og situationer, planlægger tættere på karakterens håndholdte linser og live atmosfæren."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Følg handlingen i én optagelse uden et eneste klip",
-      "prompt": "Brug @one-take-film til at lave en kortfilm i én sammenhængende optagelse",
+      "prompt": "Brug kamerabevægelsen »én optagelse« fra @camera-moves til at lave en kortfilm",
       "reply": "One-Take Shot er valgt. Hvem følger kameraet, og hvor fører ruten hen?",
       "hint": "Vi planlægger hele ruten først og filmer den derefter uden klip."
     },

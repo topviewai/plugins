@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Dikişli el fotoğrafçılığı, gerçek film duygusu",
-      "prompt": "@camera-handheld-follow kullanarak el ile fotoğraf çekimi kısa filmi oluşturun",
+      "prompt": "@camera-moves içindeki “elde kamera ile takip” hareketini kullanarak kısa bir film oluşturun",
       "reply": "Camera: Handheld Follow sahnesine atıfta bulun. bir karakter haritası yüklemek veya çekmek istediğiniz hikayeyi anlatmak.",
       "hint": "Biz karakter ve koşullar ile başlayarak, karakter yaklaşımını planlamak el tutan lens ve canlı atmosfer."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Aksiyonu tek çekimde, hiç kesme olmadan izleyin",
-      "prompt": "@one-take-film ile tek çekimlik bir kısa film oluşturun",
+      "prompt": "@camera-moves içindeki “tek çekim” hareketini kullanarak kısa bir film oluşturun",
       "reply": "One-Take Shot seçildi. Kamera kimi izliyor ve yol nereye çıkıyor?",
       "hint": "Önce tüm yolu planlar, sonra kesmeden çekeriz."
     },

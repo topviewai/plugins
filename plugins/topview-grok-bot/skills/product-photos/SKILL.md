@@ -1,6 +1,6 @@
 ---
 name: product-photos
-description: Turn a product photo into studio, lifestyle or model shots, keeping the product exact. Use for "put my product on marble", product photography, new backgrounds, try-ons, one scene for many products. Not for ad images (use image-ads), page sets (use product-listing-kit) or no product (use quick-image-or-clip).
+description: Shoot a product photo as high-end commercial, studio, lifestyle or model pictures, keeping the product exact. Use for "make my product look premium", new backgrounds, try-ons, one scene for many products. Not for ad images (use image-ads), page sets (use product-listing-kit) or no product (use quick-image-or-clip).
 ---
 
 # Product photos
@@ -21,6 +21,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Send elsewhere
 
+- A high-end commercial photo of the product with no words in it, or a look picked from templates or references: load the library Skill `product-photography` before you ask or plan (`search_skills` with that `skillName`, then `read_skill` with the returned `skillId` and `version`) and follow it instead of the steps below. Plain white-background pictures, pictures with words, pictures for an ad placement, sets for a product page, try-ons and cut-outs do not go there. If it cannot be read, say so in one line and continue here.
 - A coordinated set or video for a product page: `$product-listing-kit`
 - A picture for an ad placement, with or without words on it, an ad modelled on another ad, or several ads to test: `$image-ads`
 - A moving ad: `$product-video-ads`

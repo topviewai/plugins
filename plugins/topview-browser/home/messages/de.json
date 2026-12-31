@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Handgelenkfotografie, ein echtes Filmgefühl",
-      "prompt": "Verwenden Sie @camera-handheld-follow, um ein Handheld-Fotografische Kurzfilm zu erstellen",
+      "prompt": "Mit der Kamerabewegung „Handkamera-Verfolgung“ aus @camera-moves einen Kurzfilm erstellen",
       "reply": "Die Camera: Handheld Follow-Szenarien werden angeführt.Laden Sie eine Charakterkarte oder erzählen Sie die Geschichte, die Sie fotografieren möchten.",
       "hint": "Wir beginnen mit den Charaktere und Situationen, planen, um die Handheld-Linsen mit der Live-Außenwelt in der Nähe der Charaktere."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Der Handlung in einer Einstellung folgen, ganz ohne Schnitt",
-      "prompt": "Mit @one-take-film einen Kurzfilm in einer einzigen Einstellung erstellen",
+      "prompt": "Mit der Kamerabewegung „One-Take“ aus @camera-moves einen Kurzfilm erstellen",
       "reply": "One-Take Shot ausgewählt. Wem folgt die Kamera, und wohin führt der Weg?",
       "hint": "Wir planen zuerst den ganzen Weg und filmen ihn dann ohne Schnitt."
     },

@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Immersive handheld camera with a true cinematic feel",
-      "prompt": "Use @camera-handheld-follow to make a handheld short film",
+      "prompt": "Use the handheld follow move from @camera-moves to make a short film",
       "reply": "Camera: Handheld Follow selected. Upload a character reference image or describe the story you want to film.",
       "hint": "We'll start from the characters and situation, then plan close handheld shots and an on-location feel."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Follow the action in one take, without a single cut",
-      "prompt": "Use @one-take-film to make a short film in one continuous take",
+      "prompt": "Use the one-take move from @camera-moves to make a short film",
       "reply": "One-Take Shot selected. Who does the camera follow, and where does the path lead?",
       "hint": "We'll plan the whole path first, then film it without cuts."
     },

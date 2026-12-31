@@ -1,7 +1,7 @@
 # Install Topview in Grok Bot
 
 Grok Bot has its own Topview plugin, `topview-grok-bot`
-(**Topview for Grok Bot**), version `1.1.29`. It has the same Skills and
+(**Topview for Grok Bot**), version `1.1.30`. It has the same Skills and
 tools as the Cursor plugin `topview-browser`, and tells Topview that the
 request comes from Grok Bot. In Cursor, use `topview-browser` instead.
 

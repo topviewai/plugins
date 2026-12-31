@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "Fotografering og ekte film.",
-      "prompt": "Bruk @camera-handheld-follow for å lage en håndfotografisk kortfilm",
+      "prompt": "Bruk kamerabevegelsen «håndholdt følgebilde» fra @camera-moves til å lage en kortfilm",
       "reply": "Oppgi en karikatyr eller fortell historien du ønsker å ta.",
       "hint": "Vi starter med figurer og situasjoner, planlegger nært til karakterens håndledd linser og live atmosfæren."
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "Følg handlingen i ett opptak uten et eneste klipp",
-      "prompt": "Bruk @one-take-film for å lage en kortfilm i ett sammenhengende opptak",
+      "prompt": "Bruk kamerabevegelsen «én tagning» fra @camera-moves til å lage en kortfilm",
       "reply": "One-Take Shot er valgt. Hvem følger kameraet, og hvor fører ruten?",
       "hint": "Vi planlegger hele ruten først og filmer den deretter uten klipp."
     },

@@ -360,7 +360,7 @@
     "film-handheld": {
       "name": "Camera: Handheld Follow",
       "desc": "ハンドハンド撮影、本物の映画感",
-      "prompt": "@camera-handheld-follow を使用して手動撮影ショートフィルムを作成します。",
+      "prompt": "@camera-moves の「手持ち追従」カメラワークを使って短編映像を作る",
       "reply": "Camera: Handheld Follow シーンが引用されました. キャラクターのグラフをアップロードするか、撮影したいストーリーを語るか。",
       "hint": "私たちは、キャラクターと状況から始まり、キャラクターに近づくハンドルレンズと現地の雰囲気を計画します。"
     },
@@ -395,7 +395,7 @@
     "film-one-take": {
       "name": "One-Take Shot",
       "desc": "カットなしのワンカットで動きを追う",
-      "prompt": "@one-take-film を使ってワンカットの短編を作る",
+      "prompt": "@camera-moves の「ワンカット」カメラワークを使って短編映像を作る",
       "reply": "One-Take Shot を選択しました。カメラは誰を追い、どこへたどり着きますか？",
       "hint": "まず動線全体を計画し、カットなしで撮影します。"
     },
