@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.29",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.29/topview-plugin-1.1.29.plugin",
-  "sha256": "e3b0d039350352db6b1adbe491af0c90d1642380dd61042cc97189e7d2f9ed7e",
-  "sizeBytes": 1269997,
-  "publishedAt": "2026-12-30T11:50:38Z",
-  "releaseNotes": "Topview Browser 1.1.29: ask to remake a video without giving one and a card opens in the chat to upload, link or pick a template, and your agent checks your product photos against your request before planning. Install the .plugin and connect topview-browser."
+  "version": "1.1.30",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.30/topview-plugin-1.1.30.plugin",
+  "sha256": "c731859bcd624a70bff671cd9381280e0b435f0795602ed9bc5ff764073d12b2",
+  "sizeBytes": 1270732,
+  "publishedAt": "2026-12-31T14:18:26Z",
+  "releaseNotes": "Topview Browser 1.1.30: high-end product photos follow the product photography Skill with ready-made looks, and a video swap shows its exact price and any free uses before it starts. Install the .plugin and connect topview-browser."
 }
