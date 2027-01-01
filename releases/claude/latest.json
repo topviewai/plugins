@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.30",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.30/topview-plugin-1.1.30.plugin",
-  "sha256": "c731859bcd624a70bff671cd9381280e0b435f0795602ed9bc5ff764073d12b2",
-  "sizeBytes": 1270732,
-  "publishedAt": "2026-12-31T14:18:26Z",
-  "releaseNotes": "Topview Browser 1.1.30: high-end product photos follow the product photography Skill with ready-made looks, and a video swap shows its exact price and any free uses before it starts. Install the .plugin and connect topview-browser."
+  "version": "1.1.31",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.31/topview-plugin-1.1.31.plugin",
+  "sha256": "6f6bc418d17739274530a889ebed0a4a45fc139eb0fe708ad8c59cd4115a7889",
+  "sizeBytes": 1270604,
+  "publishedAt": "2027-01-01T16:21:53Z",
+  "releaseNotes": "Topview Browser 1.1.31: product pictures start with one you approve, one bad part is fixed without redoing the rest, and Ad Multiplier changes your own finished video ad. Install the .plugin and connect topview-browser."
 }
