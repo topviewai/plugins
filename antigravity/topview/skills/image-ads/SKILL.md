@@ -7,6 +7,14 @@ description: Make still ad images and their post text in the layouts running tod
 
 Deliver still ads ready to upload: each picture, with or without words on it, and the post text that runs beside it, made for the placement where it runs and in a layout that runs today ([ad layouts](references/ad-layouts.md)). One ad, or a set in which one thing changes, so the results say what worked. What the user asks for outranks the defaults in this skill.
 
+**Every time:**
+
+1. **Attach the user's own product photo to every picture that shows the product,** redos and other sizes included. If the picture shows how the product is built, or a side that photo does not show, ask for a photo of the whole product and of that side.
+2. **Know the country, and how people in the picture should look,** before the plan is final. They belong to the questions of step 1.
+3. **For two or more ads, make one, show it beside the product photo and end the turn.** Make the rest after the user says it is right.
+4. **Read every word and compare the product** before you show an ad: shape, number of parts, size, label. Say what differs.
+5. **When one is turned down and you do not know why, ask one question about what is wrong** before you make anything. After two tries with the same fault change the method, not only the model.
+
 The still-ad rules are in [image placements](references/image-placements.md), ad layouts, [ad image craft](references/ad-image-craft.md) and [ad copy limits](references/ad-copy-limits.md); the steps in [Board production](references/board-production.md) or [image sets](references/image-sets.md), and [cost and approval](references/cost-and-approval.md). The shared files also cover video: skip those parts.
 
 From [interactive cards](references/interactive-cards.md), follow inspecting the source and the cards this session offers. Skip its template choice: still ads take their layout from ad layouts. For a set, the plan's rows are the creative review (`topview_show_brief` where offered, otherwise the plan message), with the price in the same reply, so one answer settles both.
@@ -74,13 +82,13 @@ Follow [competitor ads](references/competitor-ads.md) for the lookups, what they
    - Canvas: estimates from `topview_estimate_task_credits` for the same model and settings, called estimates.
    - Crops are free on the Canvas (measured 2026-12-24) and on the Board. Canvas `extract_palette` shows no price: mark it "not priced yet" and read the charge of the first one; on the Board it is free.
    - One take of each picture. For the sample, offer a second take to pick from as an option, with its price.
-6. **Make one sample first.** For one feed ad, the pair from section 1 of ad layouts: the clean picture with an even area for the headline, then the brand version made from it with `image_edit`, only the logo and the headline added, or in a sale the offer. For a set, the hardest picture (image sets). Read the live options for `image_edit`, or `text_to_image` when there is no product photo, and choose the model as ad image craft describes.
+6. **Make the sample.** For one feed ad, the pair from section 1 of ad layouts: the clean picture with an even area for the headline, then the brand version made from it with `image_edit`, only the logo and the headline added, or in a sale the offer. For a set, the hardest picture (image sets). Read the live options for `image_edit`, or `text_to_image` when there is no product photo, and choose the model as ad image craft describes.
 7. **Check it** with "Review each picture" in ad image craft: the product first, then the words, the placement, the layout and the look. Fix in the order that file gives, one fault at a time, from the approved picture or the original photo.
 8. **Make the rest** from the approved sample with image sets: the look written once, every item listed, a review side by side, and redos only for the weak ones.
 9. **Adapt to the other placements** from the approved ads, as section 6 of image placements describes: which ad goes there, then crop, move with layers, lay out again, or make its own version. The same applies to an ad the user made elsewhere and brings in to resize.
 10. **Deliver**: each ad shown, with its name, placement, measured size, the words on it and all its post text options; the test sheet for a set; the facts you assumed; what is still left for a design editor; what was actually charged; and the next test worth running with the number that will decide it.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: image-ads`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: image-ads`.
 
 ## Where each job goes
 

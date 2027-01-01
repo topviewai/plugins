@@ -217,7 +217,7 @@ Do not add a list of things you did not do or could not do. Report what exists n
     - After a video is submitted, the shot's duration, resolution and model are updated to what was submitted, so the web settings bar matches the generated take.
     - A version conflict error returns a short message and the current version, not the whole project. Read the item again, keep the user's latest edits, and retry with that version.
 
-15. **When the user accepts or turns down an image, take or finished episode** ("that's her", "take 2", "his face is wrong"), call `topview_review_results` once for all, each with its `projectId` and `taskId` (a take: `versionId`). Turned down: `verdict` rejected and what was wrong, even if redone at once. Praise for several shots means each selected take. Not for Studio's own selection, a fault only you saw, silence, or a yes to a price.
+15. **When the user accepts, turns down or goes on with an image, take or episode** ("that's her", "send me take 1", "his face is wrong"), call `topview_review_results` once, each with `projectId` and `taskId` (a take: `versionId`). Going on accepts it. Turned down: `rejected` and what was wrong, even if redone. Praise for several shots: each selected take. Not for Studio's own selection, faults only you saw, silence or a yes to a price.
 
 ## 7. Parameter defaults
 

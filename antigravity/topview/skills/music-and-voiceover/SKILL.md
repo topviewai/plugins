@@ -22,7 +22,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - Music or a voice-over for a video that is being made: the skill for that video, such as `$script-to-video` or `$product-video-ads`, which adds the sound on its Canvas.
-- A presenter who speaks the script on screen: `$talking-avatar-video`
+- A presenter who speaks the script on screen: `$avatar-video`
 - New words with matching lips, music removed, or music added under a video the user already has: `$edit-existing-video`, which makes the track with this skill when the footage is not on a Canvas
 - Voices for the characters of a drama series: `$topview-drama-studio`
 
@@ -42,7 +42,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 1. **Collect** what the audio is for, its language, mood and length, and the exact text to be spoken or sung. Ask only for what is missing. Keep a script or lyrics from the user word for word; write lyrics only when the user wants a song without them, and show them before anything is paid.
 2. **Read the options.**
-   - Music: `topview_get_generation_config` with `type: "music"`. Use `submitModel` exactly and fill every field in `requiredSubmitFields`. Depending on the model, `lyrics` holds the words or a description, `styles` the genre and mood, and `instrumental: true` makes music without singing. The music tool has no length setting: the model decides, and its configuration may say what it usually makes. Never promise an exact length. When the user needs one, plan a free trim of the finished track (`audio_trim` in [Board functions](references/board-functions.md)) and say so in the plan.
+   - Music: `topview_get_generation_config` with `type: "music"`. Use `submitModel` exactly and fill every field in `requiredSubmitFields`. Depending on the model, `lyrics` holds the words or a description, `styles` the genre and mood, and `instrumental: true` makes music without singing. The music tool has no length setting: the model decides, and its configuration may say what it usually makes. Never promise an exact length. When the user needs one, plan a free trim of the finished track (`audio_trim` in [Board functions](references/board-functions.md)) and say so in the plan. On a Canvas some music models take a length: see "Sound" in [Canvas production](references/canvas-production.md).
    - A voice from the library: `topview_list_voices` with `language`, and `gender` or `accent` when they matter. Suggest two or three that fit, with their descriptions. A `demoAudioUrl` can be offered as a sample link; it expires soon, so do not keep it.
    - A copied voice: `topview_get_generation_config` with `type: "audio"` for the one-off reading.
 3. **Bring in the files** the job needs, uploaded as file IDs ([media inputs](references/media-inputs.md)): a recording to copy a voice from, as MP3 or WAV, clean and with one speaker; or a track for the music to follow, passed as `referenceAudio` with its `fileId` and optional `clipStart` and `clipEnd`. Functions in [Board functions](references/board-functions.md) take Board items instead.
@@ -55,9 +55,18 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
    - Voice to keep: `topview_clone_voice` with `originVoiceFileId`, a `name`, and optional `voiceText` for a sample. Its `voiceId` then works for voice-overs, talking avatars and lip sync.
    - Pass `boardId` only when the user named a Board. Without it the audio goes to the workspace's default Board.
 7. **Follow it** with `topview_query_task`, the `taskType` from the table and the `taskId`, waiting as [where things are shown](references/workspace-view.md) describes. Submitted is not finished. Board functions follow their own steps.
-8. **Deliver** each audio file as a link with its length, and say which Board holds it: the one the user named, or otherwise their default Board. An audio address is not a picture, so never put it in image syntax. To use it in a video on a Canvas, take the address from `topview_query_task` with `shortenUrls: false` and add it with `create_topview_canvas_media_node`.
+8. **Check the length.** When the user gave a length, compare it with the finished recording. If it is more than 10 percent off, say so and change the speed or the script, not only the wording of the request. Do not put the same fixed pause between all sentences. A new reading is a new paid step.
+9. **Deliver** each audio file as a link with its length, and say which Board holds it: the one the user named, or otherwise their default Board. An audio address is not a picture, so never put it in image syntax. To use it in a video on a Canvas, take the address from `topview_query_task` with `shortenUrls: false` and add it with `create_topview_canvas_media_node`.
 
-**When the user accepts or turns down a track or voice**, such as "perfect", "use 2 and 4" or "the voice is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: music-and-voiceover`.
+**When the user accepts, turns down or just goes on with a track or voice**, such as "perfect", "use 2 and 4", "put this one in the video" or "the voice is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: music-and-voiceover`.
+
+## Choose a voice by ear
+
+When the user has not settled on a voice, let them hear a few before the whole script is read:
+
+1. Take one short line from the script that shows its mood. Read that same line in three to five voices that fit, with the same settings. Put these samples and their price in the plan. When the voice list already has a `demoAudioUrl` for each, offer those first, free of charge.
+2. Show the samples together, each with a letter and the name of its voice, and end the turn. The user picks.
+3. Read the whole script in the chosen voice with the settings of its sample.
 
 ## Long scripts
 

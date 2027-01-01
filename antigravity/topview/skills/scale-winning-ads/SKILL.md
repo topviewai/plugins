@@ -1,6 +1,6 @@
 ---
 name: scale-winning-ads
-description: Read the results of ads you have already run and decide what to make next. Needs an export, table or screenshot from your ad account. Use for "which ad is winning", "my ads are getting tired", performance reviews and new versions of a winner. Not for first versions of a new ad (use ad-hook-variants).
+description: Read the results of ads you have already run and decide what to make next. Needs an export, table or screenshot from your ad account. Use for "which ad is winning", "my ads are getting tired", performance reviews and new versions of a winner. Not for first versions of a new ad (use ad-multiplier).
 ---
 
 # Scale winning ads
@@ -13,8 +13,9 @@ When the Topview tool accepts attribution, include `topviewSkill: "scale-winning
 
 ## Send elsewhere
 
-- Nothing has run yet: `$ad-angles` for directions, `$ad-hook-variants` for versions
+- Nothing has run yet: `$ad-angles` for directions, `$ad-multiplier` for versions
 - Other sellers' ads: `$find-viral-videos`
+- Changes to the user's own finished ad, with no results to read: `$ad-multiplier`
 - The next version is already decided: go straight to the skill that makes it
 
 ## Steps
@@ -28,9 +29,9 @@ When the Topview tool accepts attribution, include `topviewSkill: "scale-winning
 
 | Change | Skill |
 |-|-|
-| New openings, presenter, place or length | `$ad-hook-variants` |
+| New openings, presenter, background, product or lines | `$ad-multiplier` |
 | A new picture, headline or offer for a still ad | `$image-ads` |
-| Another product, person or background in the same video | `$video-remake` |
+| Another seller's video, made for this product | `$video-remake` |
 | Another platform or shape | `$adapt-ads-for-platforms` |
 | A new language with a presenter | `$ugc-video-ads` |
 | A new reason to buy | `$ad-angles` |

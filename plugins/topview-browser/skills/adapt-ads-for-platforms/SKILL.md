@@ -22,7 +22,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - Swap a product, person or background in footage: `$video-remake`. Change speech alone: `$edit-existing-video`.
-- Different openings or presenters to test: `$ad-hook-variants`
+- Different openings or presenters to test: `$ad-multiplier`
 - Pictures and video for a product page: `$product-listing-kit`
 - There is no finished ad yet: `$product-video-ads` or `$ugc-video-ads`
 - A still image ad in other shapes or languages: `$image-ads`
@@ -59,7 +59,7 @@ Say this split in the plan, not at the end.
    - This app's own video tool, if one is ready to use. Watch the result before calling it finished.
 7. **Deliver** the files named as in the [ad record](references/ad-record.md), the texts ready to copy, and what is left to do in the editor.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: adapt-ads-for-platforms`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: adapt-ads-for-platforms`.
 
 ## Do not
 

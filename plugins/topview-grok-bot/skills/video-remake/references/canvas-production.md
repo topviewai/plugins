@@ -33,7 +33,7 @@ Let `max` and `min` be the selected model's output limits.
 
 ## 2. Plan, then one test
 
-Canvas generation has no binding quote, so check the plan against the balance with an estimate, and test one paid step first:
+Canvas generation has no binding quote, so check the plan against the balance with an estimate, and test one paid step first. When the request has three or more clips, make the hardest one first, such as speech, two people touching, or the product in a hand:
 
 1. After creative approval, list the model, resolution, counts and estimated total for the whole request in chat using `cost-and-approval.md`. Include keyframes and reference images. Do not repeat a reviewed storyboard.
 2. If the selected entry advertises `draftMode`, offer it as a quick draft for review. Send the advertised 480 resolution value with it, and do not combine it with `extend`. A draft is for review; turning it into a full-quality render is done by the user in the Canvas web page.
@@ -68,6 +68,8 @@ If a reference the work depends on cannot be attached, because it is not stored 
 
 **Which tool to call.** Some connections list one fixed tool for each job, others list a single `submit_topview_canvas_generation_task`. Use what this connection lists. The fixed tool already knows its type, so do not send `taskType` or `mediaType` to it; the single tool needs both. Everything else is the same.
 
+**Moves, speech and looks from separate references.** For a scene with planned positions and a recorded line, give each reference one job in a `video_edit` clip: a plain grey 3D video as `reference_video` for where people stand, how they move and what the camera does; the recording as `reference_audio` for the words and the voice; a picture as `reference_image` for the faces, the clothes and the place. Say in the prompt what each one controls, and that the grey look must not come over. Choose a model that takes all three and whose length covers the recording.
+
 ## 4. Approve the look, then generate
 
 1. Make one main keyframe. Check it against the brief and show the picture itself. If no card appeared, embed it in the reply as a Markdown image, not a text link.
@@ -92,18 +94,26 @@ If the options expired, read them again and use the new version. If parameters a
 
 For a result that came out wrong, and not for one more version beside a good one. Look at the result first, compare it with the request, and name in a few words what is wrong. Change only that: keep the model, the settings and the rest of the prompt as they were. Do not send the same request again unchanged.
 
+Did the user name a second, or is only one part wrong? In a clip of about 8 seconds or more, repair that stretch first; make the whole clip again only when the fault runs through it. "One faulty shot inside a longer clip" below says how.
+
 | What is wrong | What to change |
 |-|-|
-| Framing, place or size | State the shot size, where the subject stands in the picture, what it faces and how much room is around it |
-| Something is extra, missing or mixed up | State exactly what is in the picture, with counts, then what is not |
+| A product, garment, prop or place looks different | Attach a close picture of that one thing alone in place of a crowded one, name the two or three parts that were wrong, such as the collar, the handle or the roof, and say they must match it. For a real place or dish, attach a photo of it |
 | A person or character looks wrong | Attach a correct picture of them, or a clearer and closer one if a picture was already attached |
-| Hands, body or pose | Say what each hand does and what the body rests on; one simpler action |
-| Style, colour or light | Name the light source, its side and the palette, or attach a picture with the right look |
-| Movement | One action and one camera move, with the picture it ends on |
+| Framing, place or size | State the shot size, where the subject stands, what it faces and how much room is around it. For a wrong size, compare it with something next to it, such as "the box reaches her knee" |
+| Movement or acting | Name one action, what the hand or body touches, and the picture it ends on. Say what each person looks at. If it was too slow, write "at normal speed" and remove slow words |
+| Style, colour or light | Attach a picture with the right look. If there is none, name the light source, its side and the palette |
+| Speech, voice or lips | Name the one person who speaks and say that the others keep their mouths closed. Write a hard name or number the way it sounds. Fewer words if the end was cut off. If only the voice is wrong, replace the voice and keep the picture |
+| Something appears, vanishes or passes through something | Say where the object is in the first picture, who holds it, and where it is in the last picture |
+| Something the user asked for is missing, or something was added | Give the missing event its own shot or sentence. Add no lines or events that the user did not write |
+| It does not join the shot next to it | Attach the nearest frame of that shot and list what must match: clothes, what each hand holds, who stands where, time of day |
+| Letters, signs or logos | Put the exact words in quotation marks and say where they stand. For letters nobody asked for, ask for plain clothes and blank signs |
 
-**One faulty shot inside a longer clip.** Do not make the whole clip again. Where the live options list `video_clip_edit`, send the whole clip as `source_video`, `clipStartSec` and `clipEndSec` around the faulty shot, the same reference pictures as `reference_image`, and a prompt for that stretch only. The full clip comes back with only that stretch changed. Put both edges on a cut. If the shot is shorter than the shortest stretch, take a model with a shorter minimum before you widen the range. Only the stretch is charged, not the whole clip. If a repair broke something else, keep the repaired stretch, take the rest from the old clip on the timeline, free of charge, and generate again only what is wrong in every version.
+If the user only says that they do not like it, look at the result, name two or three things that may be wrong, and ask which one it is before making anything.
 
-A new try that replaces a faulty clip goes on a new card beside the old one, so the user can compare. It needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
+**One faulty shot inside a longer clip.** Do not make the whole clip again. Where the live options list `video_clip_edit`, send the whole clip as `source_video`, `clipStartSec` and `clipEndSec` around the faulty shot, the same reference pictures as `reference_image`, and a prompt for that stretch only. The full clip comes back with only that stretch changed. Put both edges on a cut. If the shot is shorter than the shortest stretch, take a model with a shorter minimum before you widen the range. Only the stretch is charged, not the whole clip: price it with `topview_estimate_task_credits`, `canvasTaskType` `video_clip_edit` and the length of the stretch as `duration`, and do not work the price out yourself. If a repair broke something else, keep the repaired stretch, take the rest from the old clip on the timeline, free of charge, and generate again only what is wrong in every version.
+
+A new try that replaces a faulty clip goes on a new card beside the old one, so the user can compare. It needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model. For a product or a face, change the reference picture or make a correct still first and animate that. For speech, replace the voice. For movement, split it into two shots.
 
 ### Notes for Seedance 2.5
 
@@ -166,6 +176,7 @@ These are all task types of `submit_topview_canvas_generation_task`; call one un
 
 - **Speech and sound inside a shot** come from the video model. Where `nativeAudio` is offered, turn it on for speaking shots, put the exact line in that clip's prompt, and say who speaks.
 - **Music inside clips.** Music made by the video model changes at every cut. For clips that will be joined, describe each clip's sound (the voice, the room, the action) and end that line with "no music"; one track goes over the whole video.
+- **A music track made here** (`music`): send `instrumental: true` for a bed without singing, or the words in `lyrics` to have them sung. Where the entry lists `duration`, send the length the user needs; the track can be a second or two off. Where it does not, the model decides the length: say so in the plan and cut the finished track on the timeline. When the user gives a recording to follow, attach it as `reference_audio` and say in the prompt what it controls. Do not only describe it in words. `duration` does not work together with a recording, and a recording can bring singing in even with `instrumental: true`.
 - **A speaker across several clips** can drift. Keep one voice description word for word in every clip, naming age, gender, accent, pace and energy. If a clean voice sample is already on the Canvas and the model accepts `reference_audio`, attach it to each speaking clip. Without one, take 2 to 5 seconds of the first approved speaking clip in which only that person talks, as `media-inputs.md` describes under "Preparing a file"; if the voices overlap, do not cut a sample.
 - **One narrator across the whole video** is a separate track. `topview_list_voices` and `topview_generate_voice` make it as one file; `topview_query_task` with `shortenUrls: false` returns the address that `create_topview_canvas_media_node` can add to the Canvas. Offer this, or voice-over written into each clip, and state the trade-off. With a separate narration, the picture follows the voice: once the narration exists, read its real length and set the clip lengths from it, rather than fitting the narration to clips already made.
 - **Music or narration under the picture:** put it on the timeline yourself. After the picture clips, use `append_clip` with the audio card as `sourceNodeId`, an `audioTrackId` such as `audio-track-1` and its `startMs`. Trim it to the picture with `trim_clip`. With `set_clip_properties`, set `volumeDb` (music about -14 under speech, 0 without speech) and end music with `audioFadeOutSec`. When each sentence belongs to a shot, make one narration card per sentence and start it with its shot. Mute the sound of a clip that has unwanted sound with `set_clip_muted`. All of this is free. Read the timeline back to check it. If the export then fails, export once more without the added sound, deliver that file, and say what is missing.

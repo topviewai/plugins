@@ -5,9 +5,17 @@ description: Shoot a product photo as high-end commercial, studio, lifestyle or 
 
 # Product photos
 
-Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
-
 Deliver new photos of the user's real product in better or different settings. What the user asks for outranks the defaults in this skill.
+
+**Every time:**
+
+1. **Attach the user's own product photo to every picture that shows the product,** redos included. If the picture shows how the product is built, or a side that photo does not show, you also need a photo of the whole product and of that side. Ask for it; do not let the model guess.
+2. **When people will appear, know the country and how they should look:** age, skin tone, build, clothes. If the user has not said, ask once, with the plan.
+3. **For two or more pictures, make one, show it beside the product photo and end the turn.** Make the rest after the user says it is right.
+4. **Compare each result with the product photo before you show it:** shape, number of parts, size, the words on the label. Say what differs.
+5. **When one is turned down and you do not know why, ask one question about what is wrong** before you make anything. After two tries with the same fault change the method, such as another base photo, a simpler scene or a box around the area. Another model alone is not a new method.
+
+Before choosing a format or presenting a plan, follow [interactive cards](references/interactive-cards.md). Keep specific instructions intact and skip unnecessary choices.
 
 When the Topview tool accepts attribution, include `topviewSkill: "product-photos"` at the top level of the tool arguments for usage statistics.
 
@@ -30,15 +38,14 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 
 ## Steps
 
-1. **Find the product photo** with [media inputs](references/media-inputs.md). Use the sharpest one that shows the needed side. Ask for another view if the requested angle shows a part the photo does not.
+1. **Find the product photo** with [media inputs](references/media-inputs.md). Use the sharpest one that shows the needed side.
 2. **Settle the facts** that the pictures will show and the photo may hide, such as size, state, count, how it is worn and which side differs ([product facts](references/product-facts.md)). Ask for the missing ones together with the plan.
 3. **Agree the shots.** For each: setting, light, angle, crop, ratio and use. Use the chosen direction. If still open, offer the optional template choice once.
 4. **Review an image set once** with one row per deliverable. For one image proceed directly to [settings and cost approval](references/cost-and-approval.md).
-5. **Make one image first**, using the route below. A video made from it stays in the same place.
-6. **Compare with the source and the facts:** outline, proportions, size, state, colour, label, number of parts. If the product changed, tighten what must stay the same and ask before paying for another attempt.
-7. **Make the rest** in the approved look and deliver with a one-line verdict for each picture: matches, differs or could not check.
+5. **Make the first image**, using the route below, and check it against the source and the facts. If the product changed, tighten what must stay the same and ask before paying for another attempt. A video made from it stays in the same place.
+6. **Make the rest** in the approved look and deliver with a one-line verdict for each picture: matches, differs or could not check.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: product-photos`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: product-photos`.
 
 ## Choose the route
 
@@ -47,6 +54,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 | A setting they describe, or several products together | `image_edit`, with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says. This is the default |
 | To pick from ready scenes, and the product is already cut out | The product photo function in [Board functions](references/board-functions.md) |
 | Clothes or an accessory on a person | The try-on function in Board functions for a quick look; `image_edit` when pose, place or a detail matters |
+| Another bag, garment or product on a person in a photo that stays as it is | [Swap a product](references/swap-product.md) |
 | The product cut out on a transparent background, such as a PNG for a listing | The cut-out task in Board functions |
 
 Board functions work in a Board. In a Canvas use `image_edit` and the Canvas's own edit types, and offer a Board only when they fall short.

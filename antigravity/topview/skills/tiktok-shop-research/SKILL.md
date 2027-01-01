@@ -22,7 +22,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "tiktok-shop-r
 1. **Set the scope**: country, category or product, period, and the decision to be made. Default to the last 30 days. Ask only for what is missing and matters.
 2. **Use the Topview lookups directly**; they need no separate approval, and their cost is reported with the results: [research data](references/research-data.md). [Cost and approval](references/cost-and-approval.md) applies to anything generated later.
 3. **Follow the route for the question**, choosing lookups from [TikTok Shop lookups](references/tiktok-shop-lookups.md).
-4. **Answer, then connect it to production** with the ad brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md). On a yes, pass it to `$ugc-video-ads`, `$product-video-ads` or `$ad-hook-variants`.
+4. **Answer, then connect it to production** with the ad brief in [scorecard and ad brief](references/scorecard-and-ad-brief.md). On a yes, pass it to `$ugc-video-ads`, `$product-video-ads` or `$ad-multiplier`.
 5. **Report what the lookups cost** with the results: the actual charge, as [research data](references/research-data.md) describes.
 
 ## Routes

@@ -55,7 +55,7 @@ generate_topview_drama_entity_image     # submit; record the returned taskId
 get_topview_drama_entity_image_status   # poll until every task succeeded or failed
 get_topview_drama_asset_urls            # turn storage paths into viewable signed URLs
 select_topview_drama_entity_image       # pick the final (for looks: set as the main look)
-topview_review_results                  # once the user approves or turns down images: all in one call (SKILL.md rule 15)
+topview_review_results                  # once the user approves, turns down or goes on with images: all in one call (SKILL.md rule 15)
 ```
 
 Polling: interval of at least 15 seconds. If a task is still not done after a reasonable time (suggested 10 minutes),

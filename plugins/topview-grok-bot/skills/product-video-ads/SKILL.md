@@ -1,9 +1,18 @@
 ---
 name: product-video-ads
-description: Turn a product photo or page into one finished video ad for TikTok, Reels or Shorts, led by the product. Use for "make a 15-second ad from this photo", promos, demos, launches, or only the script. Not for creator-style ads (use ugc-video-ads), several versions (use ad-hook-variants) or ad ideas (use ad-angles).
+description: Turn a product photo or page into one finished video ad for TikTok, Reels or Shorts, led by the product. Use for "make a 15-second ad from this photo", promos, demos, launches, or only the script. Not for creator-style ads (use ugc-video-ads), several versions (use ad-multiplier) or ad ideas (use ad-angles).
 ---
 
 # Product video ads
+
+**Every time:**
+
+1. **Attach the user's own product photo to every picture and clip that shows the product.** If a shot shows how the product is built, opened or worn, you also need a photo of the whole product and of that side. Ask for it; do not let the model guess.
+2. **When people will appear, know the country and how they should look.** If the user has not said, ask once, with the plan.
+3. **Try the hard shot first.** When the ad needs a difficult action, such as pouring, folding, putting something on or several hands at work, make that one clip before the others. If it fails twice, show the same point with a simpler action.
+4. **Hand over one finished film.** Several clips are not the ad yet: joining them in order and exporting one file is part of the job. A greeting, an offer or a last line the user gave is in that film, spoken or readable, not only in your reply.
+5. **Look at the label at full size** in the frame where it is largest, and compare it with the product photo letter by letter. Say what differs.
+6. **When something is turned down and you do not know why, ask one question about what is wrong** before you make anything, and redo only that part.
 
 Follow [interactive cards](references/interactive-cards.md) before writing the script. Offer templates only for an open direction. Keep a supplied script or treatment. For a direct clip with ready inputs skip the brief and hero-frame creation and go to step 6 after checking facts and references.
 
@@ -22,7 +31,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - A person talking to camera about the product: `$ugc-video-ads`
-- Several versions of one ad: `$ad-hook-variants`
+- Several versions of one ad: `$ad-multiplier`
 - Not sure what the ad should say, or several directions: `$ad-angles`
 - A finished ad for other platforms or shapes: `$adapt-ads-for-platforms`
 - A video for an Amazon, Shopify or other product page: `$product-listing-kit`
@@ -43,10 +52,10 @@ The user may want only one part: the copy, the hero frame or the video. Do that 
 5. **Make the hero frame and get it approved** ("Hero frame" in ad script craft), with the original product photo as the reference.
 6. **Make the video from it.**
    - Single clip from the approved hero frame, new or existing: `image_to_video` with the hero frame first. For a clip longer than about 15 seconds, write the timeline with [long clips](references/long-clips.md).
-   - Several keyframes or joined clips: the hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Attach the original product photo at every step where the product appears.
+   - Several keyframes or joined clips: the hero frame is the main keyframe; derive the others from it, then one test clip, then the rest. Then join and export as "Join and export" in Canvas production describes. Words that must be exact, such as a greeting or an offer, go on a still that you have read letter by letter and that becomes the last shot.
 7. **Check and deliver.** Use the checks in ad script craft. Report a visible fault such as a changed label; do not hide it. Give the result, the one figure that will judge it once it runs (three-second rate for the opening, hold rate for the middle, click rate for the close), and one useful next step, such as other versions or other platforms. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: product-video-ads`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: product-video-ads`.
 
 ## When the user continues
 
@@ -54,7 +63,7 @@ The next message often belongs to another skill. Open that skill before answerin
 
 | The user then wants | Open |
 |-|-|
-| More openings or versions | `$ad-hook-variants` |
+| More openings or versions | `$ad-multiplier` |
 | Other platforms, shapes, covers or subtitles | `$adapt-ads-for-platforms` |
 | A different message or several directions | `$ad-angles` |
 

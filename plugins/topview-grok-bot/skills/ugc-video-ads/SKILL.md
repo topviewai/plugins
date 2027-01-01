@@ -1,6 +1,6 @@
 ---
 name: ugc-video-ads
-description: Make creator-style video ads where a person shows and talks about the product. Use for "make a UGC ad for my serum", AI creators, unboxings, reviews and try-ons. Not for product-led ads (use product-video-ads), one presenter reading a script (use talking-avatar-video) or real creators (use find-influencers).
+description: Make creator-style video ads where a person shows and talks about the product. Use for "make a UGC ad for my serum", AI creators, unboxings, reviews and try-ons. Not for product-led ads (use product-video-ads), one presenter reading a script (use avatar-video) or real creators (use find-influencers).
 ---
 
 # UGC video ads
@@ -22,11 +22,11 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - No person on camera: `$product-video-ads`
-- Several versions of one ad: `$ad-hook-variants`
+- Several versions of one ad: `$ad-multiplier`
 - Not sure what the ad should say, or several directions: `$ad-angles`
 - Finding real people to work with: `$find-influencers`
 - Copying a reference ad or swapping the presenter in existing footage: `$video-remake` before choosing a template.
-- One presenter reading a long script to camera from a photo, without scenes: `$talking-avatar-video`
+- One presenter reading a long script to camera from a photo, without scenes: `$avatar-video`
 
 ## Pick the format
 
@@ -52,12 +52,12 @@ The beats of each format at about 15, 30 and 45 seconds, and what each one has t
    - **By default the frame is a reference, not the first frame.** Attach the approved frame and the original product photo, and say what each one controls: the frame gives the person, clothes, place, light and phone-camera look; the photo gives the product's shape, colour and label. The clip may open on another moment, framing or action of the script. How to send it and how to word it is in [the UGC clip](references/ugc-clip.md). Where to make it is in [module routing](references/module-routing.md), then [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md).
    - **Follow [the UGC clip](references/ugc-clip.md)** for the video model, which is not the usual default, for one small feeling and one small action at a time, for the jump cuts, for the details that must not change, and for the check.
    - Use `image_to_video` with the frame as the opening picture only when the user wants the ad to start on exactly that picture, or when no offered model takes several references.
-   - The model has to support speech in its live options. If none does, or the user needs a particular voice, make the clip first and add the speech with the lip-sync function in Board functions. Its quote is a second cost, so name it in the plan. Before quoting lip sync, look at the clip: one face per shot, facing the camera, mouth not covered, no line running across a cut, no loud music under the voice. If one of these fails, say so in the plan.
+   - The model has to support speech in its live options. If none does, or the user needs a particular voice, make the clip first and add the speech with the lip-sync function in Board functions. Its quote is a second cost, so name it in the plan. To let the user compare voices on one short line first, follow "Choose a voice by ear" in `$music-and-voiceover`. Before quoting lip sync, look at the clip: one face per shot, facing the camera, mouth not covered, no line running across a cut, no loud music under the voice. If one of these fails, say so in the plan.
    - Longer than about 15 seconds: when one generation of an offered model covers the whole ad, make it as one clip with [long clips](references/long-clips.md). One person in one place is what a long generation does best: one face and one voice, with nothing to join.
    - Several clips that are joined: the approved frame and the product photo are attached to every clip, with the same voice description in each.
 7. **Check and deliver.** Every line complete, lips and speaker match, hands natural, product unchanged, no acting bigger than the line; the brand name, the price and the numbers are said correctly. A studio look is a fault; slight overexposure, a colour cast, or the still frame of a propped phone is not. If only the speech is wrong, offer lip sync on the finished Board clip before a full redo. Report faults, the one figure that will judge the ad once it runs (three-second rate for the opening, hold rate for the middle, click rate for the close), and one next step. When the ad belongs to a set, name it as in the [ad record](references/ad-record.md).
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: ugc-video-ads`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: ugc-video-ads`.
 
 ## When the user continues
 
@@ -65,7 +65,7 @@ The next message often belongs to another skill. Open that skill before answerin
 
 | The user then wants | Open |
 |-|-|
-| More openings or versions | `$ad-hook-variants` |
+| More openings or versions | `$ad-multiplier` |
 | Other platforms, shapes, covers or subtitles | `$adapt-ads-for-platforms` |
 | A different message or several directions | `$ad-angles` |
 

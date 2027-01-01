@@ -1,6 +1,6 @@
 ---
 name: ad-angles
-description: Plan what your ads should say. Turns a product, launch or offer into several ad directions, with copy and an opening picture for the ones you pick. Use for "give me ad ideas", "what angle should we test", concepts and briefs. Not for making one ad (use product-video-ads) or versions of one ad (use ad-hook-variants).
+description: Plan what your ads should say. Turns a product, launch or offer into several ad directions, with copy and an opening picture for the ones you pick. Use for "give me ad ideas", "what angle should we test", concepts and briefs. Not for making one ad (use product-video-ads) or versions of one ad (use ad-multiplier).
 ---
 
 # Ad angles
@@ -22,7 +22,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - The direction is clear and one ad is wanted: `$product-video-ads`, or `$ugc-video-ads` with a presenter
-- One direction, several versions: `$ad-hook-variants`
+- One direction, several versions: `$ad-multiplier`
 - Still image ads, made now: `$image-ads`
 - What competitors are running, as the whole question: `$find-viral-videos`
 - Numbers from ads that already ran: `$scale-winning-ads`
@@ -38,7 +38,7 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Show it before paying for video, if the user wants to.** One hero frame for each chosen direction makes them easy to compare and costs less than a video. Follow "Hero frame" in ad script craft, [media inputs](references/media-inputs.md), [cost and approval](references/cost-and-approval.md), and [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md) as [module routing](references/module-routing.md) says.
 7. **Hand over.** Give the directions their letters in the [ad record](references/ad-record.md), and name the skill that makes the first one. Stop there unless the user asks for the video.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: ad-angles`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: ad-angles`.
 
 ## When the user continues
 
@@ -47,7 +47,7 @@ The next message often belongs to another skill. Open that skill before answerin
 | The user then wants | Open |
 |-|-|
 | One of the directions as an ad | `$product-video-ads`, or `$ugc-video-ads` with a presenter |
-| Several versions of one direction | `$ad-hook-variants` |
+| Several versions of one direction | `$ad-multiplier` |
 | Still image ads for one or more directions | `$image-ads` |
 
 ## Do not

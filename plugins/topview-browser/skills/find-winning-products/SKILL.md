@@ -16,7 +16,7 @@ When the Topview tool accepts attribution, include `topviewSkill: "find-winning-
 - One marketplace named: `$tiktok-shop-research`, `$amazon-research` or `$shopee-research`
 - Videos to learn from: `$find-viral-videos`
 - Finding people to promote a product: `$find-influencers`
-- The product is settled and the user wants the ad: `$product-video-ads`, `$ugc-video-ads` or `$ad-hook-variants`
+- The product is settled and the user wants the ad: `$product-video-ads`, `$ugc-video-ads` or `$ad-multiplier`
 
 ## Steps
 

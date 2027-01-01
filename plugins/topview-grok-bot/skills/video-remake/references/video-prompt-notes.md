@@ -2,6 +2,12 @@
 
 Video models read the same prompt differently. Use the notes for the model the live options returned, on a Board or on a Canvas. They cover only the prompt text; settings come from the live options. Never apply them to a prompt the user called final.
 
+## For every model
+
+- Look at the start picture before you animate it. If something in it contradicts the action, such as a cap that is both on and off, or a sad face for a happy line, correct the picture first.
+- In a clip of 15 seconds or less, plan no more than one shot for every three seconds or so, unless the user asked for a fast cut. Say what happens first, and leave the last second free of new events.
+- When a character speaks on screen, let the video model make the voice and the picture together. Do not make a silent shot and add the voice later, unless no offered model can speak or the user needs a particular voice.
+
 ## Seedance 2.0
 
 - It follows the order of numbered shots but not written seconds. Number the shots ("Shot 1", "Shot 2"), name the cut between them, and leave the seconds out.

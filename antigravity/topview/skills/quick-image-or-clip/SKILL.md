@@ -28,19 +28,21 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 - Trimming, extending or adding speech to a finished video: `$edit-existing-video`
 - Several clips of one story, such as a shot list or the next scene, or longer than one generation: `$script-to-video`
 - A scene from a drama series: `$topview-drama-studio`
-- A presenter speaking a whole script to camera: `$talking-avatar-video`
+- A presenter speaking a whole script to camera: `$avatar-video`
 - A whiteboard sketch, a 3D world or a 3D stage: `$sketch-and-3d-scenes`
 - Music, a voice-over or a sound effect: `$music-and-voiceover`
 
 ## Steps
 
 1. **Settle the deliverable**: image or clip, ratio, length, and any picture to start from ([media inputs](references/media-inputs.md)). Do not interview the user for a simple request; choose sensible values and state them.
-2. **Write the prompt.** If the user supplied a final prompt, use it unchanged. Otherwise describe the subject, setting, light, framing and style; for a clip add one clear action and one camera move, and the sound. Write what the camera would record: what the body does and where the light comes from, not a mood word, and leave out words that only praise the picture, such as "stunning" or "4K". For speech, write the exact line, and the delivery next to it. A clip with several shots gets one block per shot, with its framing, one camera move and one event, and the cut named; on Seedance 2.0 number the shots and leave out the seconds, which it does not follow. A clip longer than about 15 seconds needs a timeline of shots: follow [long clips](references/long-clips.md).
+2. **Write the prompt.** If the user supplied a final prompt, use it unchanged. For a second shot of the same story, read [film prompts](references/film-prompts.md) before you write it. Otherwise describe the subject, setting, light, framing and style; for a clip add one clear action and one camera move, and the sound. Write what the camera would record: what the body does and where the light comes from, not a mood word, and leave out words that only praise the picture, such as "stunning" or "4K". For speech, write the exact line, and the delivery next to it. A clip with several shots gets one block per shot, with its framing, one camera move and one event, and the cut named; on Seedance 2.0 number the shots and leave out the seconds, which it does not follow. A clip longer than about 15 seconds needs a timeline of shots: follow [long clips](references/long-clips.md).
 3. **Confirm the settings and price.** A single operation only needs [generation approval](references/cost-and-approval.md). If the user asked for "the cheapest", compare estimates, name one, and quote only that one.
 4. **Make and show it** with [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md).
 5. **Offer one next step**, such as animating the finished image. It can be used directly, without an upload.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: quick-image-or-clip`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: quick-image-or-clip`.
+
+**When something is turned down, find out what is wrong before you make anything new.** If the user gives no reason, such as "I don't like it, make it again", look at the result, name two or three things that may be wrong, ask which one it is, and end the turn. Do not choose the fault yourself, and give no new plan or price yet. Once the fault is known, read "Another try" in [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md): it lists what to change for each fault, and what to do after two tries with the same fault.
 
 ## Ready-made looks
 

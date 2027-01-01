@@ -23,7 +23,8 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 ## Send elsewhere
 
 - Editing a still picture: `$edit-existing-image`
-- The same ad with other openings: `$ad-hook-variants`
+- The next shot of a story, when it is a new shot and not more of the same one: `$script-to-video`
+- The same ad with other openings: `$ad-multiplier`
 - One finished ad in other shapes, with covers and texts for each platform: `$adapt-ads-for-platforms`
 - Transitions and captions: neither these tools nor the Canvas web editor can add them. Say so at the start and give the caption text with its times. Trimming, sound levels and music go on the Canvas timeline ([Canvas production](references/canvas-production.md)).
 
@@ -37,7 +38,9 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 6. **Make one version.** Specify the exact change and time range. Preserve the rest of the source.
 7. **Check** the start, middle and end: change applied everywhere, nothing else changed, hands and contact points natural. A film exported from the Canvas timeline also goes back on the Canvas: `create_topview_canvas_media_node` with its `outputUrl`, titled as the finished film. Deliver and note any frame that needs attention.
 
-**When the user accepts or turns down a picture or video**, such as "perfect", "use 2 and 4" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Silence or a yes to a price is no verdict. Where a tool takes `labels`, add `skill: edit-existing-video`.
+**When the user accepts, turns down or just goes on with a picture or video**, such as "perfect", "use 2 and 4", "animate this one" or "the logo is wrong, leave it", call `topview_review_results` once with everything they judged. Going on with a result counts as accepting it; silence alone or a yes to a price does not. Where a tool takes `labels`, add `skill: edit-existing-video`.
+
+**When something is turned down, find out what is wrong before you make anything new.** If the user gives no reason, such as "I don't like it, make it again", look at the result, name two or three things that may be wrong, ask which one it is, and end the turn. Do not choose the fault yourself, and give no new plan or price yet. Once the fault is known, read "Another try" in [Canvas production](references/canvas-production.md) or [Board production](references/board-production.md): it lists what to change for each fault, and what to do after two tries with the same fault.
 
 ## Routes
 
@@ -59,6 +62,13 @@ The conversation holds a few sentences and pictures. The work is shown in Topvie
 Board routes are in [Board functions](references/board-functions.md), and [Board production](references/board-production.md) covers submitting and lost responses. Canvas routes follow [Canvas production](references/canvas-production.md).
 
 On a Canvas, if the chosen `video_edit` model advertises `omniReferenceTaskType`, set `edit` for a change inside the footage and `extend` to continue it, as the Seedance 2.5 notes in [Canvas production](references/canvas-production.md) describe. Every part of a split edit stays `edit`, and each part edits its own stretch of the source, never the result of the part before. A model without that setting, such as Topview T1, takes the source as `reference_video` in its `video_edit`; tell the user that timing may shift. Seedance 2.5 without the setting cannot edit or extend: offer another model rather than sending a plain new clip.
+
+## A shot missing between two shots
+
+1. Take the last frame of the shot before and the first frame of the shot after. On a Canvas `capture_video_frame` makes them; otherwise follow "Preparing a file" in [media inputs](references/media-inputs.md).
+2. Compare the two frames and list what has to match: the clothes, what each hand holds, who stands where and the light. If they differ in something that cannot change on camera, say so before paying.
+3. Make one clip with `image_to_video`: the first picture as `start_frame`, the second as `end_frame`, on a model that accepts both. Write the list from step 2 into the prompt.
+4. Deliver only this shot. When the other two are on a timeline, put it between them and leave them unchanged.
 
 ## Joining clips
 

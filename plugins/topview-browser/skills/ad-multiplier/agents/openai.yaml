@@ -1,0 +1,13 @@
+interface:
+  display_name: "Ad Multiplier"
+  short_description: "New hook, person, background or lines"
+  default_prompt: "Use $ad-multiplier to make three versions of my ad with different hooks and the same body."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true

@@ -47,16 +47,24 @@ When the plan says that one comes first for a look, quote and make only that one
 
 For a result that came out wrong, and not for one more version beside a good one. Look at the result first, compare it with the request, and name in a few words what is wrong. Change only that: keep the model, the settings and the rest of the prompt as they were. Do not send the same request again unchanged.
 
+Did the user name a second, or is only one part wrong? In a clip of about 8 seconds or more, repair that stretch first; make the whole clip again only when the fault runs through it. For that, use `portal_edit_video_clip` where this connection lists it, with the clip, `clipStartSec` and `clipEndSec` around the fault, and a prompt for that stretch only.
+
 | What is wrong | What to change |
 |-|-|
-| Framing, place or size | State the shot size, where the subject stands in the picture, what it faces and how much room is around it |
-| Something is extra, missing or mixed up | State exactly what is in the picture, with counts, then what is not |
+| A product, garment, prop or place looks different | Attach a close picture of that one thing alone in place of a crowded one, name the two or three parts that were wrong, such as the collar, the handle or the roof, and say they must match it. For a real place or dish, attach a photo of it |
 | A person or character looks wrong | Attach a correct picture of them, or a clearer and closer one if a picture was already attached |
-| Hands, body or pose | Say what each hand does and what the body rests on; one simpler action |
-| Style, colour or light | Name the light source, its side and the palette, or attach a picture with the right look |
-| Movement | One action and one camera move, with the picture it ends on |
+| Framing, place or size | State the shot size, where the subject stands, what it faces and how much room is around it. For a wrong size, compare it with something next to it, such as "the box reaches her knee" |
+| Movement or acting | Name one action, what the hand or body touches, and the picture it ends on. Say what each person looks at. If it was too slow, write "at normal speed" and remove slow words |
+| Style, colour or light | Attach a picture with the right look. If there is none, name the light source, its side and the palette |
+| Speech, voice or lips | Name the one person who speaks and say that the others keep their mouths closed. Write a hard name or number the way it sounds. Fewer words if the end was cut off. If only the voice is wrong, replace the voice and keep the picture |
+| Something appears, vanishes or passes through something | Say where the object is in the first picture, who holds it, and where it is in the last picture |
+| Something the user asked for is missing, or something was added | Give the missing event its own shot or sentence. Add no lines or events that the user did not write |
+| It does not join the shot next to it | Attach the nearest frame of that shot and list what must match: clothes, what each hand holds, who stands where, time of day |
+| Letters, signs or logos | Put the exact words in quotation marks and say where they stand. For letters nobody asked for, ask for plain clothes and blank signs |
 
-Connect the new result to the old one: pass `parentCreationId` when the earlier result has a creation ID, and the labels `replaces` with its ID, `reason` with what was wrong and what was wanted instead (for a video also at which second), `judge` with `user` or, when only you saw the fault, `self`, and `take` with the number of the try. A good result that the user wants changed takes `edits` instead of `replaces`. A new try is a new generation: it needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model.
+If the user only says that they do not like it, look at the result, name two or three things that may be wrong, and ask which one it is before making anything.
+
+Connect the new result to the old one: pass `parentCreationId` when the earlier result has a creation ID, and the labels `replaces` with its ID, `reason` with what was wrong and what was wanted instead (for a video also at which second), `judge` with `user` or, when only you saw the fault, `self`, and `take` with the number of the try. A good result that the user wants changed takes `edits` instead of `replaces`. A new try is a new generation: it needs the user's yes, or an agreed total that already covers it. After two tries with the same fault, stop and offer another way, such as a different reference, a simpler scene or another model. For a product or a face, change the reference picture or make a correct still first and animate that. For speech, replace the voice. For movement, split it into two shots.
 
 ## Lost or slow responses
 

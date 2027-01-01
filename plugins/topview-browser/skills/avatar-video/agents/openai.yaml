@@ -1,0 +1,13 @@
+interface:
+  display_name: "Make an avatar video"
+  short_description: "Presenter, street interview or vlog"
+  default_prompt: "Use $avatar-video to make a presenter from my photo read this script."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "topview-browser"
+      description: "Topview MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-browser.topview.ai"
+policy:
+  allow_implicit_invocation: true
