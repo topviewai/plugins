@@ -9,13 +9,18 @@ description: >-
   write video prompts, submit video generation, pick versions, and export the episode. Use whenever the user wants
   to write or make a short drama, micro-drama, vertical drama, web series script, screenplay, logline or episode outline
   (短剧, 微短剧, 剧本, 縦型ショートドラマ, 숏드라마, microdrama), storyboard-to-video, or mentions Drama Studio or tools named
-  get_topview_drama_* / generate_topview_drama_*. Read this file first, then read the references/ file for the
+  get_topview_drama_* / generate_topview_drama_*. Not for a request that names Anime Studio or /anime-studio, even for a
+  drama: use the anime-studio Skill. Read this file first, then read the references/ file for the
   current stage. Built-in prompt-writing specs are defaults for users who have none; a user's own spec always wins.
 metadata:
   version: 1.0.0
 ---
 
 # Topview Drama Studio: from script to finished episode
+
+If the user names Anime Studio or `/anime-studio`, stop here, also for a drama episode or series: call `search_skills` with
+`req.skillName=anime-studio` and follow that Skill. What names Drama Studio or `/drama-studio`, or continues a Drama Studio
+project, stays here, animated dramas included.
 
 Use Drama Studio for a series or linked episodes. For a standalone two-minute film without episode continuity, use script-to-video. When cards are supported and `topview_show_brief` is offered, review a multi-shot episode once with title, language, summary, media set to video, missing and shots. Skip the card for writing alone or a single operation. Take changes in chat. Keep all separate generation approvals below.
 
