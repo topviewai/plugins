@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "client": "claude",
-  "version": "1.1.31",
-  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.31/topview-plugin-1.1.31.plugin",
-  "sha256": "6f6bc418d17739274530a889ebed0a4a45fc139eb0fe708ad8c59cd4115a7889",
-  "sizeBytes": 1270604,
-  "publishedAt": "2027-01-01T16:21:53Z",
-  "releaseNotes": "Topview Browser 1.1.31: product pictures start with one you approve, one bad part is fixed without redoing the rest, and Ad Multiplier changes your own finished video ad. Install the .plugin and connect topview-browser."
+  "version": "1.1.32",
+  "downloadUrl": "https://github.com/topviewai/plugins/releases/download/v1.1.32/topview-plugin-1.1.32.plugin",
+  "sha256": "e6b47ebfc69802474ae19955f2085bd2913857ea134abd45f8f8098b7696c553",
+  "sizeBytes": 1270745,
+  "publishedAt": "2027-01-02T07:02:32Z",
+  "releaseNotes": "Topview Browser 1.1.32: name Anime Studio and your short drama is made there; name Drama Studio, or neither, and it works as before. Install the .plugin and connect topview-browser."
 }
